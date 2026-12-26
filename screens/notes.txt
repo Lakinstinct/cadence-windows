@@ -1,0 +1,1113 @@
+screen-today-light-1x: Polygon is visible but laid out to 0x0
+screen-today-light-1x: Polygon is visible but laid out to 0x0
+screen-today-light-1x: the text "Merges" is visible but laid out to 0x0
+screen-today-light-1x: the text "2" is visible but laid out to 0x0
+screen-today-light-1x: the text "Code reviews" is visible but laid out to 0x0
+screen-today-light-1x: the text "2" is visible but laid out to 0x0
+screen-today-light-1x: the text "Document reviews" is visible but laid out to 0x0
+screen-today-light-1x: the text "1" is visible but laid out to 0x0
+screen-today-light-1x: the text "First activity" is visible but laid out to 0x0
+screen-today-light-1x: the text "09:12" is visible but laid out to 0x0
+screen-today-light-1x: the text "Now" is visible but laid out to 0x0
+screen-today-light-1x: the text "13:32" is visible but laid out to 0x0
+screen-today-light-1x: the text "Unplanned items" is visible but laid out to 0x0
+screen-today-light-1x: the text "1" is visible but laid out to 0x0
+screen-today-light-1x: ScrollBar is visible but laid out to 0x0
+screen-today-light-1x: ScrollBar is visible but laid out to 0x0
+screen-today-light-1x: ContentPresenter is visible but laid out to 999x0
+screen-today-dark-1x: Polygon is visible but laid out to 0x0
+screen-today-dark-1x: Polygon is visible but laid out to 0x0
+screen-today-dark-1x: the text "Merges" is visible but laid out to 0x0
+screen-today-dark-1x: the text "2" is visible but laid out to 0x0
+screen-today-dark-1x: the text "Code reviews" is visible but laid out to 0x0
+screen-today-dark-1x: the text "2" is visible but laid out to 0x0
+screen-today-dark-1x: the text "Document reviews" is visible but laid out to 0x0
+screen-today-dark-1x: the text "1" is visible but laid out to 0x0
+screen-today-dark-1x: the text "First activity" is visible but laid out to 0x0
+screen-today-dark-1x: the text "09:12" is visible but laid out to 0x0
+screen-today-dark-1x: the text "Now" is visible but laid out to 0x0
+screen-today-dark-1x: the text "13:32" is visible but laid out to 0x0
+screen-today-dark-1x: the text "Unplanned items" is visible but laid out to 0x0
+screen-today-dark-1x: the text "1" is visible but laid out to 0x0
+screen-today-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-today-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-today-dark-1x: ContentPresenter is visible but laid out to 999x0
+screen-log-light-1x: ScrollBar is visible but laid out to 0x0
+screen-log-light-1x: ScrollBar is visible but laid out to 0x0
+screen-log-light-1x: ContentPresenter is visible but laid out to 320x0
+screen-log-light-1x: ScrollBar is visible but laid out to 0x0
+screen-log-light-1x: ScrollBar is visible but laid out to 0x0
+screen-log-light-1x: ScrollViewer is visible but laid out to 0x0
+screen-log-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-log-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-log-dark-1x: ContentPresenter is visible but laid out to 320x0
+screen-log-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-log-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-log-dark-1x: ScrollViewer is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: Line is visible but laid out to 0x0
+screen-insights-light-1x: the text "Week" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Done" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Share" is visible but laid out to 0x0
+screen-insights-light-1x: the text "W42" is visible but laid out to 0x0
+screen-insights-light-1x: the text "5 of 6" is visible but laid out to 0x0
+screen-insights-light-1x: the text "83%" is visible but laid out to 0x0
+screen-insights-light-1x: the text "W43" is visible but laid out to 0x0
+screen-insights-light-1x: the text "6 of 6" is visible but laid out to 0x0
+screen-insights-light-1x: the text "100%" is visible but laid out to 0x0
+screen-insights-light-1x: the text "W44" is visible but laid out to 0x0
+screen-insights-light-1x: the text "4 of 6" is visible but laid out to 0x0
+screen-insights-light-1x: the text "67%" is visible but laid out to 0x0
+screen-insights-light-1x: the text "W45" is visible but laid out to 0x0
+screen-insights-light-1x: the text "6 of 7" is visible but laid out to 0x0
+screen-insights-light-1x: the text "86%" is visible but laid out to 0x0
+screen-insights-light-1x: Path is visible but laid out to 0x0
+screen-insights-light-1x: Path is visible but laid out to 0x0
+screen-insights-light-1x: the text "Streak" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Workdays" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Sealed in a row" is visible but laid out to 0x0
+screen-insights-light-1x: the text "12" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Milestones passed" is visible but laid out to 0x0
+screen-insights-light-1x: the text "5, 10" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Next milestone" is visible but laid out to 0x0
+screen-insights-light-1x: the text "20" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Day" is visible but laid out to 0x0
+screen-insights-light-1x: the text "State" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Mon 26 Oct" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Sealed" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Tue 27 Oct" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Not sealed" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Ticket" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Merged PRs" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Assigned" is visible but laid out to 0x0
+screen-insights-light-1x: the text "14" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Self-started" is visible but laid out to 0x0
+screen-insights-light-1x: the text "9" is visible but laid out to 0x0
+screen-insights-light-1x: the text "No ticket" is visible but laid out to 0x0
+screen-insights-light-1x: the text "0" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Week" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Reviews" is visible but laid out to 0x0
+screen-insights-light-1x: the text "W42" is visible but laid out to 0x0
+screen-insights-light-1x: the text "4" is visible but laid out to 0x0
+screen-insights-light-1x: the text "W43" is visible but laid out to 0x0
+screen-insights-light-1x: the text "5" is visible but laid out to 0x0
+screen-insights-light-1x: the text "W44" is visible but laid out to 0x0
+screen-insights-light-1x: the text "3" is visible but laid out to 0x0
+screen-insights-light-1x: the text "W45" is visible but laid out to 0x0
+screen-insights-light-1x: the text "5" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Kind" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Count" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Led meetings" is visible but laid out to 0x0
+screen-insights-light-1x: the text "9" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Challenged decisions" is visible but laid out to 0x0
+screen-insights-light-1x: the text "6" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Mentored" is visible but laid out to 0x0
+screen-insights-light-1x: the text "5" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Reason" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Slips" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Blocked" is visible but laid out to 0x0
+screen-insights-light-1x: the text "4" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Too big" is visible but laid out to 0x0
+screen-insights-light-1x: the text "2" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Reprioritised" is visible but laid out to 0x0
+screen-insights-light-1x: the text "1" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Day" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Usual start" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Usual end" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Mon" is visible but laid out to 0x0
+screen-insights-light-1x: the text "09:40" is visible but laid out to 0x0
+screen-insights-light-1x: the text "18:10" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Count" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Value" is visible but laid out to 0x0
+screen-insights-light-1x: the text "Claude Code sessions" is visible but laid out to 0x0
+screen-insights-light-1x: the text "19" is visible but laid out to 0x0
+screen-insights-light-1x: Rectangle is visible but laid out to 0x0
+screen-insights-light-1x: RepeatButton is visible but laid out to 0x0
+screen-insights-light-1x: RepeatButton is visible but laid out to 0x0
+screen-insights-light-1x: RepeatButton is visible but laid out to 0x0
+screen-insights-light-1x: RepeatButton is visible but laid out to 0x0
+screen-insights-light-1x: RepeatButton is visible but laid out to 12x0
+screen-insights-light-1x: ScrollBar is visible but laid out to 0x0
+screen-insights-light-1x: CadenceSurface is visible but laid out to 0x0
+screen-insights-light-1x: CadenceSurface is visible but laid out to 0x0
+screen-insights-light-1x: CadenceSurface is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: Line is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Week" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Done" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Share" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "W42" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "5 of 6" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "83%" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "W43" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "6 of 6" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "100%" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "W44" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "4 of 6" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "67%" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "W45" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "6 of 7" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "86%" is visible but laid out to 0x0
+screen-insights-dark-1x: Path is visible but laid out to 0x0
+screen-insights-dark-1x: Path is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Streak" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Workdays" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Sealed in a row" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "12" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Milestones passed" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "5, 10" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Next milestone" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "20" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Day" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "State" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Mon 26 Oct" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Sealed" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Tue 27 Oct" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Not sealed" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Ticket" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Merged PRs" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Assigned" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "14" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Self-started" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "9" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "No ticket" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "0" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Week" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Reviews" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "W42" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "4" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "W43" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "5" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "W44" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "3" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "W45" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "5" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Kind" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Count" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Led meetings" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "9" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Challenged decisions" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "6" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Mentored" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "5" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Reason" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Slips" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Blocked" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "4" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Too big" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "2" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Reprioritised" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "1" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Day" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Usual start" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Usual end" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Mon" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "09:40" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "18:10" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Count" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Value" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "Claude Code sessions" is visible but laid out to 0x0
+screen-insights-dark-1x: the text "19" is visible but laid out to 0x0
+screen-insights-dark-1x: Rectangle is visible but laid out to 0x0
+screen-insights-dark-1x: RepeatButton is visible but laid out to 0x0
+screen-insights-dark-1x: RepeatButton is visible but laid out to 0x0
+screen-insights-dark-1x: RepeatButton is visible but laid out to 0x0
+screen-insights-dark-1x: RepeatButton is visible but laid out to 0x0
+screen-insights-dark-1x: RepeatButton is visible but laid out to 12x0
+screen-insights-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-insights-dark-1x: CadenceSurface is visible but laid out to 0x0
+screen-insights-dark-1x: CadenceSurface is visible but laid out to 0x0
+screen-insights-dark-1x: CadenceSurface is visible but laid out to 0x0
+screen-recap-light-1x: TextBlock is visible but laid out to 0x16
+screen-recap-light-1x: ScrollBar is visible but laid out to 0x0
+screen-recap-light-1x: ScrollBar is visible but laid out to 0x0
+screen-recap-dark-1x: TextBlock is visible but laid out to 0x16
+screen-recap-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-recap-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-proof-light-1x: CadenceSurface is visible but laid out to 0x0
+screen-proof-light-1x: CadenceSurface is visible but laid out to 0x0
+screen-proof-light-1x: CadenceSurface is visible but laid out to 0x0
+screen-proof-light-1x: CadenceSurface is visible but laid out to 0x0
+screen-proof-light-1x: ScrollBar is visible but laid out to 0x0
+screen-proof-light-1x: ScrollBar is visible but laid out to 0x0
+screen-proof-dark-1x: CadenceSurface is visible but laid out to 0x0
+screen-proof-dark-1x: CadenceSurface is visible but laid out to 0x0
+screen-proof-dark-1x: CadenceSurface is visible but laid out to 0x0
+screen-proof-dark-1x: CadenceSurface is visible but laid out to 0x0
+screen-proof-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-proof-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-inbox-light-1x: ScrollBar is visible but laid out to 0x0
+screen-inbox-light-1x: ScrollBar is visible but laid out to 0x0
+screen-inbox-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-inbox-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-general-light-1x: Rectangle is visible but laid out to 0x0
+screen-settings-general-light-1x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-light-1x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-light-1x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-light-1x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-light-1x: RepeatButton is visible but laid out to 12x0
+screen-settings-general-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-general-dark-1x: Rectangle is visible but laid out to 0x0
+screen-settings-general-dark-1x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-dark-1x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-dark-1x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-dark-1x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-dark-1x: RepeatButton is visible but laid out to 12x0
+screen-settings-general-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-reminders-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-reminders-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-reminders-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-reminders-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-capture-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-capture-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-capture-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-capture-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-sources-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-sources-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-sources-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-sources-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-tickets-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-tickets-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-tickets-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-tickets-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-privacy-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-privacy-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-privacy-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-privacy-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-data-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-data-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-data-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-data-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-about-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-about-light-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-about-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-settings-about-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-1x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-plan-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-plan-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-plan-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-1x: ContentPresenter is visible but laid out to 429x0
+screen-plan-sheet-dark-1x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-plan-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-plan-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-plan-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-dark-1x: ContentPresenter is visible but laid out to 429x0
+screen-wrapup-sheet-light-1x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-wrapup-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-wrapup-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-wrapup-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-wrapup-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-wrapup-sheet-dark-1x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-wrapup-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-wrapup-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-wrapup-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-wrapup-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-restore-sheet-light-1x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-restore-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-restore-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-restore-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-restore-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-restore-sheet-dark-1x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-restore-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-restore-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-restore-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-restore-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-1x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-source-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-source-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-source-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-1x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-source-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-source-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-source-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-delete-all-sheet-light-1x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-delete-all-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-delete-all-sheet-light-1x: Polygon is visible but laid out to 0x0
+screen-delete-all-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-delete-all-sheet-light-1x: ScrollBar is visible but laid out to 0x0
+screen-delete-all-sheet-dark-1x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-delete-all-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-delete-all-sheet-dark-1x: Polygon is visible but laid out to 0x0
+screen-delete-all-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-delete-all-sheet-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-panel-light-1x: ScrollBar is visible but laid out to 0x0
+screen-panel-light-1x: ScrollBar is visible but laid out to 0x0
+screen-panel-light-1x: ContentPresenter is visible but laid out to 210x0
+screen-panel-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-panel-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-panel-dark-1x: ContentPresenter is visible but laid out to 210x0
+screen-capture-bar-light-1x: TextBlock is visible but laid out to 0x0
+screen-capture-bar-light-1x: Button is visible but laid out to 0x0
+screen-capture-bar-light-1x: Button is visible but laid out to 0x0
+screen-capture-bar-light-1x: ScrollBar is visible but laid out to 0x0
+screen-capture-bar-light-1x: ScrollBar is visible but laid out to 0x0
+screen-capture-bar-light-1x: ContentPresenter is visible but laid out to 524x0
+screen-capture-bar-dark-1x: TextBlock is visible but laid out to 0x0
+screen-capture-bar-dark-1x: Button is visible but laid out to 0x0
+screen-capture-bar-dark-1x: Button is visible but laid out to 0x0
+screen-capture-bar-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-capture-bar-dark-1x: ScrollBar is visible but laid out to 0x0
+screen-capture-bar-dark-1x: ContentPresenter is visible but laid out to 524x0
+screen-sealing-1x: the corner is not the sheet's ground (off by 20); the content may cover it, or the ground may be missing
+screen-sealing-1x: Polygon is visible but laid out to 0x0
+screen-sealing-1x: Polygon is visible but laid out to 0x0
+screen-sealing-1x: ScrollBar is visible but laid out to 0x0
+screen-sealing-1x: ScrollBar is visible but laid out to 0x0
+screen-today-light-2x: Polygon is visible but laid out to 0x0
+screen-today-light-2x: Polygon is visible but laid out to 0x0
+screen-today-light-2x: the text "Merges" is visible but laid out to 0x0
+screen-today-light-2x: the text "2" is visible but laid out to 0x0
+screen-today-light-2x: the text "Code reviews" is visible but laid out to 0x0
+screen-today-light-2x: the text "2" is visible but laid out to 0x0
+screen-today-light-2x: the text "Document reviews" is visible but laid out to 0x0
+screen-today-light-2x: the text "1" is visible but laid out to 0x0
+screen-today-light-2x: the text "First activity" is visible but laid out to 0x0
+screen-today-light-2x: the text "09:12" is visible but laid out to 0x0
+screen-today-light-2x: the text "Now" is visible but laid out to 0x0
+screen-today-light-2x: the text "13:32" is visible but laid out to 0x0
+screen-today-light-2x: the text "Unplanned items" is visible but laid out to 0x0
+screen-today-light-2x: the text "1" is visible but laid out to 0x0
+screen-today-light-2x: ScrollBar is visible but laid out to 0x0
+screen-today-light-2x: ScrollBar is visible but laid out to 0x0
+screen-today-light-2x: ContentPresenter is visible but laid out to 999x0
+screen-today-dark-2x: Polygon is visible but laid out to 0x0
+screen-today-dark-2x: Polygon is visible but laid out to 0x0
+screen-today-dark-2x: the text "Merges" is visible but laid out to 0x0
+screen-today-dark-2x: the text "2" is visible but laid out to 0x0
+screen-today-dark-2x: the text "Code reviews" is visible but laid out to 0x0
+screen-today-dark-2x: the text "2" is visible but laid out to 0x0
+screen-today-dark-2x: the text "Document reviews" is visible but laid out to 0x0
+screen-today-dark-2x: the text "1" is visible but laid out to 0x0
+screen-today-dark-2x: the text "First activity" is visible but laid out to 0x0
+screen-today-dark-2x: the text "09:12" is visible but laid out to 0x0
+screen-today-dark-2x: the text "Now" is visible but laid out to 0x0
+screen-today-dark-2x: the text "13:32" is visible but laid out to 0x0
+screen-today-dark-2x: the text "Unplanned items" is visible but laid out to 0x0
+screen-today-dark-2x: the text "1" is visible but laid out to 0x0
+screen-today-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-today-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-today-dark-2x: ContentPresenter is visible but laid out to 999x0
+screen-log-light-2x: ScrollBar is visible but laid out to 0x0
+screen-log-light-2x: ScrollBar is visible but laid out to 0x0
+screen-log-light-2x: ContentPresenter is visible but laid out to 320x0
+screen-log-light-2x: ScrollBar is visible but laid out to 0x0
+screen-log-light-2x: ScrollBar is visible but laid out to 0x0
+screen-log-light-2x: ScrollViewer is visible but laid out to 0x0
+screen-log-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-log-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-log-dark-2x: ContentPresenter is visible but laid out to 320x0
+screen-log-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-log-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-log-dark-2x: ScrollViewer is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: Line is visible but laid out to 0x0
+screen-insights-light-2x: the text "Week" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Done" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Share" is visible but laid out to 0x0
+screen-insights-light-2x: the text "W42" is visible but laid out to 0x0
+screen-insights-light-2x: the text "5 of 6" is visible but laid out to 0x0
+screen-insights-light-2x: the text "83%" is visible but laid out to 0x0
+screen-insights-light-2x: the text "W43" is visible but laid out to 0x0
+screen-insights-light-2x: the text "6 of 6" is visible but laid out to 0x0
+screen-insights-light-2x: the text "100%" is visible but laid out to 0x0
+screen-insights-light-2x: the text "W44" is visible but laid out to 0x0
+screen-insights-light-2x: the text "4 of 6" is visible but laid out to 0x0
+screen-insights-light-2x: the text "67%" is visible but laid out to 0x0
+screen-insights-light-2x: the text "W45" is visible but laid out to 0x0
+screen-insights-light-2x: the text "6 of 7" is visible but laid out to 0x0
+screen-insights-light-2x: the text "86%" is visible but laid out to 0x0
+screen-insights-light-2x: Path is visible but laid out to 0x0
+screen-insights-light-2x: Path is visible but laid out to 0x0
+screen-insights-light-2x: the text "Streak" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Workdays" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Sealed in a row" is visible but laid out to 0x0
+screen-insights-light-2x: the text "12" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Milestones passed" is visible but laid out to 0x0
+screen-insights-light-2x: the text "5, 10" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Next milestone" is visible but laid out to 0x0
+screen-insights-light-2x: the text "20" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Day" is visible but laid out to 0x0
+screen-insights-light-2x: the text "State" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Mon 26 Oct" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Sealed" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Tue 27 Oct" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Not sealed" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Ticket" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Merged PRs" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Assigned" is visible but laid out to 0x0
+screen-insights-light-2x: the text "14" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Self-started" is visible but laid out to 0x0
+screen-insights-light-2x: the text "9" is visible but laid out to 0x0
+screen-insights-light-2x: the text "No ticket" is visible but laid out to 0x0
+screen-insights-light-2x: the text "0" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Week" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Reviews" is visible but laid out to 0x0
+screen-insights-light-2x: the text "W42" is visible but laid out to 0x0
+screen-insights-light-2x: the text "4" is visible but laid out to 0x0
+screen-insights-light-2x: the text "W43" is visible but laid out to 0x0
+screen-insights-light-2x: the text "5" is visible but laid out to 0x0
+screen-insights-light-2x: the text "W44" is visible but laid out to 0x0
+screen-insights-light-2x: the text "3" is visible but laid out to 0x0
+screen-insights-light-2x: the text "W45" is visible but laid out to 0x0
+screen-insights-light-2x: the text "5" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Kind" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Count" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Led meetings" is visible but laid out to 0x0
+screen-insights-light-2x: the text "9" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Challenged decisions" is visible but laid out to 0x0
+screen-insights-light-2x: the text "6" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Mentored" is visible but laid out to 0x0
+screen-insights-light-2x: the text "5" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Reason" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Slips" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Blocked" is visible but laid out to 0x0
+screen-insights-light-2x: the text "4" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Too big" is visible but laid out to 0x0
+screen-insights-light-2x: the text "2" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Reprioritised" is visible but laid out to 0x0
+screen-insights-light-2x: the text "1" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Day" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Usual start" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Usual end" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Mon" is visible but laid out to 0x0
+screen-insights-light-2x: the text "09:40" is visible but laid out to 0x0
+screen-insights-light-2x: the text "18:10" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Count" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Value" is visible but laid out to 0x0
+screen-insights-light-2x: the text "Claude Code sessions" is visible but laid out to 0x0
+screen-insights-light-2x: the text "19" is visible but laid out to 0x0
+screen-insights-light-2x: Rectangle is visible but laid out to 0x0
+screen-insights-light-2x: RepeatButton is visible but laid out to 0x0
+screen-insights-light-2x: RepeatButton is visible but laid out to 0x0
+screen-insights-light-2x: RepeatButton is visible but laid out to 0x0
+screen-insights-light-2x: RepeatButton is visible but laid out to 0x0
+screen-insights-light-2x: RepeatButton is visible but laid out to 12x0
+screen-insights-light-2x: ScrollBar is visible but laid out to 0x0
+screen-insights-light-2x: CadenceSurface is visible but laid out to 0x0
+screen-insights-light-2x: CadenceSurface is visible but laid out to 0x0
+screen-insights-light-2x: CadenceSurface is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: Line is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Week" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Done" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Share" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "W42" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "5 of 6" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "83%" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "W43" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "6 of 6" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "100%" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "W44" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "4 of 6" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "67%" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "W45" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "6 of 7" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "86%" is visible but laid out to 0x0
+screen-insights-dark-2x: Path is visible but laid out to 0x0
+screen-insights-dark-2x: Path is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Streak" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Workdays" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Sealed in a row" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "12" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Milestones passed" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "5, 10" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Next milestone" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "20" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Day" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "State" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Mon 26 Oct" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Sealed" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Tue 27 Oct" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Not sealed" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Ticket" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Merged PRs" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Assigned" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "14" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Self-started" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "9" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "No ticket" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "0" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Week" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Reviews" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "W42" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "4" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "W43" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "5" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "W44" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "3" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "W45" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "5" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Kind" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Count" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Led meetings" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "9" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Challenged decisions" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "6" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Mentored" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "5" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Reason" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Slips" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Blocked" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "4" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Too big" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "2" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Reprioritised" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "1" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Day" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Usual start" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Usual end" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Mon" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "09:40" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "18:10" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Count" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Value" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "Claude Code sessions" is visible but laid out to 0x0
+screen-insights-dark-2x: the text "19" is visible but laid out to 0x0
+screen-insights-dark-2x: Rectangle is visible but laid out to 0x0
+screen-insights-dark-2x: RepeatButton is visible but laid out to 0x0
+screen-insights-dark-2x: RepeatButton is visible but laid out to 0x0
+screen-insights-dark-2x: RepeatButton is visible but laid out to 0x0
+screen-insights-dark-2x: RepeatButton is visible but laid out to 0x0
+screen-insights-dark-2x: RepeatButton is visible but laid out to 12x0
+screen-insights-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-insights-dark-2x: CadenceSurface is visible but laid out to 0x0
+screen-insights-dark-2x: CadenceSurface is visible but laid out to 0x0
+screen-insights-dark-2x: CadenceSurface is visible but laid out to 0x0
+screen-recap-light-2x: TextBlock is visible but laid out to 0x16
+screen-recap-light-2x: ScrollBar is visible but laid out to 0x0
+screen-recap-light-2x: ScrollBar is visible but laid out to 0x0
+screen-recap-dark-2x: TextBlock is visible but laid out to 0x16
+screen-recap-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-recap-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-proof-light-2x: CadenceSurface is visible but laid out to 0x0
+screen-proof-light-2x: CadenceSurface is visible but laid out to 0x0
+screen-proof-light-2x: CadenceSurface is visible but laid out to 0x0
+screen-proof-light-2x: CadenceSurface is visible but laid out to 0x0
+screen-proof-light-2x: ScrollBar is visible but laid out to 0x0
+screen-proof-light-2x: ScrollBar is visible but laid out to 0x0
+screen-proof-dark-2x: CadenceSurface is visible but laid out to 0x0
+screen-proof-dark-2x: CadenceSurface is visible but laid out to 0x0
+screen-proof-dark-2x: CadenceSurface is visible but laid out to 0x0
+screen-proof-dark-2x: CadenceSurface is visible but laid out to 0x0
+screen-proof-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-proof-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-inbox-light-2x: ScrollBar is visible but laid out to 0x0
+screen-inbox-light-2x: ScrollBar is visible but laid out to 0x0
+screen-inbox-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-inbox-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-general-light-2x: Rectangle is visible but laid out to 0x0
+screen-settings-general-light-2x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-light-2x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-light-2x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-light-2x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-light-2x: RepeatButton is visible but laid out to 12x0
+screen-settings-general-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-general-dark-2x: Rectangle is visible but laid out to 0x0
+screen-settings-general-dark-2x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-dark-2x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-dark-2x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-dark-2x: RepeatButton is visible but laid out to 0x0
+screen-settings-general-dark-2x: RepeatButton is visible but laid out to 12x0
+screen-settings-general-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-reminders-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-reminders-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-reminders-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-reminders-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-capture-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-capture-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-capture-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-capture-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-sources-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-sources-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-sources-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-sources-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-tickets-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-tickets-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-tickets-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-tickets-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-privacy-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-privacy-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-privacy-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-privacy-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-data-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-data-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-data-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-data-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-about-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-about-light-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-about-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-settings-about-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-2x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-plan-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-plan-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-plan-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-light-2x: ContentPresenter is visible but laid out to 429x0
+screen-plan-sheet-dark-2x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-plan-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-plan-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-plan-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-plan-sheet-dark-2x: ContentPresenter is visible but laid out to 429x0
+screen-wrapup-sheet-light-2x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-wrapup-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-wrapup-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-wrapup-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-wrapup-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-wrapup-sheet-dark-2x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-wrapup-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-wrapup-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-wrapup-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-wrapup-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-restore-sheet-light-2x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-restore-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-restore-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-restore-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-restore-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-restore-sheet-dark-2x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-restore-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-restore-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-restore-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-restore-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-2x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-source-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-source-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-source-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-2x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-source-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-source-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-source-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-source-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-delete-all-sheet-light-2x: the corner is not the sheet's ground (off by 79); the content may cover it, or the ground may be missing
+screen-delete-all-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-delete-all-sheet-light-2x: Polygon is visible but laid out to 0x0
+screen-delete-all-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-delete-all-sheet-light-2x: ScrollBar is visible but laid out to 0x0
+screen-delete-all-sheet-dark-2x: the corner is not the sheet's ground (off by 7); the content may cover it, or the ground may be missing
+screen-delete-all-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-delete-all-sheet-dark-2x: Polygon is visible but laid out to 0x0
+screen-delete-all-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-delete-all-sheet-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-panel-light-2x: ScrollBar is visible but laid out to 0x0
+screen-panel-light-2x: ScrollBar is visible but laid out to 0x0
+screen-panel-light-2x: ContentPresenter is visible but laid out to 210x0
+screen-panel-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-panel-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-panel-dark-2x: ContentPresenter is visible but laid out to 210x0
+screen-capture-bar-light-2x: TextBlock is visible but laid out to 0x0
+screen-capture-bar-light-2x: Button is visible but laid out to 0x0
+screen-capture-bar-light-2x: Button is visible but laid out to 0x0
+screen-capture-bar-light-2x: ScrollBar is visible but laid out to 0x0
+screen-capture-bar-light-2x: ScrollBar is visible but laid out to 0x0
+screen-capture-bar-light-2x: ContentPresenter is visible but laid out to 524x0
+screen-capture-bar-dark-2x: TextBlock is visible but laid out to 0x0
+screen-capture-bar-dark-2x: Button is visible but laid out to 0x0
+screen-capture-bar-dark-2x: Button is visible but laid out to 0x0
+screen-capture-bar-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-capture-bar-dark-2x: ScrollBar is visible but laid out to 0x0
+screen-capture-bar-dark-2x: ContentPresenter is visible but laid out to 524x0
+screen-sealing-2x: the corner is not the sheet's ground (off by 20); the content may cover it, or the ground may be missing
+screen-sealing-2x: Polygon is visible but laid out to 0x0
+screen-sealing-2x: Polygon is visible but laid out to 0x0
+screen-sealing-2x: ScrollBar is visible but laid out to 0x0
+screen-sealing-2x: ScrollBar is visible but laid out to 0x0
+settings-general@1x: Rectangle is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 12x0
+settings-general@1x: ScrollBar is visible but laid out to 0x0
+settings-general@1.25x: Rectangle is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 12x0
+settings-general@1.25x: ScrollBar is visible but laid out to 0x0
+settings-general@1.5x: Rectangle is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 12x0
+settings-general@1.5x: ScrollBar is visible but laid out to 0x0
+settings-general@1.75x: Rectangle is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 12x0
+settings-general@1.75x: ScrollBar is visible but laid out to 0x0
+settings-general@2x: Rectangle is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 12x0
+settings-general@2x: ScrollBar is visible but laid out to 0x0

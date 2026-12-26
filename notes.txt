@@ -1,0 +1,2088 @@
+today-unplanned: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-unplanned: Polygon is visible but laid out to 0x0
+today-unplanned: Polygon is visible but laid out to 0x0
+today-unplanned: ScrollBar is visible but laid out to 0x0
+today-unplanned: ScrollBar is visible but laid out to 0x0
+today-unplanned: ContentPresenter is visible but laid out to 93x0
+today-unplanned-carried: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-unplanned-carried: Polygon is visible but laid out to 0x0
+today-unplanned-carried: Polygon is visible but laid out to 0x0
+today-unplanned-carried: ScrollBar is visible but laid out to 0x0
+today-unplanned-carried: ScrollBar is visible but laid out to 0x0
+today-unplanned-carried: ContentPresenter is visible but laid out to 93x0
+capture-bar-all-chips: TextBlock is visible but laid out to 0x0
+capture-bar-all-chips: Button is visible but laid out to 0x0
+capture-bar-all-chips: Button is visible but laid out to 0x0
+capture-bar-all-chips: ScrollBar is visible but laid out to 0x0
+capture-bar-all-chips: ScrollBar is visible but laid out to 0x0
+capture-bar-all-chips: ContentPresenter is visible but laid out to 524x0
+components-light: TextBlock is visible but laid out to 0x16
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: TextBlock is visible but laid out to 0x16
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: TextBlock is visible but laid out to 0x16
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: TextBlock is visible but laid out to 0x16
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: TextBlock is visible but laid out to 0x16
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: ContentPresenter is visible but laid out to 0x16
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: ContentPresenter is visible but laid out to 0x0
+components-light: ContentPresenter is visible but laid out to 0x16
+components-light: ContentPresenter is visible but laid out to 0x0
+components-dark: TextBlock is visible but laid out to 0x16
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: TextBlock is visible but laid out to 0x16
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: TextBlock is visible but laid out to 0x16
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: TextBlock is visible but laid out to 0x16
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: TextBlock is visible but laid out to 0x16
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: ContentPresenter is visible but laid out to 0x16
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-dark: ContentPresenter is visible but laid out to 0x16
+components-dark: ContentPresenter is visible but laid out to 0x0
+components-log-search: ScrollBar is visible but laid out to 0x0
+components-log-search: ScrollBar is visible but laid out to 0x0
+components-log-search: ContentPresenter is visible but laid out to 688x0
+components-log-search: ScrollBar is visible but laid out to 0x0
+components-log-search: ScrollBar is visible but laid out to 0x0
+components-log-chips: ScrollBar is visible but laid out to 0x0
+components-log-chips: ScrollBar is visible but laid out to 0x0
+components-log-clear: ScrollBar is visible but laid out to 0x0
+components-log-clear: ScrollBar is visible but laid out to 0x0
+components-textbox-plain: ScrollBar is visible but laid out to 0x0
+components-textbox-plain: ScrollBar is visible but laid out to 0x0
+components-textbox-plain: ContentPresenter is visible but laid out to 205x0
+components-textbox-sized: ScrollBar is visible but laid out to 0x0
+components-textbox-sized: ScrollBar is visible but laid out to 0x0
+components-textbox-sized: ContentPresenter is visible but laid out to 480x0
+today-populated: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-populated: Polygon is visible but laid out to 0x0
+today-populated: Polygon is visible but laid out to 0x0
+today-populated: the text "Merges" is visible but laid out to 0x0
+today-populated: the text "2" is visible but laid out to 0x0
+today-populated: the text "Code reviews" is visible but laid out to 0x0
+today-populated: the text "2" is visible but laid out to 0x0
+today-populated: the text "Document reviews" is visible but laid out to 0x0
+today-populated: the text "1" is visible but laid out to 0x0
+today-populated: the text "First activity" is visible but laid out to 0x0
+today-populated: the text "09:12" is visible but laid out to 0x0
+today-populated: the text "Now" is visible but laid out to 0x0
+today-populated: the text "13:32" is visible but laid out to 0x0
+today-populated: the text "Unplanned items" is visible but laid out to 0x0
+today-populated: the text "1" is visible but laid out to 0x0
+today-populated: ScrollBar is visible but laid out to 0x0
+today-populated: ScrollBar is visible but laid out to 0x0
+today-populated: ContentPresenter is visible but laid out to 1099x0
+today-found: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-found: Polygon is visible but laid out to 0x0
+today-found: Polygon is visible but laid out to 0x0
+today-found: the text "Merges" is visible but laid out to 0x0
+today-found: the text "2" is visible but laid out to 0x0
+today-found: the text "Code reviews" is visible but laid out to 0x0
+today-found: the text "2" is visible but laid out to 0x0
+today-found: the text "Document reviews" is visible but laid out to 0x0
+today-found: the text "1" is visible but laid out to 0x0
+today-found: the text "First activity" is visible but laid out to 0x0
+today-found: the text "09:12" is visible but laid out to 0x0
+today-found: the text "Now" is visible but laid out to 0x0
+today-found: the text "13:32" is visible but laid out to 0x0
+today-found: the text "Unplanned items" is visible but laid out to 0x0
+today-found: the text "1" is visible but laid out to 0x0
+today-found: ScrollBar is visible but laid out to 0x0
+today-found: ScrollBar is visible but laid out to 0x0
+today-found: ContentPresenter is visible but laid out to 1099x0
+window-frame: Polygon is visible but laid out to 0x0
+window-frame: Polygon is visible but laid out to 0x0
+window-frame: the text "Merges" is visible but laid out to 0x0
+window-frame: the text "2" is visible but laid out to 0x0
+window-frame: the text "Code reviews" is visible but laid out to 0x0
+window-frame: the text "2" is visible but laid out to 0x0
+window-frame: the text "Document reviews" is visible but laid out to 0x0
+window-frame: the text "1" is visible but laid out to 0x0
+window-frame: the text "First activity" is visible but laid out to 0x0
+window-frame: the text "09:12" is visible but laid out to 0x0
+window-frame: the text "Now" is visible but laid out to 0x0
+window-frame: the text "13:32" is visible but laid out to 0x0
+window-frame: the text "Unplanned items" is visible but laid out to 0x0
+window-frame: the text "1" is visible but laid out to 0x0
+window-frame: ScrollBar is visible but laid out to 0x0
+window-frame: ScrollBar is visible but laid out to 0x0
+window-frame: ContentPresenter is visible but laid out to 1099x0
+window-frame-inbox-badge: Polygon is visible but laid out to 0x0
+window-frame-inbox-badge: Polygon is visible but laid out to 0x0
+window-frame-inbox-badge: the text "Merges" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "2" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "Code reviews" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "2" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "Document reviews" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "1" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "First activity" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "09:12" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "Now" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "13:32" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "Unplanned items" is visible but laid out to 0x0
+window-frame-inbox-badge: the text "1" is visible but laid out to 0x0
+window-frame-inbox-badge: ScrollBar is visible but laid out to 0x0
+window-frame-inbox-badge: ScrollBar is visible but laid out to 0x0
+window-frame-inbox-badge: ContentPresenter is visible but laid out to 1099x0
+today-store-problem: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-paused: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-paused: Polygon is visible but laid out to 0x0
+today-paused: Polygon is visible but laid out to 0x0
+today-paused: the text "Merges" is visible but laid out to 0x0
+today-paused: the text "2" is visible but laid out to 0x0
+today-paused: the text "Code reviews" is visible but laid out to 0x0
+today-paused: the text "2" is visible but laid out to 0x0
+today-paused: the text "Document reviews" is visible but laid out to 0x0
+today-paused: the text "1" is visible but laid out to 0x0
+today-paused: the text "First activity" is visible but laid out to 0x0
+today-paused: the text "09:12" is visible but laid out to 0x0
+today-paused: the text "Now" is visible but laid out to 0x0
+today-paused: the text "13:32" is visible but laid out to 0x0
+today-paused: the text "Unplanned items" is visible but laid out to 0x0
+today-paused: the text "1" is visible but laid out to 0x0
+today-paused: ScrollBar is visible but laid out to 0x0
+today-paused: ScrollBar is visible but laid out to 0x0
+today-paused: ContentPresenter is visible but laid out to 1099x0
+today-sealed: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-sealed: Polygon is visible but laid out to 0x0
+today-sealed: Polygon is visible but laid out to 0x0
+today-sealed: the text "Merges" is visible but laid out to 0x0
+today-sealed: the text "2" is visible but laid out to 0x0
+today-sealed: the text "Code reviews" is visible but laid out to 0x0
+today-sealed: the text "2" is visible but laid out to 0x0
+today-sealed: the text "Document reviews" is visible but laid out to 0x0
+today-sealed: the text "1" is visible but laid out to 0x0
+today-sealed: the text "First activity" is visible but laid out to 0x0
+today-sealed: the text "09:12" is visible but laid out to 0x0
+today-sealed: the text "Now" is visible but laid out to 0x0
+today-sealed: the text "13:32" is visible but laid out to 0x0
+today-sealed: the text "Unplanned items" is visible but laid out to 0x0
+today-sealed: the text "1" is visible but laid out to 0x0
+today-sealed: ScrollBar is visible but laid out to 0x0
+today-sealed: ScrollBar is visible but laid out to 0x0
+today-sealed: ContentPresenter is visible but laid out to 1099x0
+today-edited-after-wrap-up: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-edited-after-wrap-up: Polygon is visible but laid out to 0x0
+today-edited-after-wrap-up: Polygon is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "Merges" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "2" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "Code reviews" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "2" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "Document reviews" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "1" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "First activity" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "09:12" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "Now" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "13:32" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "Unplanned items" is visible but laid out to 0x0
+today-edited-after-wrap-up: the text "1" is visible but laid out to 0x0
+today-edited-after-wrap-up: ScrollBar is visible but laid out to 0x0
+today-edited-after-wrap-up: ScrollBar is visible but laid out to 0x0
+today-edited-after-wrap-up: ContentPresenter is visible but laid out to 1099x0
+today-yesterday-open: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-yesterday-open: Polygon is visible but laid out to 0x0
+today-yesterday-open: Polygon is visible but laid out to 0x0
+today-yesterday-open: ScrollBar is visible but laid out to 0x0
+today-yesterday-open: ScrollBar is visible but laid out to 0x0
+today-yesterday-open: ContentPresenter is visible but laid out to 93x0
+today-closed-unsealed: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-closed-unsealed: Polygon is visible but laid out to 0x0
+today-closed-unsealed: Polygon is visible but laid out to 0x0
+today-closed-unsealed: ScrollBar is visible but laid out to 0x0
+today-closed-unsealed: ScrollBar is visible but laid out to 0x0
+today-closed-unsealed: ContentPresenter is visible but laid out to 93x0
+today-leave: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-leave: Polygon is visible but laid out to 0x0
+today-leave: Polygon is visible but laid out to 0x0
+today-sick: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-sick: Polygon is visible but laid out to 0x0
+today-sick: Polygon is visible but laid out to 0x0
+today-holiday: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-holiday: Polygon is visible but laid out to 0x0
+today-holiday: Polygon is visible but laid out to 0x0
+today-weekend: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-first-sync: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-first-sync: ScrollBar is visible but laid out to 0x0
+today-first-sync: ScrollBar is visible but laid out to 0x0
+today-first-sync: ContentPresenter is visible but laid out to 93x0
+today-learning: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-learning: ScrollBar is visible but laid out to 0x0
+today-learning: ScrollBar is visible but laid out to 0x0
+today-learning: ContentPresenter is visible but laid out to 93x0
+today-source-behind: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-source-behind: Polygon is visible but laid out to 0x0
+today-source-behind: Polygon is visible but laid out to 0x0
+today-source-behind: the text "Merges" is visible but laid out to 0x0
+today-source-behind: the text "2" is visible but laid out to 0x0
+today-source-behind: the text "Code reviews" is visible but laid out to 0x0
+today-source-behind: the text "2" is visible but laid out to 0x0
+today-source-behind: the text "Document reviews" is visible but laid out to 0x0
+today-source-behind: the text "1" is visible but laid out to 0x0
+today-source-behind: the text "First activity" is visible but laid out to 0x0
+today-source-behind: the text "09:12" is visible but laid out to 0x0
+today-source-behind: the text "Now" is visible but laid out to 0x0
+today-source-behind: the text "13:32" is visible but laid out to 0x0
+today-source-behind: the text "Unplanned items" is visible but laid out to 0x0
+today-source-behind: the text "1" is visible but laid out to 0x0
+today-source-behind: ScrollBar is visible but laid out to 0x0
+today-source-behind: ScrollBar is visible but laid out to 0x0
+today-source-behind: ContentPresenter is visible but laid out to 1099x0
+today-on-call: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-on-call: Polygon is visible but laid out to 0x0
+today-on-call: Polygon is visible but laid out to 0x0
+today-on-call: the text "Merges" is visible but laid out to 0x0
+today-on-call: the text "2" is visible but laid out to 0x0
+today-on-call: the text "Code reviews" is visible but laid out to 0x0
+today-on-call: the text "2" is visible but laid out to 0x0
+today-on-call: the text "Document reviews" is visible but laid out to 0x0
+today-on-call: the text "1" is visible but laid out to 0x0
+today-on-call: the text "First activity" is visible but laid out to 0x0
+today-on-call: the text "09:12" is visible but laid out to 0x0
+today-on-call: the text "Now" is visible but laid out to 0x0
+today-on-call: the text "13:32" is visible but laid out to 0x0
+today-on-call: the text "Unplanned items" is visible but laid out to 0x0
+today-on-call: the text "1" is visible but laid out to 0x0
+today-on-call: ScrollBar is visible but laid out to 0x0
+today-on-call: ScrollBar is visible but laid out to 0x0
+today-on-call: ContentPresenter is visible but laid out to 1099x0
+today-wrap-up-due: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-wrap-up-due: Polygon is visible but laid out to 0x0
+today-wrap-up-due: Polygon is visible but laid out to 0x0
+today-wrap-up-due: the text "Merges" is visible but laid out to 0x0
+today-wrap-up-due: the text "2" is visible but laid out to 0x0
+today-wrap-up-due: the text "Code reviews" is visible but laid out to 0x0
+today-wrap-up-due: the text "2" is visible but laid out to 0x0
+today-wrap-up-due: the text "Document reviews" is visible but laid out to 0x0
+today-wrap-up-due: the text "1" is visible but laid out to 0x0
+today-wrap-up-due: the text "First activity" is visible but laid out to 0x0
+today-wrap-up-due: the text "09:12" is visible but laid out to 0x0
+today-wrap-up-due: the text "Now" is visible but laid out to 0x0
+today-wrap-up-due: the text "13:32" is visible but laid out to 0x0
+today-wrap-up-due: the text "Unplanned items" is visible but laid out to 0x0
+today-wrap-up-due: the text "1" is visible but laid out to 0x0
+today-wrap-up-due: ScrollBar is visible but laid out to 0x0
+today-wrap-up-due: ScrollBar is visible but laid out to 0x0
+today-wrap-up-due: ContentPresenter is visible but laid out to 1099x0
+today-nothing-logged: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-nothing-logged: Polygon is visible but laid out to 0x0
+today-nothing-logged: Polygon is visible but laid out to 0x0
+today-nothing-logged: ScrollBar is visible but laid out to 0x0
+today-nothing-logged: ScrollBar is visible but laid out to 0x0
+today-nothing-logged: ContentPresenter is visible but laid out to 93x0
+today-plan-settled: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-plan-settled: Polygon is visible but laid out to 0x0
+today-plan-settled: Polygon is visible but laid out to 0x0
+today-plan-settled: the text "Merges" is visible but laid out to 0x0
+today-plan-settled: the text "2" is visible but laid out to 0x0
+today-plan-settled: the text "Code reviews" is visible but laid out to 0x0
+today-plan-settled: the text "2" is visible but laid out to 0x0
+today-plan-settled: the text "Document reviews" is visible but laid out to 0x0
+today-plan-settled: the text "1" is visible but laid out to 0x0
+today-plan-settled: the text "First activity" is visible but laid out to 0x0
+today-plan-settled: the text "09:12" is visible but laid out to 0x0
+today-plan-settled: the text "Now" is visible but laid out to 0x0
+today-plan-settled: the text "13:32" is visible but laid out to 0x0
+today-plan-settled: the text "Unplanned items" is visible but laid out to 0x0
+today-plan-settled: the text "1" is visible but laid out to 0x0
+today-plan-settled: ScrollBar is visible but laid out to 0x0
+today-plan-settled: ScrollBar is visible but laid out to 0x0
+today-plan-settled: ContentPresenter is visible but laid out to 1099x0
+today-morning: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-morning: Polygon is visible but laid out to 0x0
+today-morning: Polygon is visible but laid out to 0x0
+today-morning: ScrollBar is visible but laid out to 0x0
+today-morning: ScrollBar is visible but laid out to 0x0
+today-morning: ContentPresenter is visible but laid out to 93x0
+today-planned: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-planned: Polygon is visible but laid out to 0x0
+today-planned: Polygon is visible but laid out to 0x0
+today-planned: the text "Merges" is visible but laid out to 0x0
+today-planned: the text "2" is visible but laid out to 0x0
+today-planned: the text "Code reviews" is visible but laid out to 0x0
+today-planned: the text "2" is visible but laid out to 0x0
+today-planned: the text "Document reviews" is visible but laid out to 0x0
+today-planned: the text "1" is visible but laid out to 0x0
+today-planned: the text "First activity" is visible but laid out to 0x0
+today-planned: the text "09:12" is visible but laid out to 0x0
+today-planned: the text "Now" is visible but laid out to 0x0
+today-planned: the text "13:32" is visible but laid out to 0x0
+today-planned: the text "Unplanned items" is visible but laid out to 0x0
+today-planned: the text "1" is visible but laid out to 0x0
+today-planned: ScrollBar is visible but laid out to 0x0
+today-planned: ScrollBar is visible but laid out to 0x0
+today-planned: ContentPresenter is visible but laid out to 1099x0
+today-in-rhythm: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-in-rhythm: Polygon is visible but laid out to 0x0
+today-in-rhythm: Polygon is visible but laid out to 0x0
+today-in-rhythm: the text "Merges" is visible but laid out to 0x0
+today-in-rhythm: the text "2" is visible but laid out to 0x0
+today-in-rhythm: the text "Code reviews" is visible but laid out to 0x0
+today-in-rhythm: the text "2" is visible but laid out to 0x0
+today-in-rhythm: the text "Document reviews" is visible but laid out to 0x0
+today-in-rhythm: the text "1" is visible but laid out to 0x0
+today-in-rhythm: the text "First activity" is visible but laid out to 0x0
+today-in-rhythm: the text "09:12" is visible but laid out to 0x0
+today-in-rhythm: the text "Now" is visible but laid out to 0x0
+today-in-rhythm: the text "13:32" is visible but laid out to 0x0
+today-in-rhythm: the text "Unplanned items" is visible but laid out to 0x0
+today-in-rhythm: the text "1" is visible but laid out to 0x0
+today-in-rhythm: ScrollBar is visible but laid out to 0x0
+today-in-rhythm: ScrollBar is visible but laid out to 0x0
+today-in-rhythm: ContentPresenter is visible but laid out to 1099x0
+today-more-than-usual: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-more-than-usual: Polygon is visible but laid out to 0x0
+today-more-than-usual: Polygon is visible but laid out to 0x0
+today-more-than-usual: the text "Merges" is visible but laid out to 0x0
+today-more-than-usual: the text "2" is visible but laid out to 0x0
+today-more-than-usual: the text "Code reviews" is visible but laid out to 0x0
+today-more-than-usual: the text "2" is visible but laid out to 0x0
+today-more-than-usual: the text "Document reviews" is visible but laid out to 0x0
+today-more-than-usual: the text "1" is visible but laid out to 0x0
+today-more-than-usual: the text "First activity" is visible but laid out to 0x0
+today-more-than-usual: the text "09:12" is visible but laid out to 0x0
+today-more-than-usual: the text "Now" is visible but laid out to 0x0
+today-more-than-usual: the text "13:32" is visible but laid out to 0x0
+today-more-than-usual: the text "Unplanned items" is visible but laid out to 0x0
+today-more-than-usual: the text "1" is visible but laid out to 0x0
+today-more-than-usual: ScrollBar is visible but laid out to 0x0
+today-more-than-usual: ScrollBar is visible but laid out to 0x0
+today-more-than-usual: ContentPresenter is visible but laid out to 1099x0
+today-fewer-than-usual: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-fewer-than-usual: Polygon is visible but laid out to 0x0
+today-fewer-than-usual: Polygon is visible but laid out to 0x0
+today-fewer-than-usual: the text "Merges" is visible but laid out to 0x0
+today-fewer-than-usual: the text "2" is visible but laid out to 0x0
+today-fewer-than-usual: the text "Code reviews" is visible but laid out to 0x0
+today-fewer-than-usual: the text "2" is visible but laid out to 0x0
+today-fewer-than-usual: the text "Document reviews" is visible but laid out to 0x0
+today-fewer-than-usual: the text "1" is visible but laid out to 0x0
+today-fewer-than-usual: the text "First activity" is visible but laid out to 0x0
+today-fewer-than-usual: the text "09:12" is visible but laid out to 0x0
+today-fewer-than-usual: the text "Now" is visible but laid out to 0x0
+today-fewer-than-usual: the text "13:32" is visible but laid out to 0x0
+today-fewer-than-usual: the text "Unplanned items" is visible but laid out to 0x0
+today-fewer-than-usual: the text "1" is visible but laid out to 0x0
+today-fewer-than-usual: ScrollBar is visible but laid out to 0x0
+today-fewer-than-usual: ScrollBar is visible but laid out to 0x0
+today-fewer-than-usual: ContentPresenter is visible but laid out to 1099x0
+today-metrics-pictures: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-metrics-pictures: Polygon is visible but laid out to 0x0
+today-metrics-pictures: Polygon is visible but laid out to 0x0
+today-metrics-pictures: the text "Merges" is visible but laid out to 0x0
+today-metrics-pictures: the text "2" is visible but laid out to 0x0
+today-metrics-pictures: the text "Code reviews" is visible but laid out to 0x0
+today-metrics-pictures: the text "2" is visible but laid out to 0x0
+today-metrics-pictures: the text "Document reviews" is visible but laid out to 0x0
+today-metrics-pictures: the text "1" is visible but laid out to 0x0
+today-metrics-pictures: the text "First activity" is visible but laid out to 0x0
+today-metrics-pictures: the text "09:12" is visible but laid out to 0x0
+today-metrics-pictures: the text "Now" is visible but laid out to 0x0
+today-metrics-pictures: the text "13:32" is visible but laid out to 0x0
+today-metrics-pictures: the text "Unplanned items" is visible but laid out to 0x0
+today-metrics-pictures: the text "1" is visible but laid out to 0x0
+today-metrics-pictures: ScrollBar is visible but laid out to 0x0
+today-metrics-pictures: ScrollBar is visible but laid out to 0x0
+today-metrics-pictures: ContentPresenter is visible but laid out to 899x0
+today-earlier-day: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-earlier-day: Polygon is visible but laid out to 0x0
+today-earlier-day: Polygon is visible but laid out to 0x0
+today-earlier-day: the text "Merges" is visible but laid out to 0x0
+today-earlier-day: the text "2" is visible but laid out to 0x0
+today-earlier-day: the text "Code reviews" is visible but laid out to 0x0
+today-earlier-day: the text "2" is visible but laid out to 0x0
+today-earlier-day: the text "Document reviews" is visible but laid out to 0x0
+today-earlier-day: the text "1" is visible but laid out to 0x0
+today-earlier-day: the text "First activity" is visible but laid out to 0x0
+today-earlier-day: the text "09:12" is visible but laid out to 0x0
+today-earlier-day: the text "Now" is visible but laid out to 0x0
+today-earlier-day: the text "13:32" is visible but laid out to 0x0
+today-earlier-day: the text "Unplanned items" is visible but laid out to 0x0
+today-earlier-day: the text "1" is visible but laid out to 0x0
+today-earlier-day: ScrollBar is visible but laid out to 0x0
+today-earlier-day: ScrollBar is visible but laid out to 0x0
+today-earlier-day: ContentPresenter is visible but laid out to 1099x0
+today-sealed-day: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-sealed-day: Polygon is visible but laid out to 0x0
+today-sealed-day: Polygon is visible but laid out to 0x0
+today-sealed-day: the text "Merges" is visible but laid out to 0x0
+today-sealed-day: the text "2" is visible but laid out to 0x0
+today-sealed-day: the text "Code reviews" is visible but laid out to 0x0
+today-sealed-day: the text "2" is visible but laid out to 0x0
+today-sealed-day: the text "Document reviews" is visible but laid out to 0x0
+today-sealed-day: the text "1" is visible but laid out to 0x0
+today-sealed-day: the text "First activity" is visible but laid out to 0x0
+today-sealed-day: the text "09:12" is visible but laid out to 0x0
+today-sealed-day: the text "Now" is visible but laid out to 0x0
+today-sealed-day: the text "13:32" is visible but laid out to 0x0
+today-sealed-day: the text "Unplanned items" is visible but laid out to 0x0
+today-sealed-day: the text "1" is visible but laid out to 0x0
+today-sealed-day: ScrollBar is visible but laid out to 0x0
+today-sealed-day: ScrollBar is visible but laid out to 0x0
+today-sealed-day: ContentPresenter is visible but laid out to 1099x0
+today-band-table: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-band-table: ScrollBar is visible but laid out to 0x0
+today-band-table: ScrollBar is visible but laid out to 0x0
+today-band-table: the text "Merges" is visible but laid out to 0x0
+today-band-table: the text "2" is visible but laid out to 0x0
+today-band-table: the text "Code reviews" is visible but laid out to 0x0
+today-band-table: the text "2" is visible but laid out to 0x0
+today-band-table: the text "Document reviews" is visible but laid out to 0x0
+today-band-table: the text "1" is visible but laid out to 0x0
+today-band-table: the text "First activity" is visible but laid out to 0x0
+today-band-table: the text "09:12" is visible but laid out to 0x0
+today-band-table: the text "Now" is visible but laid out to 0x0
+today-band-table: the text "13:32" is visible but laid out to 0x0
+today-band-table: the text "Unplanned items" is visible but laid out to 0x0
+today-band-table: the text "1" is visible but laid out to 0x0
+today-band-table: ScrollBar is visible but laid out to 0x0
+today-band-table: ScrollBar is visible but laid out to 0x0
+today-band-table: ContentPresenter is visible but laid out to 1099x0
+today-band-chart: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-band-chart: Polygon is visible but laid out to 0x0
+today-band-chart: Polygon is visible but laid out to 0x0
+today-band-chart: the text "Merges" is visible but laid out to 0x0
+today-band-chart: the text "2" is visible but laid out to 0x0
+today-band-chart: the text "Code reviews" is visible but laid out to 0x0
+today-band-chart: the text "2" is visible but laid out to 0x0
+today-band-chart: the text "Document reviews" is visible but laid out to 0x0
+today-band-chart: the text "1" is visible but laid out to 0x0
+today-band-chart: the text "First activity" is visible but laid out to 0x0
+today-band-chart: the text "09:12" is visible but laid out to 0x0
+today-band-chart: the text "Now" is visible but laid out to 0x0
+today-band-chart: the text "13:32" is visible but laid out to 0x0
+today-band-chart: the text "Unplanned items" is visible but laid out to 0x0
+today-band-chart: the text "1" is visible but laid out to 0x0
+today-band-chart: ScrollBar is visible but laid out to 0x0
+today-band-chart: ScrollBar is visible but laid out to 0x0
+today-band-chart: ContentPresenter is visible but laid out to 1099x0
+today-yesterday-card: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-yesterday-card: Polygon is visible but laid out to 0x0
+today-yesterday-card: Polygon is visible but laid out to 0x0
+today-yesterday-card: the text "Merges" is visible but laid out to 0x0
+today-yesterday-card: the text "2" is visible but laid out to 0x0
+today-yesterday-card: the text "Code reviews" is visible but laid out to 0x0
+today-yesterday-card: the text "2" is visible but laid out to 0x0
+today-yesterday-card: the text "Document reviews" is visible but laid out to 0x0
+today-yesterday-card: the text "1" is visible but laid out to 0x0
+today-yesterday-card: the text "First activity" is visible but laid out to 0x0
+today-yesterday-card: the text "09:12" is visible but laid out to 0x0
+today-yesterday-card: the text "Now" is visible but laid out to 0x0
+today-yesterday-card: the text "13:32" is visible but laid out to 0x0
+today-yesterday-card: the text "Unplanned items" is visible but laid out to 0x0
+today-yesterday-card: the text "1" is visible but laid out to 0x0
+today-yesterday-card: ScrollBar is visible but laid out to 0x0
+today-yesterday-card: ScrollBar is visible but laid out to 0x0
+today-yesterday-card: ContentPresenter is visible but laid out to 1099x0
+today-band-contrast: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-band-contrast: Polygon is visible but laid out to 0x0
+today-band-contrast: Polygon is visible but laid out to 0x0
+today-band-contrast: Polygon is visible but laid out to 0x0
+today-band-contrast: the text "Merges" is visible but laid out to 0x0
+today-band-contrast: the text "2" is visible but laid out to 0x0
+today-band-contrast: the text "Code reviews" is visible but laid out to 0x0
+today-band-contrast: the text "2" is visible but laid out to 0x0
+today-band-contrast: the text "Document reviews" is visible but laid out to 0x0
+today-band-contrast: the text "1" is visible but laid out to 0x0
+today-band-contrast: the text "First activity" is visible but laid out to 0x0
+today-band-contrast: the text "09:12" is visible but laid out to 0x0
+today-band-contrast: the text "Now" is visible but laid out to 0x0
+today-band-contrast: the text "13:32" is visible but laid out to 0x0
+today-band-contrast: the text "Unplanned items" is visible but laid out to 0x0
+today-band-contrast: the text "1" is visible but laid out to 0x0
+today-band-contrast: ScrollBar is visible but laid out to 0x0
+today-band-contrast: ScrollBar is visible but laid out to 0x0
+today-band-contrast: ContentPresenter is visible but laid out to 1099x0
+today-width-wide: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-width-wide: Polygon is visible but laid out to 0x0
+today-width-wide: Polygon is visible but laid out to 0x0
+today-width-wide: the text "Merges" is visible but laid out to 0x0
+today-width-wide: the text "2" is visible but laid out to 0x0
+today-width-wide: the text "Code reviews" is visible but laid out to 0x0
+today-width-wide: the text "2" is visible but laid out to 0x0
+today-width-wide: the text "Document reviews" is visible but laid out to 0x0
+today-width-wide: the text "1" is visible but laid out to 0x0
+today-width-wide: the text "First activity" is visible but laid out to 0x0
+today-width-wide: the text "09:12" is visible but laid out to 0x0
+today-width-wide: the text "Now" is visible but laid out to 0x0
+today-width-wide: the text "13:32" is visible but laid out to 0x0
+today-width-wide: the text "Unplanned items" is visible but laid out to 0x0
+today-width-wide: the text "1" is visible but laid out to 0x0
+today-width-wide: ScrollBar is visible but laid out to 0x0
+today-width-wide: ScrollBar is visible but laid out to 0x0
+today-width-wide: ContentPresenter is visible but laid out to 899x0
+today-width-narrow: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-width-narrow: Polygon is visible but laid out to 0x0
+today-width-narrow: Polygon is visible but laid out to 0x0
+today-width-narrow: the text "Merges" is visible but laid out to 0x0
+today-width-narrow: the text "2" is visible but laid out to 0x0
+today-width-narrow: the text "Code reviews" is visible but laid out to 0x0
+today-width-narrow: the text "2" is visible but laid out to 0x0
+today-width-narrow: the text "Document reviews" is visible but laid out to 0x0
+today-width-narrow: the text "1" is visible but laid out to 0x0
+today-width-narrow: the text "First activity" is visible but laid out to 0x0
+today-width-narrow: the text "09:12" is visible but laid out to 0x0
+today-width-narrow: the text "Now" is visible but laid out to 0x0
+today-width-narrow: the text "13:32" is visible but laid out to 0x0
+today-width-narrow: the text "Unplanned items" is visible but laid out to 0x0
+today-width-narrow: the text "1" is visible but laid out to 0x0
+today-width-narrow: ScrollBar is visible but laid out to 0x0
+today-width-narrow: ScrollBar is visible but laid out to 0x0
+today-width-narrow: ContentPresenter is visible but laid out to 659x0
+today-width-compact: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-width-compact: Polygon is visible but laid out to 0x0
+today-width-compact: Polygon is visible but laid out to 0x0
+today-width-compact: the text "Merges" is visible but laid out to 0x0
+today-width-compact: the text "2" is visible but laid out to 0x0
+today-width-compact: the text "Code reviews" is visible but laid out to 0x0
+today-width-compact: the text "2" is visible but laid out to 0x0
+today-width-compact: the text "Document reviews" is visible but laid out to 0x0
+today-width-compact: the text "1" is visible but laid out to 0x0
+today-width-compact: the text "First activity" is visible but laid out to 0x0
+today-width-compact: the text "09:12" is visible but laid out to 0x0
+today-width-compact: the text "Now" is visible but laid out to 0x0
+today-width-compact: the text "13:32" is visible but laid out to 0x0
+today-width-compact: the text "Unplanned items" is visible but laid out to 0x0
+today-width-compact: the text "1" is visible but laid out to 0x0
+today-width-compact: ScrollBar is visible but laid out to 0x0
+today-width-compact: ScrollBar is visible but laid out to 0x0
+today-width-compact: ContentPresenter is visible but laid out to 319x0
+today-hero-tempo: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-hero-tempo: Polygon is visible but laid out to 0x0
+today-hero-tempo: Polygon is visible but laid out to 0x0
+today-hero-tempo: the text "Merges" is visible but laid out to 0x0
+today-hero-tempo: the text "2" is visible but laid out to 0x0
+today-hero-tempo: the text "Code reviews" is visible but laid out to 0x0
+today-hero-tempo: the text "2" is visible but laid out to 0x0
+today-hero-tempo: the text "Document reviews" is visible but laid out to 0x0
+today-hero-tempo: the text "1" is visible but laid out to 0x0
+today-hero-tempo: the text "First activity" is visible but laid out to 0x0
+today-hero-tempo: the text "09:12" is visible but laid out to 0x0
+today-hero-tempo: the text "Now" is visible but laid out to 0x0
+today-hero-tempo: the text "13:32" is visible but laid out to 0x0
+today-hero-tempo: the text "Unplanned items" is visible but laid out to 0x0
+today-hero-tempo: the text "1" is visible but laid out to 0x0
+today-hero-tempo: ScrollBar is visible but laid out to 0x0
+today-hero-tempo: ScrollBar is visible but laid out to 0x0
+today-hero-tempo: ContentPresenter is visible but laid out to 899x0
+today-day-off: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-sentence-two-lengths: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-sentence-two-lengths: Polygon is visible but laid out to 0x0
+today-sentence-two-lengths: Polygon is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Merges" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "2" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Code reviews" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "2" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Document reviews" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "1" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "First activity" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "09:12" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Now" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "13:32" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Unplanned items" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "1" is visible but laid out to 0x0
+today-sentence-two-lengths: ScrollBar is visible but laid out to 0x0
+today-sentence-two-lengths: ScrollBar is visible but laid out to 0x0
+today-sentence-two-lengths: ContentPresenter is visible but laid out to 799x0
+today-sentence-two-lengths: Polygon is visible but laid out to 0x0
+today-sentence-two-lengths: Polygon is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Merges" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "2" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Code reviews" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "2" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Document reviews" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "1" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "First activity" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "09:12" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Now" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "13:32" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "Unplanned items" is visible but laid out to 0x0
+today-sentence-two-lengths: the text "1" is visible but laid out to 0x0
+today-sentence-two-lengths: ScrollBar is visible but laid out to 0x0
+today-sentence-two-lengths: ScrollBar is visible but laid out to 0x0
+today-sentence-two-lengths: ContentPresenter is visible but laid out to 799x0
+today-log-typed: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-log-typed: Polygon is visible but laid out to 0x0
+today-log-typed: Polygon is visible but laid out to 0x0
+today-log-typed: the text "Merges" is visible but laid out to 0x0
+today-log-typed: the text "2" is visible but laid out to 0x0
+today-log-typed: the text "Code reviews" is visible but laid out to 0x0
+today-log-typed: the text "2" is visible but laid out to 0x0
+today-log-typed: the text "Document reviews" is visible but laid out to 0x0
+today-log-typed: the text "1" is visible but laid out to 0x0
+today-log-typed: the text "First activity" is visible but laid out to 0x0
+today-log-typed: the text "09:12" is visible but laid out to 0x0
+today-log-typed: the text "Now" is visible but laid out to 0x0
+today-log-typed: the text "13:32" is visible but laid out to 0x0
+today-log-typed: the text "Unplanned items" is visible but laid out to 0x0
+today-log-typed: the text "1" is visible but laid out to 0x0
+today-log-typed: ScrollBar is visible but laid out to 0x0
+today-log-typed: ScrollBar is visible but laid out to 0x0
+today-log-typed: ContentPresenter is visible but laid out to 955x0
+today-nothing-yet: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-nothing-yet: Polygon is visible but laid out to 0x0
+today-nothing-yet: Polygon is visible but laid out to 0x0
+today-nothing-yet: ScrollBar is visible but laid out to 0x0
+today-nothing-yet: ScrollBar is visible but laid out to 0x0
+today-nothing-yet: ContentPresenter is visible but laid out to 1099x0
+today-store-busy: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-store-disk-full: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-store-newer-schema: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-store-corrupt: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-store-denied: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-paused: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-paused: Polygon is visible but laid out to 0x0
+today-state-paused: Polygon is visible but laid out to 0x0
+today-state-paused: the text "Merges" is visible but laid out to 0x0
+today-state-paused: the text "2" is visible but laid out to 0x0
+today-state-paused: the text "Code reviews" is visible but laid out to 0x0
+today-state-paused: the text "2" is visible but laid out to 0x0
+today-state-paused: the text "Document reviews" is visible but laid out to 0x0
+today-state-paused: the text "1" is visible but laid out to 0x0
+today-state-paused: the text "First activity" is visible but laid out to 0x0
+today-state-paused: the text "09:12" is visible but laid out to 0x0
+today-state-paused: the text "Now" is visible but laid out to 0x0
+today-state-paused: the text "13:32" is visible but laid out to 0x0
+today-state-paused: the text "Unplanned items" is visible but laid out to 0x0
+today-state-paused: the text "1" is visible but laid out to 0x0
+today-state-paused: ScrollBar is visible but laid out to 0x0
+today-state-paused: ScrollBar is visible but laid out to 0x0
+today-state-paused: ContentPresenter is visible but laid out to 1099x0
+today-state-sealed: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-sealed: Polygon is visible but laid out to 0x0
+today-state-sealed: Polygon is visible but laid out to 0x0
+today-state-sealed: the text "Merges" is visible but laid out to 0x0
+today-state-sealed: the text "2" is visible but laid out to 0x0
+today-state-sealed: the text "Code reviews" is visible but laid out to 0x0
+today-state-sealed: the text "2" is visible but laid out to 0x0
+today-state-sealed: the text "Document reviews" is visible but laid out to 0x0
+today-state-sealed: the text "1" is visible but laid out to 0x0
+today-state-sealed: the text "First activity" is visible but laid out to 0x0
+today-state-sealed: the text "09:12" is visible but laid out to 0x0
+today-state-sealed: the text "Now" is visible but laid out to 0x0
+today-state-sealed: the text "13:32" is visible but laid out to 0x0
+today-state-sealed: the text "Unplanned items" is visible but laid out to 0x0
+today-state-sealed: the text "1" is visible but laid out to 0x0
+today-state-sealed: ScrollBar is visible but laid out to 0x0
+today-state-sealed: ScrollBar is visible but laid out to 0x0
+today-state-sealed: ContentPresenter is visible but laid out to 1099x0
+today-state-edited-after-wrap-up: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-edited-after-wrap-up: Polygon is visible but laid out to 0x0
+today-state-edited-after-wrap-up: Polygon is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "Merges" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "2" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "Code reviews" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "2" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "Document reviews" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "1" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "First activity" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "09:12" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "Now" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "13:32" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "Unplanned items" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: the text "1" is visible but laid out to 0x0
+today-state-edited-after-wrap-up: ScrollBar is visible but laid out to 0x0
+today-state-edited-after-wrap-up: ScrollBar is visible but laid out to 0x0
+today-state-edited-after-wrap-up: ContentPresenter is visible but laid out to 1099x0
+today-state-yesterday-open: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-yesterday-open: Polygon is visible but laid out to 0x0
+today-state-yesterday-open: Polygon is visible but laid out to 0x0
+today-state-yesterday-open: the text "Merges" is visible but laid out to 0x0
+today-state-yesterday-open: the text "2" is visible but laid out to 0x0
+today-state-yesterday-open: the text "Code reviews" is visible but laid out to 0x0
+today-state-yesterday-open: the text "2" is visible but laid out to 0x0
+today-state-yesterday-open: the text "Document reviews" is visible but laid out to 0x0
+today-state-yesterday-open: the text "1" is visible but laid out to 0x0
+today-state-yesterday-open: the text "First activity" is visible but laid out to 0x0
+today-state-yesterday-open: the text "09:12" is visible but laid out to 0x0
+today-state-yesterday-open: the text "Now" is visible but laid out to 0x0
+today-state-yesterday-open: the text "13:32" is visible but laid out to 0x0
+today-state-yesterday-open: the text "Unplanned items" is visible but laid out to 0x0
+today-state-yesterday-open: the text "1" is visible but laid out to 0x0
+today-state-yesterday-open: ScrollBar is visible but laid out to 0x0
+today-state-yesterday-open: ScrollBar is visible but laid out to 0x0
+today-state-yesterday-open: ContentPresenter is visible but laid out to 1099x0
+today-state-closed-unsealed: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-closed-unsealed: Polygon is visible but laid out to 0x0
+today-state-closed-unsealed: Polygon is visible but laid out to 0x0
+today-state-closed-unsealed: the text "Merges" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "2" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "Code reviews" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "2" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "Document reviews" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "1" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "First activity" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "09:12" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "Now" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "13:32" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "Unplanned items" is visible but laid out to 0x0
+today-state-closed-unsealed: the text "1" is visible but laid out to 0x0
+today-state-closed-unsealed: ScrollBar is visible but laid out to 0x0
+today-state-closed-unsealed: ScrollBar is visible but laid out to 0x0
+today-state-closed-unsealed: ContentPresenter is visible but laid out to 1099x0
+today-state-leave: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-leave: Polygon is visible but laid out to 0x0
+today-state-leave: Polygon is visible but laid out to 0x0
+today-state-sick: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-sick: Polygon is visible but laid out to 0x0
+today-state-sick: Polygon is visible but laid out to 0x0
+today-state-holiday: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-holiday: Polygon is visible but laid out to 0x0
+today-state-holiday: Polygon is visible but laid out to 0x0
+today-state-weekend: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-first-sync: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-first-sync: the text "Merges" is visible but laid out to 0x0
+today-state-first-sync: the text "2" is visible but laid out to 0x0
+today-state-first-sync: the text "Code reviews" is visible but laid out to 0x0
+today-state-first-sync: the text "2" is visible but laid out to 0x0
+today-state-first-sync: the text "Document reviews" is visible but laid out to 0x0
+today-state-first-sync: the text "1" is visible but laid out to 0x0
+today-state-first-sync: the text "First activity" is visible but laid out to 0x0
+today-state-first-sync: the text "09:12" is visible but laid out to 0x0
+today-state-first-sync: the text "Now" is visible but laid out to 0x0
+today-state-first-sync: the text "13:32" is visible but laid out to 0x0
+today-state-first-sync: the text "Unplanned items" is visible but laid out to 0x0
+today-state-first-sync: the text "1" is visible but laid out to 0x0
+today-state-first-sync: ScrollBar is visible but laid out to 0x0
+today-state-first-sync: ScrollBar is visible but laid out to 0x0
+today-state-first-sync: ContentPresenter is visible but laid out to 1099x0
+today-state-learning: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-learning: the text "Merges" is visible but laid out to 0x0
+today-state-learning: the text "2" is visible but laid out to 0x0
+today-state-learning: the text "Code reviews" is visible but laid out to 0x0
+today-state-learning: the text "2" is visible but laid out to 0x0
+today-state-learning: the text "Document reviews" is visible but laid out to 0x0
+today-state-learning: the text "1" is visible but laid out to 0x0
+today-state-learning: the text "First activity" is visible but laid out to 0x0
+today-state-learning: the text "09:12" is visible but laid out to 0x0
+today-state-learning: the text "Now" is visible but laid out to 0x0
+today-state-learning: the text "13:32" is visible but laid out to 0x0
+today-state-learning: the text "Unplanned items" is visible but laid out to 0x0
+today-state-learning: the text "1" is visible but laid out to 0x0
+today-state-learning: ScrollBar is visible but laid out to 0x0
+today-state-learning: ScrollBar is visible but laid out to 0x0
+today-state-learning: ContentPresenter is visible but laid out to 1099x0
+today-state-source-behind: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-source-behind: Polygon is visible but laid out to 0x0
+today-state-source-behind: Polygon is visible but laid out to 0x0
+today-state-source-behind: the text "Merges" is visible but laid out to 0x0
+today-state-source-behind: the text "2" is visible but laid out to 0x0
+today-state-source-behind: the text "Code reviews" is visible but laid out to 0x0
+today-state-source-behind: the text "2" is visible but laid out to 0x0
+today-state-source-behind: the text "Document reviews" is visible but laid out to 0x0
+today-state-source-behind: the text "1" is visible but laid out to 0x0
+today-state-source-behind: the text "First activity" is visible but laid out to 0x0
+today-state-source-behind: the text "09:12" is visible but laid out to 0x0
+today-state-source-behind: the text "Now" is visible but laid out to 0x0
+today-state-source-behind: the text "13:32" is visible but laid out to 0x0
+today-state-source-behind: the text "Unplanned items" is visible but laid out to 0x0
+today-state-source-behind: the text "1" is visible but laid out to 0x0
+today-state-source-behind: ScrollBar is visible but laid out to 0x0
+today-state-source-behind: ScrollBar is visible but laid out to 0x0
+today-state-source-behind: ContentPresenter is visible but laid out to 1099x0
+today-state-on-call: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-on-call: Polygon is visible but laid out to 0x0
+today-state-on-call: Polygon is visible but laid out to 0x0
+today-state-on-call: the text "Merges" is visible but laid out to 0x0
+today-state-on-call: the text "2" is visible but laid out to 0x0
+today-state-on-call: the text "Code reviews" is visible but laid out to 0x0
+today-state-on-call: the text "2" is visible but laid out to 0x0
+today-state-on-call: the text "Document reviews" is visible but laid out to 0x0
+today-state-on-call: the text "1" is visible but laid out to 0x0
+today-state-on-call: the text "First activity" is visible but laid out to 0x0
+today-state-on-call: the text "09:12" is visible but laid out to 0x0
+today-state-on-call: the text "Now" is visible but laid out to 0x0
+today-state-on-call: the text "13:32" is visible but laid out to 0x0
+today-state-on-call: the text "Unplanned items" is visible but laid out to 0x0
+today-state-on-call: the text "1" is visible but laid out to 0x0
+today-state-on-call: ScrollBar is visible but laid out to 0x0
+today-state-on-call: ScrollBar is visible but laid out to 0x0
+today-state-on-call: ContentPresenter is visible but laid out to 1099x0
+today-state-wrap-up-due: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-wrap-up-due: Polygon is visible but laid out to 0x0
+today-state-wrap-up-due: Polygon is visible but laid out to 0x0
+today-state-wrap-up-due: the text "Merges" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "2" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "Code reviews" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "2" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "Document reviews" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "1" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "First activity" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "09:12" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "Now" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "13:32" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "Unplanned items" is visible but laid out to 0x0
+today-state-wrap-up-due: the text "1" is visible but laid out to 0x0
+today-state-wrap-up-due: ScrollBar is visible but laid out to 0x0
+today-state-wrap-up-due: ScrollBar is visible but laid out to 0x0
+today-state-wrap-up-due: ContentPresenter is visible but laid out to 1099x0
+today-state-nothing-logged: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-nothing-logged: Polygon is visible but laid out to 0x0
+today-state-nothing-logged: Polygon is visible but laid out to 0x0
+today-state-nothing-logged: the text "Merges" is visible but laid out to 0x0
+today-state-nothing-logged: the text "2" is visible but laid out to 0x0
+today-state-nothing-logged: the text "Code reviews" is visible but laid out to 0x0
+today-state-nothing-logged: the text "2" is visible but laid out to 0x0
+today-state-nothing-logged: the text "Document reviews" is visible but laid out to 0x0
+today-state-nothing-logged: the text "1" is visible but laid out to 0x0
+today-state-nothing-logged: the text "First activity" is visible but laid out to 0x0
+today-state-nothing-logged: the text "09:12" is visible but laid out to 0x0
+today-state-nothing-logged: the text "Now" is visible but laid out to 0x0
+today-state-nothing-logged: the text "13:32" is visible but laid out to 0x0
+today-state-nothing-logged: the text "Unplanned items" is visible but laid out to 0x0
+today-state-nothing-logged: the text "1" is visible but laid out to 0x0
+today-state-nothing-logged: ScrollBar is visible but laid out to 0x0
+today-state-nothing-logged: ScrollBar is visible but laid out to 0x0
+today-state-nothing-logged: ContentPresenter is visible but laid out to 1099x0
+today-state-plan-settled: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-plan-settled: Polygon is visible but laid out to 0x0
+today-state-plan-settled: Polygon is visible but laid out to 0x0
+today-state-plan-settled: the text "Merges" is visible but laid out to 0x0
+today-state-plan-settled: the text "2" is visible but laid out to 0x0
+today-state-plan-settled: the text "Code reviews" is visible but laid out to 0x0
+today-state-plan-settled: the text "2" is visible but laid out to 0x0
+today-state-plan-settled: the text "Document reviews" is visible but laid out to 0x0
+today-state-plan-settled: the text "1" is visible but laid out to 0x0
+today-state-plan-settled: the text "First activity" is visible but laid out to 0x0
+today-state-plan-settled: the text "09:12" is visible but laid out to 0x0
+today-state-plan-settled: the text "Now" is visible but laid out to 0x0
+today-state-plan-settled: the text "13:32" is visible but laid out to 0x0
+today-state-plan-settled: the text "Unplanned items" is visible but laid out to 0x0
+today-state-plan-settled: the text "1" is visible but laid out to 0x0
+today-state-plan-settled: ScrollBar is visible but laid out to 0x0
+today-state-plan-settled: ScrollBar is visible but laid out to 0x0
+today-state-plan-settled: ContentPresenter is visible but laid out to 1099x0
+today-state-morning: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-morning: Polygon is visible but laid out to 0x0
+today-state-morning: Polygon is visible but laid out to 0x0
+today-state-morning: the text "Merges" is visible but laid out to 0x0
+today-state-morning: the text "2" is visible but laid out to 0x0
+today-state-morning: the text "Code reviews" is visible but laid out to 0x0
+today-state-morning: the text "2" is visible but laid out to 0x0
+today-state-morning: the text "Document reviews" is visible but laid out to 0x0
+today-state-morning: the text "1" is visible but laid out to 0x0
+today-state-morning: the text "First activity" is visible but laid out to 0x0
+today-state-morning: the text "09:12" is visible but laid out to 0x0
+today-state-morning: the text "Now" is visible but laid out to 0x0
+today-state-morning: the text "13:32" is visible but laid out to 0x0
+today-state-morning: the text "Unplanned items" is visible but laid out to 0x0
+today-state-morning: the text "1" is visible but laid out to 0x0
+today-state-morning: ScrollBar is visible but laid out to 0x0
+today-state-morning: ScrollBar is visible but laid out to 0x0
+today-state-morning: ContentPresenter is visible but laid out to 1099x0
+today-state-planned: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-planned: Polygon is visible but laid out to 0x0
+today-state-planned: Polygon is visible but laid out to 0x0
+today-state-planned: the text "Merges" is visible but laid out to 0x0
+today-state-planned: the text "2" is visible but laid out to 0x0
+today-state-planned: the text "Code reviews" is visible but laid out to 0x0
+today-state-planned: the text "2" is visible but laid out to 0x0
+today-state-planned: the text "Document reviews" is visible but laid out to 0x0
+today-state-planned: the text "1" is visible but laid out to 0x0
+today-state-planned: the text "First activity" is visible but laid out to 0x0
+today-state-planned: the text "09:12" is visible but laid out to 0x0
+today-state-planned: the text "Now" is visible but laid out to 0x0
+today-state-planned: the text "13:32" is visible but laid out to 0x0
+today-state-planned: the text "Unplanned items" is visible but laid out to 0x0
+today-state-planned: the text "1" is visible but laid out to 0x0
+today-state-planned: ScrollBar is visible but laid out to 0x0
+today-state-planned: ScrollBar is visible but laid out to 0x0
+today-state-planned: ContentPresenter is visible but laid out to 1099x0
+today-state-in-rhythm: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-in-rhythm: Polygon is visible but laid out to 0x0
+today-state-in-rhythm: Polygon is visible but laid out to 0x0
+today-state-in-rhythm: the text "Merges" is visible but laid out to 0x0
+today-state-in-rhythm: the text "2" is visible but laid out to 0x0
+today-state-in-rhythm: the text "Code reviews" is visible but laid out to 0x0
+today-state-in-rhythm: the text "2" is visible but laid out to 0x0
+today-state-in-rhythm: the text "Document reviews" is visible but laid out to 0x0
+today-state-in-rhythm: the text "1" is visible but laid out to 0x0
+today-state-in-rhythm: the text "First activity" is visible but laid out to 0x0
+today-state-in-rhythm: the text "09:12" is visible but laid out to 0x0
+today-state-in-rhythm: the text "Now" is visible but laid out to 0x0
+today-state-in-rhythm: the text "13:32" is visible but laid out to 0x0
+today-state-in-rhythm: the text "Unplanned items" is visible but laid out to 0x0
+today-state-in-rhythm: the text "1" is visible but laid out to 0x0
+today-state-in-rhythm: ScrollBar is visible but laid out to 0x0
+today-state-in-rhythm: ScrollBar is visible but laid out to 0x0
+today-state-in-rhythm: ContentPresenter is visible but laid out to 1099x0
+today-state-more-than-usual: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-more-than-usual: Polygon is visible but laid out to 0x0
+today-state-more-than-usual: Polygon is visible but laid out to 0x0
+today-state-more-than-usual: the text "Merges" is visible but laid out to 0x0
+today-state-more-than-usual: the text "2" is visible but laid out to 0x0
+today-state-more-than-usual: the text "Code reviews" is visible but laid out to 0x0
+today-state-more-than-usual: the text "2" is visible but laid out to 0x0
+today-state-more-than-usual: the text "Document reviews" is visible but laid out to 0x0
+today-state-more-than-usual: the text "1" is visible but laid out to 0x0
+today-state-more-than-usual: the text "First activity" is visible but laid out to 0x0
+today-state-more-than-usual: the text "09:12" is visible but laid out to 0x0
+today-state-more-than-usual: the text "Now" is visible but laid out to 0x0
+today-state-more-than-usual: the text "13:32" is visible but laid out to 0x0
+today-state-more-than-usual: the text "Unplanned items" is visible but laid out to 0x0
+today-state-more-than-usual: the text "1" is visible but laid out to 0x0
+today-state-more-than-usual: ScrollBar is visible but laid out to 0x0
+today-state-more-than-usual: ScrollBar is visible but laid out to 0x0
+today-state-more-than-usual: ContentPresenter is visible but laid out to 1099x0
+today-state-fewer-than-usual: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-state-fewer-than-usual: Polygon is visible but laid out to 0x0
+today-state-fewer-than-usual: Polygon is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "Merges" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "2" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "Code reviews" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "2" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "Document reviews" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "1" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "First activity" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "09:12" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "Now" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "13:32" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "Unplanned items" is visible but laid out to 0x0
+today-state-fewer-than-usual: the text "1" is visible but laid out to 0x0
+today-state-fewer-than-usual: ScrollBar is visible but laid out to 0x0
+today-state-fewer-than-usual: ScrollBar is visible but laid out to 0x0
+today-state-fewer-than-usual: ContentPresenter is visible but laid out to 1099x0
+today-first-run: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+log-entries: ScrollBar is visible but laid out to 0x0
+log-entries: ScrollBar is visible but laid out to 0x0
+log-entries: ContentPresenter is visible but laid out to 320x0
+log-entries: ScrollBar is visible but laid out to 0x0
+log-entries: ScrollBar is visible but laid out to 0x0
+log-entries-discreet: ScrollBar is visible but laid out to 0x0
+log-entries-discreet: ScrollBar is visible but laid out to 0x0
+log-entries-discreet: ContentPresenter is visible but laid out to 320x0
+log-entries-discreet: ScrollBar is visible but laid out to 0x0
+log-entries-discreet: ScrollBar is visible but laid out to 0x0
+log-filtered: ScrollBar is visible but laid out to 0x0
+log-filtered: ScrollBar is visible but laid out to 0x0
+log-filtered: ContentPresenter is visible but laid out to 320x0
+log-filtered: ScrollBar is visible but laid out to 0x0
+log-filtered: ScrollBar is visible but laid out to 0x0
+log-nothing-matches: ScrollBar is visible but laid out to 0x0
+log-nothing-matches: ScrollBar is visible but laid out to 0x0
+log-nothing-matches: ContentPresenter is visible but laid out to 320x0
+log-nothing-matches: ScrollBar is visible but laid out to 0x0
+log-nothing-matches: ScrollBar is visible but laid out to 0x0
+log-after-wrap-up: ScrollBar is visible but laid out to 0x0
+log-after-wrap-up: ScrollBar is visible but laid out to 0x0
+log-after-wrap-up: ContentPresenter is visible but laid out to 320x0
+log-after-wrap-up: ScrollBar is visible but laid out to 0x0
+log-after-wrap-up: ScrollBar is visible but laid out to 0x0
+log-detail: ScrollBar is visible but laid out to 0x0
+log-detail: ScrollBar is visible but laid out to 0x0
+log-detail: ContentPresenter is visible but laid out to 320x0
+log-detail: ScrollBar is visible but laid out to 0x0
+log-detail: ScrollBar is visible but laid out to 0x0
+log-detail: ScrollBar is visible but laid out to 0x0
+log-detail: ScrollBar is visible but laid out to 0x0
+log-narrow-chips: ScrollBar is visible but laid out to 0x0
+log-narrow-chips: ScrollBar is visible but laid out to 0x0
+log-narrow-chips: ContentPresenter is visible but laid out to 320x0
+log-narrow-chips: ScrollBar is visible but laid out to 0x0
+log-narrow-chips: ScrollBar is visible but laid out to 0x0
+inbox-proposals: ScrollBar is visible but laid out to 0x0
+inbox-proposals: ScrollBar is visible but laid out to 0x0
+today-section: Polygon is visible but laid out to 0x0
+today-section: Polygon is visible but laid out to 0x0
+today-section: the text "Merges" is visible but laid out to 0x0
+today-section: the text "2" is visible but laid out to 0x0
+today-section: the text "Code reviews" is visible but laid out to 0x0
+today-section: the text "2" is visible but laid out to 0x0
+today-section: the text "Document reviews" is visible but laid out to 0x0
+today-section: the text "1" is visible but laid out to 0x0
+today-section: the text "First activity" is visible but laid out to 0x0
+today-section: the text "09:12" is visible but laid out to 0x0
+today-section: the text "Now" is visible but laid out to 0x0
+today-section: the text "13:32" is visible but laid out to 0x0
+today-section: the text "Unplanned items" is visible but laid out to 0x0
+today-section: the text "1" is visible but laid out to 0x0
+today-section: ScrollBar is visible but laid out to 0x0
+today-section: ScrollBar is visible but laid out to 0x0
+today-section: ContentPresenter is visible but laid out to 388x0
+today-section: ScrollBar is visible but laid out to 0x0
+today-section: ScrollBar is visible but laid out to 0x0
+log-section: ScrollBar is visible but laid out to 0x0
+log-section: ScrollBar is visible but laid out to 0x0
+log-section: ContentPresenter is visible but laid out to 320x0
+log-section: ScrollBar is visible but laid out to 0x0
+log-section: ScrollBar is visible but laid out to 0x0
+log-section: ScrollViewer is visible but laid out to 0x0
+today-section-discreet: Polygon is visible but laid out to 0x0
+today-section-discreet: Polygon is visible but laid out to 0x0
+today-section-discreet: the text "Merges" is visible but laid out to 0x0
+today-section-discreet: the text "2" is visible but laid out to 0x0
+today-section-discreet: the text "Code reviews" is visible but laid out to 0x0
+today-section-discreet: the text "2" is visible but laid out to 0x0
+today-section-discreet: the text "Document reviews" is visible but laid out to 0x0
+today-section-discreet: the text "1" is visible but laid out to 0x0
+today-section-discreet: the text "First activity" is visible but laid out to 0x0
+today-section-discreet: the text "09:12" is visible but laid out to 0x0
+today-section-discreet: the text "Now" is visible but laid out to 0x0
+today-section-discreet: the text "13:32" is visible but laid out to 0x0
+today-section-discreet: the text "Unplanned items" is visible but laid out to 0x0
+today-section-discreet: the text "1" is visible but laid out to 0x0
+today-section-discreet: ScrollBar is visible but laid out to 0x0
+today-section-discreet: ScrollBar is visible but laid out to 0x0
+today-section-discreet: ContentPresenter is visible but laid out to 388x0
+today-section-discreet: ScrollBar is visible but laid out to 0x0
+today-section-discreet: ScrollBar is visible but laid out to 0x0
+log-section-discreet: ScrollBar is visible but laid out to 0x0
+log-section-discreet: ScrollBar is visible but laid out to 0x0
+log-section-discreet: ContentPresenter is visible but laid out to 320x0
+log-section-discreet: ScrollBar is visible but laid out to 0x0
+log-section-discreet: ScrollBar is visible but laid out to 0x0
+log-section-discreet: ScrollViewer is visible but laid out to 0x0
+inbox-section-discreet: ScrollBar is visible but laid out to 0x0
+inbox-section-discreet: ScrollBar is visible but laid out to 0x0
+insights-section-skeleton: ScrollViewer is visible but laid out to 0x0
+today-section-refused: TextBlock is visible but laid out to 0x20
+today-section-refused: ScrollBar is visible but laid out to 0x0
+today-section-refused: ScrollBar is visible but laid out to 0x0
+log-section-refused: ScrollBar is visible but laid out to 0x0
+log-section-refused: ScrollBar is visible but laid out to 0x0
+log-section-refused: ContentPresenter is visible but laid out to 320x0
+log-section-refused: TextBlock is visible but laid out to 0x16
+log-section-refused: ScrollBar is visible but laid out to 0x0
+log-section-refused: ScrollBar is visible but laid out to 0x0
+log-section-refused: ScrollViewer is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: Line is visible but laid out to 0x0
+insights-section: the text "Week" is visible but laid out to 0x0
+insights-section: the text "Done" is visible but laid out to 0x0
+insights-section: the text "Share" is visible but laid out to 0x0
+insights-section: the text "W42" is visible but laid out to 0x0
+insights-section: the text "5 of 6" is visible but laid out to 0x0
+insights-section: the text "83%" is visible but laid out to 0x0
+insights-section: the text "W43" is visible but laid out to 0x0
+insights-section: the text "6 of 6" is visible but laid out to 0x0
+insights-section: the text "100%" is visible but laid out to 0x0
+insights-section: the text "W44" is visible but laid out to 0x0
+insights-section: the text "4 of 6" is visible but laid out to 0x0
+insights-section: the text "67%" is visible but laid out to 0x0
+insights-section: the text "W45" is visible but laid out to 0x0
+insights-section: the text "6 of 7" is visible but laid out to 0x0
+insights-section: the text "86%" is visible but laid out to 0x0
+insights-section: Path is visible but laid out to 0x0
+insights-section: Path is visible but laid out to 0x0
+insights-section: the text "Streak" is visible but laid out to 0x0
+insights-section: the text "Workdays" is visible but laid out to 0x0
+insights-section: the text "Sealed in a row" is visible but laid out to 0x0
+insights-section: the text "12" is visible but laid out to 0x0
+insights-section: the text "Milestones passed" is visible but laid out to 0x0
+insights-section: the text "5, 10" is visible but laid out to 0x0
+insights-section: the text "Next milestone" is visible but laid out to 0x0
+insights-section: the text "20" is visible but laid out to 0x0
+insights-section: the text "Day" is visible but laid out to 0x0
+insights-section: the text "State" is visible but laid out to 0x0
+insights-section: the text "Mon 26 Oct" is visible but laid out to 0x0
+insights-section: the text "Sealed" is visible but laid out to 0x0
+insights-section: the text "Tue 27 Oct" is visible but laid out to 0x0
+insights-section: the text "Not sealed" is visible but laid out to 0x0
+insights-section: the text "Ticket" is visible but laid out to 0x0
+insights-section: the text "Merged PRs" is visible but laid out to 0x0
+insights-section: the text "Assigned" is visible but laid out to 0x0
+insights-section: the text "14" is visible but laid out to 0x0
+insights-section: the text "Self-started" is visible but laid out to 0x0
+insights-section: the text "9" is visible but laid out to 0x0
+insights-section: the text "No ticket" is visible but laid out to 0x0
+insights-section: the text "0" is visible but laid out to 0x0
+insights-section: the text "Week" is visible but laid out to 0x0
+insights-section: the text "Reviews" is visible but laid out to 0x0
+insights-section: the text "W42" is visible but laid out to 0x0
+insights-section: the text "4" is visible but laid out to 0x0
+insights-section: the text "W43" is visible but laid out to 0x0
+insights-section: the text "5" is visible but laid out to 0x0
+insights-section: the text "W44" is visible but laid out to 0x0
+insights-section: the text "3" is visible but laid out to 0x0
+insights-section: the text "W45" is visible but laid out to 0x0
+insights-section: the text "5" is visible but laid out to 0x0
+insights-section: the text "Kind" is visible but laid out to 0x0
+insights-section: the text "Count" is visible but laid out to 0x0
+insights-section: the text "Led meetings" is visible but laid out to 0x0
+insights-section: the text "9" is visible but laid out to 0x0
+insights-section: the text "Challenged decisions" is visible but laid out to 0x0
+insights-section: the text "6" is visible but laid out to 0x0
+insights-section: the text "Mentored" is visible but laid out to 0x0
+insights-section: the text "5" is visible but laid out to 0x0
+insights-section: the text "Reason" is visible but laid out to 0x0
+insights-section: the text "Slips" is visible but laid out to 0x0
+insights-section: the text "Blocked" is visible but laid out to 0x0
+insights-section: the text "4" is visible but laid out to 0x0
+insights-section: the text "Too big" is visible but laid out to 0x0
+insights-section: the text "2" is visible but laid out to 0x0
+insights-section: the text "Reprioritised" is visible but laid out to 0x0
+insights-section: the text "1" is visible but laid out to 0x0
+insights-section: the text "Day" is visible but laid out to 0x0
+insights-section: the text "Usual start" is visible but laid out to 0x0
+insights-section: the text "Usual end" is visible but laid out to 0x0
+insights-section: the text "Mon" is visible but laid out to 0x0
+insights-section: the text "09:40" is visible but laid out to 0x0
+insights-section: the text "18:10" is visible but laid out to 0x0
+insights-section: the text "Count" is visible but laid out to 0x0
+insights-section: the text "Value" is visible but laid out to 0x0
+insights-section: the text "Claude Code sessions" is visible but laid out to 0x0
+insights-section: the text "19" is visible but laid out to 0x0
+insights-section: ScrollBar is visible but laid out to 0x0
+insights-section: ScrollBar is visible but laid out to 0x0
+insights-section: CadenceSurface is visible but laid out to 0x0
+insights-section: CadenceSurface is visible but laid out to 0x0
+insights-section: CadenceSurface is visible but laid out to 0x0
+insights-section-refused: TextBlock is visible but laid out to 0x16
+insights-section-refused: ScrollBar is visible but laid out to 0x0
+insights-section-refused: ScrollBar is visible but laid out to 0x0
+insights-section-refused: CadenceSurface is visible but laid out to 0x0
+insights-section-refused: CadenceSurface is visible but laid out to 0x0
+insights-section-refused: CadenceSurface is visible but laid out to 0x0
+log-detail-title-edit: ScrollBar is visible but laid out to 0x0
+log-detail-title-edit: ScrollBar is visible but laid out to 0x0
+log-detail-title-edit: ContentPresenter is visible but laid out to 517x0
+log-detail-title-edit: ScrollBar is visible but laid out to 0x0
+log-detail-title-edit: ScrollBar is visible but laid out to 0x0
+inbox-section: ScrollBar is visible but laid out to 0x0
+inbox-section: ScrollBar is visible but laid out to 0x0
+inbox-section-empty: ContentPresenter is visible but laid out to 0x16
+inbox-section-empty: ScrollBar is visible but laid out to 0x0
+inbox-section-empty: ScrollBar is visible but laid out to 0x0
+inbox-section-refused: ContentPresenter is visible but laid out to 0x16
+inbox-section-refused: TextBlock is visible but laid out to 0x32
+inbox-section-refused: ScrollBar is visible but laid out to 0x0
+inbox-section-refused: ScrollBar is visible but laid out to 0x0
+inbox-editing: ScrollBar is visible but laid out to 0x0
+inbox-editing: ScrollBar is visible but laid out to 0x0
+inbox-editing: ContentPresenter is visible but laid out to 600x0
+inbox-editing: ScrollBar is visible but laid out to 0x0
+inbox-editing: ScrollBar is visible but laid out to 0x0
+inbox-words-light: ScrollBar is visible but laid out to 0x0
+inbox-words-light: ScrollBar is visible but laid out to 0x0
+inbox-words-light-discreet: ScrollBar is visible but laid out to 0x0
+inbox-words-light-discreet: ScrollBar is visible but laid out to 0x0
+inbox-words-dark: ScrollBar is visible but laid out to 0x0
+inbox-words-dark: ScrollBar is visible but laid out to 0x0
+inbox-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+inbox-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+empty-log-light-100: ScrollBar is visible but laid out to 0x0
+empty-log-light-100: ScrollBar is visible but laid out to 0x0
+empty-log-light-100: ContentPresenter is visible but laid out to 320x0
+empty-log-light-100: ScrollBar is visible but laid out to 0x0
+empty-log-light-100: ScrollBar is visible but laid out to 0x0
+empty-log-light-200: ScrollBar is visible but laid out to 0x0
+empty-log-light-200: ScrollBar is visible but laid out to 0x0
+empty-log-light-200: ContentPresenter is visible but laid out to 320x0
+empty-log-light-200: ScrollBar is visible but laid out to 0x0
+empty-log-light-200: ScrollBar is visible but laid out to 0x0
+empty-inbox-light-100: ContentPresenter is visible but laid out to 0x16
+empty-inbox-light-100: ScrollBar is visible but laid out to 0x0
+empty-inbox-light-100: ScrollBar is visible but laid out to 0x0
+empty-inbox-light-200: ContentPresenter is visible but laid out to 0x16
+empty-inbox-light-200: ScrollBar is visible but laid out to 0x0
+empty-inbox-light-200: ScrollBar is visible but laid out to 0x0
+empty-log-dark-100: ScrollBar is visible but laid out to 0x0
+empty-log-dark-100: ScrollBar is visible but laid out to 0x0
+empty-log-dark-100: ContentPresenter is visible but laid out to 320x0
+empty-log-dark-100: ScrollBar is visible but laid out to 0x0
+empty-log-dark-100: ScrollBar is visible but laid out to 0x0
+empty-log-dark-200: ScrollBar is visible but laid out to 0x0
+empty-log-dark-200: ScrollBar is visible but laid out to 0x0
+empty-log-dark-200: ContentPresenter is visible but laid out to 320x0
+empty-log-dark-200: ScrollBar is visible but laid out to 0x0
+empty-log-dark-200: ScrollBar is visible but laid out to 0x0
+empty-inbox-dark-100: ContentPresenter is visible but laid out to 0x16
+empty-inbox-dark-100: ScrollBar is visible but laid out to 0x0
+empty-inbox-dark-100: ScrollBar is visible but laid out to 0x0
+empty-inbox-dark-200: ContentPresenter is visible but laid out to 0x16
+empty-inbox-dark-200: ScrollBar is visible but laid out to 0x0
+empty-inbox-dark-200: ScrollBar is visible but laid out to 0x0
+today-words-light: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-words-light: Polygon is visible but laid out to 0x0
+today-words-light: Polygon is visible but laid out to 0x0
+today-words-light: the text "Merges" is visible but laid out to 0x0
+today-words-light: the text "2" is visible but laid out to 0x0
+today-words-light: the text "Code reviews" is visible but laid out to 0x0
+today-words-light: the text "2" is visible but laid out to 0x0
+today-words-light: the text "Document reviews" is visible but laid out to 0x0
+today-words-light: the text "1" is visible but laid out to 0x0
+today-words-light: the text "First activity" is visible but laid out to 0x0
+today-words-light: the text "09:12" is visible but laid out to 0x0
+today-words-light: the text "Now" is visible but laid out to 0x0
+today-words-light: the text "13:32" is visible but laid out to 0x0
+today-words-light: the text "Unplanned items" is visible but laid out to 0x0
+today-words-light: the text "1" is visible but laid out to 0x0
+today-words-light: ScrollBar is visible but laid out to 0x0
+today-words-light: ScrollBar is visible but laid out to 0x0
+today-words-light: ContentPresenter is visible but laid out to 1099x0
+today-words-light-discreet: the corner is not the sheet's ground (off by 247); the content may cover it, or the ground may be missing
+today-words-light-discreet: Polygon is visible but laid out to 0x0
+today-words-light-discreet: Polygon is visible but laid out to 0x0
+today-words-light-discreet: the text "Merges" is visible but laid out to 0x0
+today-words-light-discreet: the text "2" is visible but laid out to 0x0
+today-words-light-discreet: the text "Code reviews" is visible but laid out to 0x0
+today-words-light-discreet: the text "2" is visible but laid out to 0x0
+today-words-light-discreet: the text "Document reviews" is visible but laid out to 0x0
+today-words-light-discreet: the text "1" is visible but laid out to 0x0
+today-words-light-discreet: the text "First activity" is visible but laid out to 0x0
+today-words-light-discreet: the text "09:12" is visible but laid out to 0x0
+today-words-light-discreet: the text "Now" is visible but laid out to 0x0
+today-words-light-discreet: the text "13:32" is visible but laid out to 0x0
+today-words-light-discreet: the text "Unplanned items" is visible but laid out to 0x0
+today-words-light-discreet: the text "1" is visible but laid out to 0x0
+today-words-light-discreet: ScrollBar is visible but laid out to 0x0
+today-words-light-discreet: ScrollBar is visible but laid out to 0x0
+today-words-light-discreet: ContentPresenter is visible but laid out to 1099x0
+log-words-light: ScrollBar is visible but laid out to 0x0
+log-words-light: ScrollBar is visible but laid out to 0x0
+log-words-light: ContentPresenter is visible but laid out to 320x0
+log-words-light: ScrollBar is visible but laid out to 0x0
+log-words-light: ScrollBar is visible but laid out to 0x0
+log-words-light-discreet: ScrollBar is visible but laid out to 0x0
+log-words-light-discreet: ScrollBar is visible but laid out to 0x0
+log-words-light-discreet: ContentPresenter is visible but laid out to 320x0
+log-words-light-discreet: ScrollBar is visible but laid out to 0x0
+log-words-light-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-light-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-light-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-light-discreet: ContentPresenter is visible but laid out to 320x0
+log-detail-words-light-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-light-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-light-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-light-discreet: ScrollBar is visible but laid out to 0x0
+today-words-dark: the corner is not the sheet's ground (off by 23); the content may cover it, or the ground may be missing
+today-words-dark: Polygon is visible but laid out to 0x0
+today-words-dark: Polygon is visible but laid out to 0x0
+today-words-dark: the text "Merges" is visible but laid out to 0x0
+today-words-dark: the text "2" is visible but laid out to 0x0
+today-words-dark: the text "Code reviews" is visible but laid out to 0x0
+today-words-dark: the text "2" is visible but laid out to 0x0
+today-words-dark: the text "Document reviews" is visible but laid out to 0x0
+today-words-dark: the text "1" is visible but laid out to 0x0
+today-words-dark: the text "First activity" is visible but laid out to 0x0
+today-words-dark: the text "09:12" is visible but laid out to 0x0
+today-words-dark: the text "Now" is visible but laid out to 0x0
+today-words-dark: the text "13:32" is visible but laid out to 0x0
+today-words-dark: the text "Unplanned items" is visible but laid out to 0x0
+today-words-dark: the text "1" is visible but laid out to 0x0
+today-words-dark: ScrollBar is visible but laid out to 0x0
+today-words-dark: ScrollBar is visible but laid out to 0x0
+today-words-dark: ContentPresenter is visible but laid out to 1099x0
+today-words-dark-discreet: the corner is not the sheet's ground (off by 23); the content may cover it, or the ground may be missing
+today-words-dark-discreet: Polygon is visible but laid out to 0x0
+today-words-dark-discreet: Polygon is visible but laid out to 0x0
+today-words-dark-discreet: the text "Merges" is visible but laid out to 0x0
+today-words-dark-discreet: the text "2" is visible but laid out to 0x0
+today-words-dark-discreet: the text "Code reviews" is visible but laid out to 0x0
+today-words-dark-discreet: the text "2" is visible but laid out to 0x0
+today-words-dark-discreet: the text "Document reviews" is visible but laid out to 0x0
+today-words-dark-discreet: the text "1" is visible but laid out to 0x0
+today-words-dark-discreet: the text "First activity" is visible but laid out to 0x0
+today-words-dark-discreet: the text "09:12" is visible but laid out to 0x0
+today-words-dark-discreet: the text "Now" is visible but laid out to 0x0
+today-words-dark-discreet: the text "13:32" is visible but laid out to 0x0
+today-words-dark-discreet: the text "Unplanned items" is visible but laid out to 0x0
+today-words-dark-discreet: the text "1" is visible but laid out to 0x0
+today-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+today-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+today-words-dark-discreet: ContentPresenter is visible but laid out to 1099x0
+log-words-dark: ScrollBar is visible but laid out to 0x0
+log-words-dark: ScrollBar is visible but laid out to 0x0
+log-words-dark: ContentPresenter is visible but laid out to 320x0
+log-words-dark: ScrollBar is visible but laid out to 0x0
+log-words-dark: ScrollBar is visible but laid out to 0x0
+log-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+log-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+log-words-dark-discreet: ContentPresenter is visible but laid out to 320x0
+log-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+log-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark: ContentPresenter is visible but laid out to 320x0
+log-detail-words-dark: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark-discreet: ContentPresenter is visible but laid out to 320x0
+log-detail-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+log-detail-words-dark-discreet: ScrollBar is visible but laid out to 0x0
+settings-reminders: ScrollBar is visible but laid out to 0x0
+settings-reminders: ScrollBar is visible but laid out to 0x0
+settings-capture: ScrollBar is visible but laid out to 0x0
+settings-capture: ScrollBar is visible but laid out to 0x0
+settings-hotkey-recorder: the corner is not the sheet's ground (off by 14); the content may cover it, or the ground may be missing
+settings-hotkey-refused: ScrollBar is visible but laid out to 0x0
+settings-hotkey-refused: ScrollBar is visible but laid out to 0x0
+settings-sources: ScrollBar is visible but laid out to 0x0
+settings-sources: ScrollBar is visible but laid out to 0x0
+settings-tickets: ScrollBar is visible but laid out to 0x0
+settings-tickets: ScrollBar is visible but laid out to 0x0
+settings-privacy: ScrollBar is visible but laid out to 0x0
+settings-privacy: ScrollBar is visible but laid out to 0x0
+settings-privacy-titles: ScrollBar is visible but laid out to 0x0
+settings-privacy-titles: ScrollBar is visible but laid out to 0x0
+settings-data: ScrollBar is visible but laid out to 0x0
+settings-data: ScrollBar is visible but laid out to 0x0
+settings-about-update: ScrollBar is visible but laid out to 0x0
+settings-about-update: ScrollBar is visible but laid out to 0x0
+settings-about: ScrollBar is visible but laid out to 0x0
+settings-about: ScrollBar is visible but laid out to 0x0
+settings-source-sheet: ScrollBar is visible but laid out to 0x0
+settings-source-sheet: ScrollBar is visible but laid out to 0x0
+settings-source-sheet: ScrollBar is visible but laid out to 0x0
+settings-source-sheet: ScrollBar is visible but laid out to 0x0
+settings-source-sheet-reduced: ScrollBar is visible but laid out to 0x0
+settings-source-sheet-reduced: ScrollBar is visible but laid out to 0x0
+settings-source-sheet-reduced: ScrollBar is visible but laid out to 0x0
+settings-source-sheet-reduced: ScrollBar is visible but laid out to 0x0
+capture-bar: TextBlock is visible but laid out to 0x0
+capture-bar: Button is visible but laid out to 0x0
+capture-bar: Button is visible but laid out to 0x0
+capture-bar: ScrollBar is visible but laid out to 0x0
+capture-bar: ScrollBar is visible but laid out to 0x0
+capture-bar: ContentPresenter is visible but laid out to 524x0
+capture-bar-empty: TextBlock is visible but laid out to 0x0
+capture-bar-empty: Button is visible but laid out to 0x0
+capture-bar-empty: Button is visible but laid out to 0x0
+capture-bar-empty: ScrollBar is visible but laid out to 0x0
+capture-bar-empty: ScrollBar is visible but laid out to 0x0
+capture-bar-empty: ContentPresenter is visible but laid out to 524x0
+capture-bar-empty-save: TextBlock is visible but laid out to 0x0
+capture-bar-empty-save: Button is visible but laid out to 0x0
+capture-bar-empty-save: Button is visible but laid out to 0x0
+capture-bar-empty-save: ScrollBar is visible but laid out to 0x0
+capture-bar-empty-save: ScrollBar is visible but laid out to 0x0
+capture-bar-empty-save: ContentPresenter is visible but laid out to 524x0
+capture-bar-save-failure: TextBlock is visible but laid out to 0x0
+capture-bar-save-failure: Button is visible but laid out to 0x0
+capture-bar-save-failure: Button is visible but laid out to 0x0
+capture-bar-save-failure: ScrollBar is visible but laid out to 0x0
+capture-bar-save-failure: ScrollBar is visible but laid out to 0x0
+capture-bar-save-failure: ContentPresenter is visible but laid out to 524x0
+capture-bar-long-line: TextBlock is visible but laid out to 0x0
+capture-bar-long-line: Button is visible but laid out to 0x0
+capture-bar-long-line: Button is visible but laid out to 0x0
+capture-bar-long-line: ScrollBar is visible but laid out to 0x0
+capture-bar-long-line: ScrollBar is visible but laid out to 0x0
+capture-bar-long-line: ContentPresenter is visible but laid out to 524x0
+panel-log-long-line: ScrollBar is visible but laid out to 0x0
+panel-log-long-line: ScrollBar is visible but laid out to 0x0
+panel-log-long-line: ContentPresenter is visible but laid out to 414x0
+capture-bar-recall: TextBlock is visible but laid out to 0x0
+capture-bar-recall: Button is visible but laid out to 0x0
+capture-bar-recall: Button is visible but laid out to 0x0
+capture-bar-recall: ScrollBar is visible but laid out to 0x0
+capture-bar-recall: ScrollBar is visible but laid out to 0x0
+capture-bar-recall: ContentPresenter is visible but laid out to 524x0
+capture-bar-note: TextBlock is visible but laid out to 0x0
+capture-bar-note: Button is visible but laid out to 0x0
+capture-bar-note: Button is visible but laid out to 0x0
+capture-bar-note: ScrollBar is visible but laid out to 0x0
+capture-bar-note: ScrollBar is visible but laid out to 0x0
+capture-bar-note: ContentPresenter is visible but laid out to 524x0
+capture-bar-duplicate: ScrollBar is visible but laid out to 0x0
+capture-bar-duplicate: ScrollBar is visible but laid out to 0x0
+capture-bar-duplicate: ContentPresenter is visible but laid out to 524x0
+insights-forming: ScrollBar is visible but laid out to 0x0
+insights-forming: ScrollBar is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: Line is visible but laid out to 0x0
+insights-chapters: the text "Week" is visible but laid out to 0x0
+insights-chapters: the text "Done" is visible but laid out to 0x0
+insights-chapters: the text "Share" is visible but laid out to 0x0
+insights-chapters: the text "W42" is visible but laid out to 0x0
+insights-chapters: the text "5 of 6" is visible but laid out to 0x0
+insights-chapters: the text "83%" is visible but laid out to 0x0
+insights-chapters: the text "W43" is visible but laid out to 0x0
+insights-chapters: the text "6 of 6" is visible but laid out to 0x0
+insights-chapters: the text "100%" is visible but laid out to 0x0
+insights-chapters: the text "W44" is visible but laid out to 0x0
+insights-chapters: the text "4 of 6" is visible but laid out to 0x0
+insights-chapters: the text "67%" is visible but laid out to 0x0
+insights-chapters: the text "W45" is visible but laid out to 0x0
+insights-chapters: the text "6 of 7" is visible but laid out to 0x0
+insights-chapters: the text "86%" is visible but laid out to 0x0
+insights-chapters: Path is visible but laid out to 0x0
+insights-chapters: Path is visible but laid out to 0x0
+insights-chapters: the text "Streak" is visible but laid out to 0x0
+insights-chapters: the text "Workdays" is visible but laid out to 0x0
+insights-chapters: the text "Sealed in a row" is visible but laid out to 0x0
+insights-chapters: the text "12" is visible but laid out to 0x0
+insights-chapters: the text "Milestones passed" is visible but laid out to 0x0
+insights-chapters: the text "5, 10" is visible but laid out to 0x0
+insights-chapters: the text "Next milestone" is visible but laid out to 0x0
+insights-chapters: the text "20" is visible but laid out to 0x0
+insights-chapters: the text "Day" is visible but laid out to 0x0
+insights-chapters: the text "State" is visible but laid out to 0x0
+insights-chapters: the text "Mon 26 Oct" is visible but laid out to 0x0
+insights-chapters: the text "Sealed" is visible but laid out to 0x0
+insights-chapters: the text "Tue 27 Oct" is visible but laid out to 0x0
+insights-chapters: the text "Not sealed" is visible but laid out to 0x0
+insights-chapters: the text "Ticket" is visible but laid out to 0x0
+insights-chapters: the text "Merged PRs" is visible but laid out to 0x0
+insights-chapters: the text "Assigned" is visible but laid out to 0x0
+insights-chapters: the text "14" is visible but laid out to 0x0
+insights-chapters: the text "Self-started" is visible but laid out to 0x0
+insights-chapters: the text "9" is visible but laid out to 0x0
+insights-chapters: the text "No ticket" is visible but laid out to 0x0
+insights-chapters: the text "0" is visible but laid out to 0x0
+insights-chapters: the text "Week" is visible but laid out to 0x0
+insights-chapters: the text "Reviews" is visible but laid out to 0x0
+insights-chapters: the text "W42" is visible but laid out to 0x0
+insights-chapters: the text "4" is visible but laid out to 0x0
+insights-chapters: the text "W43" is visible but laid out to 0x0
+insights-chapters: the text "5" is visible but laid out to 0x0
+insights-chapters: the text "W44" is visible but laid out to 0x0
+insights-chapters: the text "3" is visible but laid out to 0x0
+insights-chapters: the text "W45" is visible but laid out to 0x0
+insights-chapters: the text "5" is visible but laid out to 0x0
+insights-chapters: the text "Kind" is visible but laid out to 0x0
+insights-chapters: the text "Count" is visible but laid out to 0x0
+insights-chapters: the text "Led meetings" is visible but laid out to 0x0
+insights-chapters: the text "9" is visible but laid out to 0x0
+insights-chapters: the text "Challenged decisions" is visible but laid out to 0x0
+insights-chapters: the text "6" is visible but laid out to 0x0
+insights-chapters: the text "Mentored" is visible but laid out to 0x0
+insights-chapters: the text "5" is visible but laid out to 0x0
+insights-chapters: the text "Reason" is visible but laid out to 0x0
+insights-chapters: the text "Slips" is visible but laid out to 0x0
+insights-chapters: the text "Blocked" is visible but laid out to 0x0
+insights-chapters: the text "4" is visible but laid out to 0x0
+insights-chapters: the text "Too big" is visible but laid out to 0x0
+insights-chapters: the text "2" is visible but laid out to 0x0
+insights-chapters: the text "Reprioritised" is visible but laid out to 0x0
+insights-chapters: the text "1" is visible but laid out to 0x0
+insights-chapters: the text "Day" is visible but laid out to 0x0
+insights-chapters: the text "Usual start" is visible but laid out to 0x0
+insights-chapters: the text "Usual end" is visible but laid out to 0x0
+insights-chapters: the text "Mon" is visible but laid out to 0x0
+insights-chapters: the text "09:40" is visible but laid out to 0x0
+insights-chapters: the text "18:10" is visible but laid out to 0x0
+insights-chapters: the text "Count" is visible but laid out to 0x0
+insights-chapters: the text "Value" is visible but laid out to 0x0
+insights-chapters: the text "Claude Code sessions" is visible but laid out to 0x0
+insights-chapters: the text "19" is visible but laid out to 0x0
+insights-chapters: ScrollBar is visible but laid out to 0x0
+insights-chapters: ScrollBar is visible but laid out to 0x0
+insights-chapter-tables: the text "83%" is visible but laid out to 0x0
+insights-chapter-tables: the text "100%" is visible but laid out to 0x0
+insights-chapter-tables: the text "67%" is visible but laid out to 0x0
+insights-chapter-tables: the text "86%" is visible but laid out to 0x0
+insights-chapter-tables: the text "-" is visible but laid out to 0x0
+insights-chapter-tables: Rectangle is visible but laid out to 0x0
+insights-chapter-tables: the text "W42" is visible but laid out to 0x0
+insights-chapter-tables: the text "W43" is visible but laid out to 0x0
+insights-chapter-tables: the text "W44" is visible but laid out to 0x0
+insights-chapter-tables: the text "W45" is visible but laid out to 0x0
+insights-chapter-tables: the text "W46" is visible but laid out to 0x0
+insights-chapter-tables: the text "Hatched weeks are partial." is visible but laid out to 0x0
+insights-chapter-tables: Path is visible but laid out to 0x0
+insights-chapter-tables: Path is visible but laid out to 0x0
+insights-chapter-tables: the text "5" is visible but laid out to 0x0
+insights-chapter-tables: the text "10" is visible but laid out to 0x0
+insights-chapter-tables: the text "20" is visible but laid out to 0x0
+insights-chapter-tables: the text "12" is visible but laid out to 0x0
+insights-chapter-tables: the text "Mon" is visible but laid out to 0x0
+insights-chapter-tables: the text "Tue" is visible but laid out to 0x0
+insights-chapter-tables: the text "Wed" is visible but laid out to 0x0
+insights-chapter-tables: the text "Thu" is visible but laid out to 0x0
+insights-chapter-tables: the text "Fri" is visible but laid out to 0x0
+insights-chapter-tables: the text "28" is visible but laid out to 0x0
+insights-chapter-tables: the text "29" is visible but laid out to 0x0
+insights-chapter-tables: the text "30" is visible but laid out to 0x0
+insights-chapter-tables: the text "1" is visible but laid out to 0x0
+insights-chapter-tables: the text "2" is visible but laid out to 0x0
+insights-chapter-tables: the text "5" is visible but laid out to 0x0
+insights-chapter-tables: the text "6" is visible but laid out to 0x0
+insights-chapter-tables: the text "7" is visible but laid out to 0x0
+insights-chapter-tables: the text "8" is visible but laid out to 0x0
+insights-chapter-tables: the text "9" is visible but laid out to 0x0
+insights-chapter-tables: the text "12" is visible but laid out to 0x0
+insights-chapter-tables: the text "13" is visible but laid out to 0x0
+insights-chapter-tables: the text "14" is visible but laid out to 0x0
+insights-chapter-tables: the text "15" is visible but laid out to 0x0
+insights-chapter-tables: the text "16" is visible but laid out to 0x0
+insights-chapter-tables: the text "19" is visible but laid out to 0x0
+insights-chapter-tables: Rectangle is visible but laid out to 0x0
+insights-chapter-tables: the text "20" is visible but laid out to 0x0
+insights-chapter-tables: the text "21" is visible but laid out to 0x0
+insights-chapter-tables: the text "22" is visible but laid out to 0x0
+insights-chapter-tables: the text "23" is visible but laid out to 0x0
+insights-chapter-tables: the text "Filled: sealed. Outlined: not sealed. Dashed: st..." is visible but laid out to 0x0
+insights-chapter-tables: the text "14" is visible but laid out to 0x0
+insights-chapter-tables: the text "Assigned" is visible but laid out to 0x0
+insights-chapter-tables: the text "9" is visible but laid out to 0x0
+insights-chapter-tables: the text "Self-started" is visible but laid out to 0x0
+insights-chapter-tables: the text "4" is visible but laid out to 0x0
+insights-chapter-tables: the text "5" is visible but laid out to 0x0
+insights-chapter-tables: the text "3" is visible but laid out to 0x0
+insights-chapter-tables: the text "5" is visible but laid out to 0x0
+insights-chapter-tables: Rectangle is visible but laid out to 0x0
+insights-chapter-tables: the text "W42" is visible but laid out to 0x0
+insights-chapter-tables: the text "W43" is visible but laid out to 0x0
+insights-chapter-tables: the text "W44" is visible but laid out to 0x0
+insights-chapter-tables: the text "W45" is visible but laid out to 0x0
+insights-chapter-tables: the text "9" is visible but laid out to 0x0
+insights-chapter-tables: the text "Led meetings" is visible but laid out to 0x0
+insights-chapter-tables: the text "6" is visible but laid out to 0x0
+insights-chapter-tables: the text "Challenged decisions" is visible but laid out to 0x0
+insights-chapter-tables: the text "5" is visible but laid out to 0x0
+insights-chapter-tables: the text "Mentored" is visible but laid out to 0x0
+insights-chapter-tables: the text "4" is visible but laid out to 0x0
+insights-chapter-tables: the text "Raised discussions" is visible but laid out to 0x0
+insights-chapter-tables: the text "2" is visible but laid out to 0x0
+insights-chapter-tables: the text "Wrote docs" is visible but laid out to 0x0
+insights-chapter-tables: the text "4" is visible but laid out to 0x0
+insights-chapter-tables: the text "Blocked" is visible but laid out to 0x0
+insights-chapter-tables: the text "2" is visible but laid out to 0x0
+insights-chapter-tables: the text "Too big" is visible but laid out to 0x0
+insights-chapter-tables: the text "1" is visible but laid out to 0x0
+insights-chapter-tables: the text "Reprioritised" is visible but laid out to 0x0
+insights-chapter-tables: the text "Mon" is visible but laid out to 0x0
+insights-chapter-tables: Rectangle is visible but laid out to 0x0
+insights-chapter-tables: the text "09:40 to 18:10" is visible but laid out to 0x0
+insights-chapter-tables: the text "Tue" is visible but laid out to 0x0
+insights-chapter-tables: Rectangle is visible but laid out to 0x0
+insights-chapter-tables: the text "09:20 to 18:40" is visible but laid out to 0x0
+insights-chapter-tables: the text "Wed" is visible but laid out to 0x0
+insights-chapter-tables: Rectangle is visible but laid out to 0x0
+insights-chapter-tables: the text "09:55 to 17:30" is visible but laid out to 0x0
+insights-chapter-tables: the text "Thu" is visible but laid out to 0x0
+insights-chapter-tables: Rectangle is visible but laid out to 0x0
+insights-chapter-tables: the text "09:35 to 18:05" is visible but laid out to 0x0
+insights-chapter-tables: the text "Fri" is visible but laid out to 0x0
+insights-chapter-tables: Rectangle is visible but laid out to 0x0
+insights-chapter-tables: the text "10:05 to 16:20" is visible but laid out to 0x0
+insights-chapter-tables: the text "09:00" is visible but laid out to 0x0
+insights-chapter-tables: the text "13:00" is visible but laid out to 0x0
+insights-chapter-tables: the text "19:00" is visible but laid out to 0x0
+insights-chapter-tables: the text "19" is visible but laid out to 0x0
+insights-chapter-tables: the text "Claude Code sessions" is visible but laid out to 0x0
+insights-chapter-tables: the text "12 of 20" is visible but laid out to 0x0
+insights-chapter-tables: the text "Workdays with AI" is visible but laid out to 0x0
+insights-chapter-tables: the text "7 of 23" is visible but laid out to 0x0
+insights-chapter-tables: the text "Merged PRs AI-assisted" is visible but laid out to 0x0
+insights-chapter-tables: ScrollBar is visible but laid out to 0x0
+insights-chapter-tables: ScrollBar is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: Line is visible but laid out to 0x0
+insights-plan-weeks: the text "Week" is visible but laid out to 0x0
+insights-plan-weeks: the text "Done" is visible but laid out to 0x0
+insights-plan-weeks: the text "Share" is visible but laid out to 0x0
+insights-plan-weeks: the text "W42" is visible but laid out to 0x0
+insights-plan-weeks: the text "5 of 6" is visible but laid out to 0x0
+insights-plan-weeks: the text "83%" is visible but laid out to 0x0
+insights-plan-weeks: the text "W43" is visible but laid out to 0x0
+insights-plan-weeks: the text "6 of 6" is visible but laid out to 0x0
+insights-plan-weeks: the text "100%" is visible but laid out to 0x0
+insights-plan-weeks: the text "W44" is visible but laid out to 0x0
+insights-plan-weeks: the text "4 of 6" is visible but laid out to 0x0
+insights-plan-weeks: the text "67%" is visible but laid out to 0x0
+insights-plan-weeks: the text "W45" is visible but laid out to 0x0
+insights-plan-weeks: the text "6 of 7" is visible but laid out to 0x0
+insights-plan-weeks: the text "86%" is visible but laid out to 0x0
+insights-plan-weeks: ScrollBar is visible but laid out to 0x0
+insights-plan-weeks: ScrollBar is visible but laid out to 0x0
+insights-streak-road: Path is visible but laid out to 0x0
+insights-streak-road: Path is visible but laid out to 0x0
+insights-streak-road: the text "Streak" is visible but laid out to 0x0
+insights-streak-road: the text "Workdays" is visible but laid out to 0x0
+insights-streak-road: the text "Sealed in a row" is visible but laid out to 0x0
+insights-streak-road: the text "12" is visible but laid out to 0x0
+insights-streak-road: the text "Milestones passed" is visible but laid out to 0x0
+insights-streak-road: the text "5, 10" is visible but laid out to 0x0
+insights-streak-road: the text "Next milestone" is visible but laid out to 0x0
+insights-streak-road: the text "20" is visible but laid out to 0x0
+insights-streak-road: ScrollBar is visible but laid out to 0x0
+insights-streak-road: ScrollBar is visible but laid out to 0x0
+insights-consistency-calendar: the text "Day" is visible but laid out to 0x0
+insights-consistency-calendar: the text "State" is visible but laid out to 0x0
+insights-consistency-calendar: the text "Mon 26 Oct" is visible but laid out to 0x0
+insights-consistency-calendar: the text "Sealed" is visible but laid out to 0x0
+insights-consistency-calendar: the text "Tue 27 Oct" is visible but laid out to 0x0
+insights-consistency-calendar: the text "Not sealed" is visible but laid out to 0x0
+insights-consistency-calendar: ScrollBar is visible but laid out to 0x0
+insights-consistency-calendar: ScrollBar is visible but laid out to 0x0
+insights-split-bar: the text "Ticket" is visible but laid out to 0x0
+insights-split-bar: the text "Merged PRs" is visible but laid out to 0x0
+insights-split-bar: the text "Assigned" is visible but laid out to 0x0
+insights-split-bar: the text "14" is visible but laid out to 0x0
+insights-split-bar: the text "Self-started" is visible but laid out to 0x0
+insights-split-bar: the text "9" is visible but laid out to 0x0
+insights-split-bar: the text "No ticket" is visible but laid out to 0x0
+insights-split-bar: the text "0" is visible but laid out to 0x0
+insights-split-bar: ScrollBar is visible but laid out to 0x0
+insights-split-bar: ScrollBar is visible but laid out to 0x0
+insights-week-bars: the text "Week" is visible but laid out to 0x0
+insights-week-bars: the text "Reviews" is visible but laid out to 0x0
+insights-week-bars: the text "W42" is visible but laid out to 0x0
+insights-week-bars: the text "4" is visible but laid out to 0x0
+insights-week-bars: the text "W43" is visible but laid out to 0x0
+insights-week-bars: the text "5" is visible but laid out to 0x0
+insights-week-bars: the text "W44" is visible but laid out to 0x0
+insights-week-bars: the text "3" is visible but laid out to 0x0
+insights-week-bars: the text "W45" is visible but laid out to 0x0
+insights-week-bars: the text "5" is visible but laid out to 0x0
+insights-week-bars: ScrollBar is visible but laid out to 0x0
+insights-week-bars: ScrollBar is visible but laid out to 0x0
+insights-strata: the text "Kind" is visible but laid out to 0x0
+insights-strata: the text "Count" is visible but laid out to 0x0
+insights-strata: the text "Led meetings" is visible but laid out to 0x0
+insights-strata: the text "9" is visible but laid out to 0x0
+insights-strata: the text "Challenged decisions" is visible but laid out to 0x0
+insights-strata: the text "6" is visible but laid out to 0x0
+insights-strata: the text "Mentored" is visible but laid out to 0x0
+insights-strata: the text "5" is visible but laid out to 0x0
+insights-strata: ScrollBar is visible but laid out to 0x0
+insights-strata: ScrollBar is visible but laid out to 0x0
+insights-slip-reasons: the text "Reason" is visible but laid out to 0x0
+insights-slip-reasons: the text "Slips" is visible but laid out to 0x0
+insights-slip-reasons: the text "Blocked" is visible but laid out to 0x0
+insights-slip-reasons: the text "4" is visible but laid out to 0x0
+insights-slip-reasons: the text "Too big" is visible but laid out to 0x0
+insights-slip-reasons: the text "2" is visible but laid out to 0x0
+insights-slip-reasons: the text "Reprioritised" is visible but laid out to 0x0
+insights-slip-reasons: the text "1" is visible but laid out to 0x0
+insights-slip-reasons: ScrollBar is visible but laid out to 0x0
+insights-slip-reasons: ScrollBar is visible but laid out to 0x0
+insights-day-shape: the text "Day" is visible but laid out to 0x0
+insights-day-shape: the text "Usual start" is visible but laid out to 0x0
+insights-day-shape: the text "Usual end" is visible but laid out to 0x0
+insights-day-shape: the text "Mon" is visible but laid out to 0x0
+insights-day-shape: the text "09:40" is visible but laid out to 0x0
+insights-day-shape: the text "18:10" is visible but laid out to 0x0
+insights-day-shape: ScrollBar is visible but laid out to 0x0
+insights-day-shape: ScrollBar is visible but laid out to 0x0
+insights-count-tiles: the text "Count" is visible but laid out to 0x0
+insights-count-tiles: the text "Value" is visible but laid out to 0x0
+insights-count-tiles: the text "Claude Code sessions" is visible but laid out to 0x0
+insights-count-tiles: the text "19" is visible but laid out to 0x0
+insights-count-tiles: ScrollBar is visible but laid out to 0x0
+insights-count-tiles: ScrollBar is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: Line is visible but laid out to 0x0
+insights-streak-hidden: the text "Week" is visible but laid out to 0x0
+insights-streak-hidden: the text "Done" is visible but laid out to 0x0
+insights-streak-hidden: the text "Share" is visible but laid out to 0x0
+insights-streak-hidden: the text "W42" is visible but laid out to 0x0
+insights-streak-hidden: the text "5 of 6" is visible but laid out to 0x0
+insights-streak-hidden: the text "83%" is visible but laid out to 0x0
+insights-streak-hidden: the text "W43" is visible but laid out to 0x0
+insights-streak-hidden: the text "6 of 6" is visible but laid out to 0x0
+insights-streak-hidden: the text "100%" is visible but laid out to 0x0
+insights-streak-hidden: the text "W44" is visible but laid out to 0x0
+insights-streak-hidden: the text "4 of 6" is visible but laid out to 0x0
+insights-streak-hidden: the text "67%" is visible but laid out to 0x0
+insights-streak-hidden: the text "W45" is visible but laid out to 0x0
+insights-streak-hidden: the text "6 of 7" is visible but laid out to 0x0
+insights-streak-hidden: the text "86%" is visible but laid out to 0x0
+insights-streak-hidden: the text "Day" is visible but laid out to 0x0
+insights-streak-hidden: the text "State" is visible but laid out to 0x0
+insights-streak-hidden: the text "Mon 26 Oct" is visible but laid out to 0x0
+insights-streak-hidden: the text "Sealed" is visible but laid out to 0x0
+insights-streak-hidden: the text "Tue 27 Oct" is visible but laid out to 0x0
+insights-streak-hidden: the text "Not sealed" is visible but laid out to 0x0
+insights-streak-hidden: the text "Ticket" is visible but laid out to 0x0
+insights-streak-hidden: the text "Merged PRs" is visible but laid out to 0x0
+insights-streak-hidden: the text "Assigned" is visible but laid out to 0x0
+insights-streak-hidden: the text "14" is visible but laid out to 0x0
+insights-streak-hidden: the text "Self-started" is visible but laid out to 0x0
+insights-streak-hidden: the text "9" is visible but laid out to 0x0
+insights-streak-hidden: the text "No ticket" is visible but laid out to 0x0
+insights-streak-hidden: the text "0" is visible but laid out to 0x0
+insights-streak-hidden: the text "Week" is visible but laid out to 0x0
+insights-streak-hidden: the text "Reviews" is visible but laid out to 0x0
+insights-streak-hidden: the text "W42" is visible but laid out to 0x0
+insights-streak-hidden: the text "4" is visible but laid out to 0x0
+insights-streak-hidden: the text "W43" is visible but laid out to 0x0
+insights-streak-hidden: the text "5" is visible but laid out to 0x0
+insights-streak-hidden: the text "W44" is visible but laid out to 0x0
+insights-streak-hidden: the text "3" is visible but laid out to 0x0
+insights-streak-hidden: the text "W45" is visible but laid out to 0x0
+insights-streak-hidden: the text "5" is visible but laid out to 0x0
+insights-streak-hidden: the text "Kind" is visible but laid out to 0x0
+insights-streak-hidden: the text "Count" is visible but laid out to 0x0
+insights-streak-hidden: the text "Led meetings" is visible but laid out to 0x0
+insights-streak-hidden: the text "9" is visible but laid out to 0x0
+insights-streak-hidden: the text "Challenged decisions" is visible but laid out to 0x0
+insights-streak-hidden: the text "6" is visible but laid out to 0x0
+insights-streak-hidden: the text "Mentored" is visible but laid out to 0x0
+insights-streak-hidden: the text "5" is visible but laid out to 0x0
+insights-streak-hidden: the text "Reason" is visible but laid out to 0x0
+insights-streak-hidden: the text "Slips" is visible but laid out to 0x0
+insights-streak-hidden: the text "Blocked" is visible but laid out to 0x0
+insights-streak-hidden: the text "4" is visible but laid out to 0x0
+insights-streak-hidden: the text "Too big" is visible but laid out to 0x0
+insights-streak-hidden: the text "2" is visible but laid out to 0x0
+insights-streak-hidden: the text "Reprioritised" is visible but laid out to 0x0
+insights-streak-hidden: the text "1" is visible but laid out to 0x0
+insights-streak-hidden: the text "Day" is visible but laid out to 0x0
+insights-streak-hidden: the text "Usual start" is visible but laid out to 0x0
+insights-streak-hidden: the text "Usual end" is visible but laid out to 0x0
+insights-streak-hidden: the text "Mon" is visible but laid out to 0x0
+insights-streak-hidden: the text "09:40" is visible but laid out to 0x0
+insights-streak-hidden: the text "18:10" is visible but laid out to 0x0
+insights-streak-hidden: the text "Count" is visible but laid out to 0x0
+insights-streak-hidden: the text "Value" is visible but laid out to 0x0
+insights-streak-hidden: the text "Claude Code sessions" is visible but laid out to 0x0
+insights-streak-hidden: the text "19" is visible but laid out to 0x0
+insights-streak-hidden: ScrollBar is visible but laid out to 0x0
+insights-streak-hidden: ScrollBar is visible but laid out to 0x0
+proof-cards: ScrollBar is visible but laid out to 0x0
+proof-cards: ScrollBar is visible but laid out to 0x0
+proof-exported: ScrollBar is visible but laid out to 0x0
+proof-exported: ScrollBar is visible but laid out to 0x0
+recap-hub: ScrollBar is visible but laid out to 0x0
+recap-hub: ScrollBar is visible but laid out to 0x0
+panel-first-run: ScrollBar is visible but laid out to 0x0
+panel-first-run: ScrollBar is visible but laid out to 0x0
+panel-first-run: ContentPresenter is visible but laid out to 210x0
+panel-log-typed: ScrollBar is visible but laid out to 0x0
+panel-log-typed: ScrollBar is visible but laid out to 0x0
+panel-log-typed: ContentPresenter is visible but laid out to 142x0
+panel-log-typed: the text "Ctrl+Alt+L" is visible but laid out to 0x0
+panel-morning-no-plan: ScrollBar is visible but laid out to 0x0
+panel-morning-no-plan: ScrollBar is visible but laid out to 0x0
+panel-morning-no-plan: ContentPresenter is visible but laid out to 210x0
+panel-yesterday-open: ScrollBar is visible but laid out to 0x0
+panel-yesterday-open: ScrollBar is visible but laid out to 0x0
+panel-yesterday-open: ContentPresenter is visible but laid out to 210x0
+panel-in-rhythm: ScrollBar is visible but laid out to 0x0
+panel-in-rhythm: ScrollBar is visible but laid out to 0x0
+panel-in-rhythm: ContentPresenter is visible but laid out to 210x0
+panel-wrap-up-due: ScrollBar is visible but laid out to 0x0
+panel-wrap-up-due: ScrollBar is visible but laid out to 0x0
+panel-wrap-up-due: ContentPresenter is visible but laid out to 210x0
+panel-nothing-logged: ScrollBar is visible but laid out to 0x0
+panel-nothing-logged: ScrollBar is visible but laid out to 0x0
+panel-nothing-logged: ContentPresenter is visible but laid out to 210x0
+panel-nothing-logged-reduced: ScrollBar is visible but laid out to 0x0
+panel-nothing-logged-reduced: ScrollBar is visible but laid out to 0x0
+panel-nothing-logged-reduced: ContentPresenter is visible but laid out to 210x0
+panel-sealed: ScrollBar is visible but laid out to 0x0
+panel-sealed: ScrollBar is visible but laid out to 0x0
+panel-sealed: ContentPresenter is visible but laid out to 210x0
+panel-day-off: ScrollBar is visible but laid out to 0x0
+panel-day-off: ScrollBar is visible but laid out to 0x0
+panel-day-off: ContentPresenter is visible but laid out to 210x0
+panel-paused: ScrollBar is visible but laid out to 0x0
+panel-paused: ScrollBar is visible but laid out to 0x0
+panel-paused: ContentPresenter is visible but laid out to 210x0
+panel-source-behind: ScrollBar is visible but laid out to 0x0
+panel-source-behind: ScrollBar is visible but laid out to 0x0
+panel-source-behind: ContentPresenter is visible but laid out to 210x0
+panel-discreet: ScrollBar is visible but laid out to 0x0
+panel-discreet: ScrollBar is visible but laid out to 0x0
+panel-discreet: ContentPresenter is visible but laid out to 210x0
+plan-sheet: ScrollBar is visible but laid out to 0x0
+plan-sheet: ScrollBar is visible but laid out to 0x0
+plan-sheet: ContentPresenter is visible but laid out to 429x0
+plan-sheet-reduced: ScrollBar is visible but laid out to 0x0
+plan-sheet-reduced: ScrollBar is visible but laid out to 0x0
+plan-sheet-reduced: ContentPresenter is visible but laid out to 429x0
+plan-sheet-quiet-note: ScrollBar is visible but laid out to 0x0
+plan-sheet-quiet-note: ScrollBar is visible but laid out to 0x0
+plan-sheet-quiet-note: ContentPresenter is visible but laid out to 429x0
+recap-hub-discreet: ScrollBar is visible but laid out to 0x0
+recap-hub-discreet: ScrollBar is visible but laid out to 0x0
+proof-discreet: ScrollBar is visible but laid out to 0x0
+proof-discreet: ScrollBar is visible but laid out to 0x0
+settings-general@1x: Rectangle is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 0x0
+settings-general@1x: RepeatButton is visible but laid out to 12x0
+settings-general@1x: ScrollBar is visible but laid out to 0x0
+settings-general@1.25x: Rectangle is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 0x0
+settings-general@1.25x: RepeatButton is visible but laid out to 12x0
+settings-general@1.25x: ScrollBar is visible but laid out to 0x0
+settings-general@1.5x: Rectangle is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 0x0
+settings-general@1.5x: RepeatButton is visible but laid out to 12x0
+settings-general@1.5x: ScrollBar is visible but laid out to 0x0
+settings-general@1.75x: Rectangle is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 0x0
+settings-general@1.75x: RepeatButton is visible but laid out to 12x0
+settings-general@1.75x: ScrollBar is visible but laid out to 0x0
+settings-general@2x: Rectangle is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 0x0
+settings-general@2x: RepeatButton is visible but laid out to 12x0
+settings-general@2x: ScrollBar is visible but laid out to 0x0

@@ -1,0 +1,255 @@
+228 sheets drawn, 228 passed, 0 failed
+marks-light: 2912x1536 at 4x, 7754 colours, 18.0% drawn, passed
+marks-dark: 2912x1536 at 4x, 8039 colours, 18.0% drawn, passed
+marks-contrast-light: 2912x1536 at 4x, 10270 colours, 19.7% drawn, passed
+marks-contrast-dark: 2912x1536 at 4x, 9179 colours, 19.7% drawn, passed
+tray-mark-ruler: 586x174 at 2x, 343 colours, 8.6% drawn, passed
+glyphs-24: 1284x492 at 3x, 1138 colours, 6.4% drawn, passed
+glyphs-16: 1068x420 at 3x, 1047 colours, 4.9% drawn, passed
+today-unplanned: 2400x1228 at 2x, 5528 colours, 44.2% drawn, passed
+today-unplanned-carried: 2400x1438 at 2x, 5680 colours, 52.5% drawn, passed
+capture-bar-all-chips: 1240x304 at 2x, 1395 colours, 33.5% drawn, passed
+type-specimen: 1800x3352 at 2x, 301 colours, 5.4% drawn, passed
+components-light: 720x1530 at 2x, 1951 colours, 46.0% drawn, passed
+components-dark: 720x1530 at 2x, 2034 colours, 46.0% drawn, passed
+components-filter-chip: 622x152 at 2x, 549 colours, 27.1% drawn, passed
+components-log-search: 1440x128 at 2x, 222 colours, 47.8% drawn, passed
+components-log-chips: 1440x192 at 2x, 258 colours, 28.0% drawn, passed
+components-log-clear: 1440x144 at 2x, 211 colours, 7.7% drawn, passed
+components-textbox-plain: 506x160 at 2x, 222 colours, 32.4% drawn, passed
+components-textbox-sized: 1056x160 at 2x, 222 colours, 36.4% drawn, passed
+today-populated: 2400x1940 at 2x, 5598 colours, 52.7% drawn, passed
+today-found: 2400x2530 at 2x, 5871 colours, 43.3% drawn, passed
+window-frame: 1920x1200 at 2x, 1899 colours, 43.1% drawn, passed
+window-frame-inbox-badge: 1920x1200 at 2x, 1959 colours, 43.1% drawn, passed
+today-store-problem: 2400x788 at 2x, 3537 colours, 49.2% drawn, passed
+today-paused: 2400x1940 at 2x, 4995 colours, 52.7% drawn, passed
+today-sealed: 2400x1940 at 2x, 5818 colours, 53.1% drawn, passed
+today-edited-after-wrap-up: 2400x1940 at 2x, 6017 colours, 53.0% drawn, passed
+today-yesterday-open: 2400x1228 at 2x, 4780 colours, 44.3% drawn, passed
+today-closed-unsealed: 2400x1228 at 2x, 4552 colours, 44.6% drawn, passed
+today-leave: 2400x1164 at 2x, 4699 colours, 40.7% drawn, passed
+today-sick: 2400x1164 at 2x, 4487 colours, 40.7% drawn, passed
+today-holiday: 2400x1164 at 2x, 5112 colours, 40.8% drawn, passed
+today-weekend: 2400x732 at 2x, 3723 colours, 45.4% drawn, passed
+today-first-sync: 2400x796 at 2x, 3729 colours, 50.5% drawn, passed
+today-learning: 2400x924 at 2x, 4752 colours, 44.3% drawn, passed
+today-source-behind: 2400x1940 at 2x, 5089 colours, 52.7% drawn, passed
+today-on-call: 2400x1940 at 2x, 5856 colours, 52.5% drawn, passed
+today-wrap-up-due: 2400x1940 at 2x, 6085 colours, 53.2% drawn, passed
+today-nothing-logged: 2400x1228 at 2x, 4230 colours, 44.6% drawn, passed
+today-plan-settled: 2400x1940 at 2x, 6133 colours, 53.0% drawn, passed
+today-morning: 2400x1228 at 2x, 5529 colours, 44.2% drawn, passed
+today-planned: 2400x1940 at 2x, 6281 colours, 52.7% drawn, passed
+today-in-rhythm: 2400x1940 at 2x, 5612 colours, 52.7% drawn, passed
+today-more-than-usual: 2400x1940 at 2x, 5575 colours, 52.7% drawn, passed
+today-fewer-than-usual: 2400x1940 at 2x, 5877 colours, 52.7% drawn, passed
+today-metrics-pictures: 2000x1980 at 2x, 5480 colours, 52.6% drawn, passed
+today-earlier-day: 2400x1972 at 2x, 5741 colours, 53.5% drawn, passed
+today-sealed-day: 2400x1972 at 2x, 5927 colours, 53.8% drawn, passed
+today-band-table: 2400x1772 at 2x, 4909 colours, 48.3% drawn, passed
+today-band-chart: 2400x1940 at 2x, 5619 colours, 52.7% drawn, passed
+today-yesterday-card: 2400x2116 at 2x, 5907 colours, 51.1% drawn, passed
+today-band-contrast: 2400x1940 at 2x, 5764 colours, 52.7% drawn, passed
+today-width-wide: 2000x1980 at 2x, 5472 colours, 52.6% drawn, passed
+today-width-narrow: 1520x2296 at 2x, 4726 colours, 45.6% drawn, passed
+today-width-compact: 840x2256 at 2x, 3612 colours, 48.8% drawn, passed
+today-hero-tempo: 2000x1980 at 2x, 6218 colours, 52.5% drawn, passed
+today-day-off: 2400x732 at 2x, 3730 colours, 45.4% drawn, passed
+today-sentence-two-lengths: 900x2068 at 1x, 2677 colours, 50.6% drawn, passed
+today-log-typed: 2400x1940 at 2x, 5855 colours, 53.1% drawn, passed
+today-nothing-yet: 2400x1636 at 2x, 4467 colours, 58.4% drawn, passed
+today-store-busy: 2400x788 at 2x, 3384 colours, 49.2% drawn, passed
+today-store-disk-full: 2400x788 at 2x, 3362 colours, 49.2% drawn, passed
+today-store-newer-schema: 2400x788 at 2x, 3531 colours, 49.2% drawn, passed
+today-store-corrupt: 2400x788 at 2x, 3521 colours, 49.2% drawn, passed
+today-store-denied: 2400x788 at 2x, 3527 colours, 49.2% drawn, passed
+today-state-paused: 2400x1940 at 2x, 4991 colours, 52.7% drawn, passed
+today-state-sealed: 2400x1940 at 2x, 5826 colours, 53.1% drawn, passed
+today-state-edited-after-wrap-up: 2400x1940 at 2x, 6019 colours, 53.0% drawn, passed
+today-state-yesterday-open: 2400x1940 at 2x, 5575 colours, 52.4% drawn, passed
+today-state-closed-unsealed: 2400x1940 at 2x, 5328 colours, 52.3% drawn, passed
+today-state-leave: 2400x1164 at 2x, 4704 colours, 40.7% drawn, passed
+today-state-sick: 2400x1164 at 2x, 4490 colours, 40.7% drawn, passed
+today-state-holiday: 2400x1164 at 2x, 5116 colours, 40.8% drawn, passed
+today-state-weekend: 2400x732 at 2x, 3721 colours, 45.4% drawn, passed
+today-state-first-sync: 2400x1508 at 2x, 4510 colours, 39.2% drawn, passed
+today-state-learning: 2400x1636 at 2x, 5549 colours, 43.9% drawn, passed
+today-state-source-behind: 2400x1940 at 2x, 5093 colours, 52.7% drawn, passed
+today-state-on-call: 2400x1940 at 2x, 5860 colours, 52.5% drawn, passed
+today-state-wrap-up-due: 2400x1940 at 2x, 6097 colours, 53.2% drawn, passed
+today-state-nothing-logged: 2400x1940 at 2x, 5333 colours, 53.1% drawn, passed
+today-state-plan-settled: 2400x1940 at 2x, 6141 colours, 53.0% drawn, passed
+today-state-morning: 2400x1940 at 2x, 6312 colours, 52.7% drawn, passed
+today-state-planned: 2400x1940 at 2x, 6283 colours, 52.7% drawn, passed
+today-state-in-rhythm: 2400x1940 at 2x, 5616 colours, 52.7% drawn, passed
+today-state-more-than-usual: 2400x1940 at 2x, 5585 colours, 52.7% drawn, passed
+today-state-fewer-than-usual: 2400x1940 at 2x, 5878 colours, 52.7% drawn, passed
+today-first-run: 2400x628 at 2x, 3265 colours, 37.1% drawn, passed
+log-entries: 1440x918 at 2x, 1300 colours, 44.7% drawn, passed
+log-entries-discreet: 1440x918 at 2x, 1250 colours, 44.7% drawn, passed
+log-filtered: 1440x610 at 2x, 1227 colours, 30.6% drawn, passed
+log-nothing-matches: 1440x746 at 2x, 1007 colours, 15.8% drawn, passed
+log-after-wrap-up: 1440x1000 at 2x, 1563 colours, 48.8% drawn, passed
+log-detail: 1520x990 at 2x, 1443 colours, 31.9% drawn, passed
+log-narrow-chips: 680x1062 at 2x, 1281 colours, 47.4% drawn, passed
+inbox-proposals: 1360x968 at 2x, 1409 colours, 44.6% drawn, passed
+today-section: 1042x2428 at 2x, 3946 colours, 51.2% drawn, passed
+log-section: 1002x918 at 2x, 1300 colours, 48.8% drawn, passed
+today-section-discreet: 1042x2428 at 2x, 3138 colours, 50.7% drawn, passed
+log-section-discreet: 1002x918 at 2x, 1250 colours, 48.8% drawn, passed
+inbox-section-discreet: 1242x968 at 2x, 1396 colours, 43.1% drawn, passed
+insights-section-skeleton: 672x1344 at 2x, 81 colours, 24.9% drawn, passed
+today-section-refused: 1038x768 at 2x, 1449 colours, 67.3% drawn, passed
+log-section-refused: 1002x514 at 2x, 978 colours, 27.9% drawn, passed
+insights-section: 687x4096 at 2x, 5706 colours, 38.0% drawn, passed
+insights-section-refused: 436x184 at 2x, 642 colours, 15.5% drawn, passed
+wrapup-ready-discreet: 1080x512 at 2x, 1051 colours, 15.6% drawn, passed
+log-detail-title-edit: 1170x572 at 2x, 918 colours, 17.0% drawn, passed
+inbox-section: 1242x968 at 2x, 1409 colours, 45.4% drawn, passed
+inbox-section-empty: 904x472 at 2x, 598 colours, 6.0% drawn, passed
+inbox-section-refused: 410x264 at 2x, 404 colours, 4.8% drawn, passed
+inbox-editing: 1360x990 at 2x, 1676 colours, 44.2% drawn, passed
+inbox-words-light: 1360x968 at 2x, 1409 colours, 44.6% drawn, passed
+inbox-words-light-discreet: 1360x968 at 2x, 1396 colours, 42.4% drawn, passed
+inbox-words-dark: 1360x968 at 2x, 1562 colours, 44.6% drawn, passed
+inbox-words-dark-discreet: 1360x968 at 2x, 1539 colours, 42.5% drawn, passed
+empty-log-light-100: 720x361 at 1x, 100 colours, 14.3% drawn, passed
+empty-log-light-200: 1440x722 at 2x, 1014 colours, 15.0% drawn, passed
+empty-inbox-light-100: 680x236 at 1x, 42 colours, 2.9% drawn, passed
+empty-inbox-light-200: 1360x472 at 2x, 598 colours, 4.0% drawn, passed
+empty-log-dark-100: 720x361 at 1x, 98 colours, 14.3% drawn, passed
+empty-log-dark-200: 1440x722 at 2x, 923 colours, 15.0% drawn, passed
+empty-inbox-dark-100: 680x236 at 1x, 42 colours, 2.9% drawn, passed
+empty-inbox-dark-200: 1360x472 at 2x, 630 colours, 4.0% drawn, passed
+today-words-light: 2400x1940 at 2x, 5601 colours, 52.7% drawn, passed
+today-words-light-discreet: 2400x1904 at 2x, 3629 colours, 51.6% drawn, passed
+log-words-light: 1440x918 at 2x, 1300 colours, 44.7% drawn, passed
+log-words-light-discreet: 1440x918 at 2x, 1250 colours, 44.7% drawn, passed
+log-detail-words-light-discreet: 1520x990 at 2x, 1393 colours, 31.7% drawn, passed
+today-words-dark: 2400x1940 at 2x, 5583 colours, 52.8% drawn, passed
+today-words-dark-discreet: 2400x1904 at 2x, 3562 colours, 51.6% drawn, passed
+log-words-dark: 1440x918 at 2x, 1258 colours, 44.7% drawn, passed
+log-words-dark-discreet: 1440x918 at 2x, 1202 colours, 44.7% drawn, passed
+log-detail-words-dark: 1520x990 at 2x, 1434 colours, 31.9% drawn, passed
+log-detail-words-dark-discreet: 1520x990 at 2x, 1380 colours, 31.7% drawn, passed
+settings-reminders: 1720x1120 at 2x, 1314 colours, 13.7% drawn, passed
+settings-capture: 1720x1120 at 2x, 1308 colours, 13.5% drawn, passed
+settings-hotkey-recorder: 1040x240 at 2x, 540 colours, 4.7% drawn, passed
+settings-hotkey-refused: 1720x1240 at 2x, 1568 colours, 14.2% drawn, passed
+settings-sources: 1720x1120 at 2x, 1453 colours, 12.8% drawn, passed
+settings-tickets: 1720x1120 at 2x, 815 colours, 11.2% drawn, passed
+settings-privacy: 1720x1120 at 2x, 917 colours, 11.7% drawn, passed
+settings-privacy-titles: 1720x1120 at 2x, 916 colours, 12.3% drawn, passed
+settings-data: 1720x1120 at 2x, 1020 colours, 15.2% drawn, passed
+settings-about-update: 1720x1120 at 2x, 812 colours, 13.8% drawn, passed
+settings-about: 1720x1120 at 2x, 812 colours, 11.9% drawn, passed
+settings-source-sheet: 1640x840 at 2x, 1100 colours, 48.8% drawn, passed
+settings-restore-sheet: 1640x920 at 2x, 1051 colours, 49.7% drawn, passed
+settings-data-delete: 1640x920 at 2x, 1051 colours, 30.8% drawn, passed
+settings-source-sheet-reduced: 1640x840 at 2x, 1232 colours, 48.8% drawn, passed
+settings-restore-sheet-reduced: 1640x920 at 2x, 1079 colours, 49.7% drawn, passed
+window-notifications-off: 1520x108 at 2x, 590 colours, 20.0% drawn, passed
+window-issue-banner: 1520x80 at 2x, 543 colours, 14.3% drawn, passed
+window-issue-banner-no-text: 1520x80 at 2x, 542 colours, 12.4% drawn, passed
+capture-bar: 1240x240 at 2x, 1388 colours, 29.8% drawn, passed
+capture-bar-empty: 1240x192 at 2x, 1084 colours, 15.5% drawn, passed
+capture-bar-empty-save: 1240x240 at 2x, 1086 colours, 14.6% drawn, passed
+capture-bar-save-failure: 1240x288 at 2x, 1388 colours, 25.5% drawn, passed
+capture-bar-long-line: 1240x240 at 2x, 1359 colours, 27.8% drawn, passed
+panel-log-long-line: 1040x64 at 2x, 209 colours, 16.2% drawn, passed
+capture-bar-recall: 1240x240 at 2x, 1384 colours, 28.6% drawn, passed
+capture-bar-note: 1240x240 at 2x, 1385 colours, 29.2% drawn, passed
+capture-bar-duplicate: 1240x368 at 2x, 1492 colours, 22.9% drawn, passed
+first-run-welcome: 1520x1120 at 2x, 3379 colours, 46.6% drawn, passed
+first-run-your-data: 1520x1120 at 2x, 3991 colours, 48.2% drawn, passed
+first-run-github: 1520x1120 at 2x, 4042 colours, 52.3% drawn, passed
+first-run-claude-code: 1520x1120 at 2x, 3778 colours, 52.0% drawn, passed
+first-run-history: 1520x1120 at 2x, 3398 colours, 53.1% drawn, passed
+first-run-permissions: 1520x1120 at 2x, 3810 colours, 46.8% drawn, passed
+insights-forming: 1752x480 at 2x, 1013 colours, 41.1% drawn, passed
+insights-chapters: 1123x4096 at 2x, 6078 colours, 35.2% drawn, passed
+insights-chapter-tables: 1347x4096 at 2x, 1143 colours, 16.3% drawn, passed
+insights-plan-weeks: 1752x814 at 2x, 1749 colours, 35.6% drawn, passed
+insights-streak-road: 1752x776 at 2x, 1933 colours, 37.5% drawn, passed
+insights-consistency-calendar: 1752x896 at 2x, 1341 colours, 43.7% drawn, passed
+insights-split-bar: 1752x736 at 2x, 1712 colours, 49.4% drawn, passed
+insights-week-bars: 1752x774 at 2x, 1169 colours, 38.7% drawn, passed
+insights-strata: 1752x962 at 2x, 1999 colours, 59.1% drawn, passed
+insights-slip-reasons: 1752x864 at 2x, 1604 colours, 38.9% drawn, passed
+insights-day-shape: 1752x812 at 2x, 1479 colours, 37.5% drawn, passed
+insights-count-tiles: 1752x720 at 2x, 1274 colours, 48.0% drawn, passed
+insights-streak-hidden: 1251x4096 at 2x, 6165 colours, 36.3% drawn, passed
+proof-cards: 1920x1496 at 2x, 1647 colours, 32.0% drawn, passed
+proof-exported: 1920x1656 at 2x, 1920 colours, 34.8% drawn, passed
+recap-hub: 2000x1260 at 2x, 2856 colours, 71.2% drawn, passed
+tempo-poses: 2360x3904 at 2x, 12956 colours, 59.6% drawn, passed
+panel-first-run: 776x602 at 2x, 1157 colours, 49.2% drawn, passed
+panel-log-typed: 776x602 at 2x, 1289 colours, 48.7% drawn, passed
+panel-morning-no-plan: 776x750 at 2x, 1216 colours, 44.3% drawn, passed
+panel-yesterday-open: 776x830 at 2x, 1212 colours, 42.1% drawn, passed
+panel-in-rhythm: 776x1054 at 2x, 1103 colours, 32.5% drawn, passed
+panel-wrap-up-due: 776x990 at 2x, 1342 colours, 38.6% drawn, passed
+panel-nothing-logged: 776x602 at 2x, 1163 colours, 48.9% drawn, passed
+panel-nothing-logged-reduced: 776x602 at 2x, 1119 colours, 48.9% drawn, passed
+surface-floating-reduced: 800x320 at 2x, 57 colours, 3.5% drawn, passed
+panel-sealed: 776x990 at 2x, 1463 colours, 38.5% drawn, passed
+panel-day-off: 776x506 at 2x, 815 colours, 44.1% drawn, passed
+panel-paused: 776x982 at 2x, 1245 colours, 37.8% drawn, passed
+panel-source-behind: 776x982 at 2x, 1071 colours, 37.7% drawn, passed
+panel-store-problem: 776x514 at 2x, 1280 colours, 55.2% drawn, passed
+panel-discreet: 776x894 at 2x, 883 colours, 31.3% drawn, passed
+plan-sheet: 1080x1120 at 2x, 1259 colours, 15.1% drawn, passed
+plan-sheet-reduced: 1080x1120 at 2x, 1224 colours, 15.1% drawn, passed
+plan-sheet-quiet-note: 1080x1664 at 2x, 1258 colours, 12.8% drawn, passed
+wrapup-task: 1080x544 at 2x, 1138 colours, 14.8% drawn, passed
+wrapup-yesterday: 1080x544 at 2x, 1142 colours, 15.1% drawn, passed
+wrapup-yesterday-ready: 1080x416 at 2x, 1058 colours, 17.8% drawn, passed
+insights-skeleton: 1440x1344 at 2x, 81 colours, 14.2% drawn, passed
+section-placeholder: 1440x112 at 2x, 469 colours, 15.6% drawn, passed
+wrapup-reason: 1080x488 at 2x, 834 colours, 17.3% drawn, passed
+wrapup-signals: 1080x696 at 2x, 1156 colours, 38.7% drawn, passed
+wrapup-ready: 1080x552 at 2x, 1057 colours, 17.1% drawn, passed
+wrapup-ready-reduced: 1080x552 at 2x, 1022 colours, 17.1% drawn, passed
+sealing-mid-sweep: 596x180 at 2x, 294 colours, 22.8% drawn, passed
+sealing: 596x180 at 2x, 253 colours, 28.2% drawn, passed
+recap-story-ranges: 439x4096 at 1x, 5229 colours, 81.7% drawn, passed
+recap-story: 1800x1120 at 2x, 2285 colours, 7.7% drawn, passed
+recap-story-from-the-core: 900x2800 at 1x, 3480 colours, 81.4% drawn, passed
+recap-hub-discreet: 2000x1260 at 2x, 2834 colours, 71.2% drawn, passed
+proof-discreet: 1920x1496 at 2x, 1647 colours, 31.5% drawn, passed
+recap-story-frame2: 1800x1120 at 2x, 1986 colours, 16.7% drawn, passed
+recap-story-frame3: 1800x1120 at 2x, 1750 colours, 13.8% drawn, passed
+recap-story-frame4: 1800x1120 at 2x, 2096 colours, 18.4% drawn, passed
+recap-story-frame5: 1800x1120 at 2x, 2020 colours, 7.9% drawn, passed
+settings-general@1x: 860x560 at 1x, 187 colours, 15.5% drawn, passed
+settings-general@1.25x: 1075x700 at 1.25x, 1135 colours, 17.7% drawn, passed
+settings-general@1.5x: 1290x840 at 1.5x, 1187 colours, 17.3% drawn, passed
+settings-general@1.75x: 1505x980 at 1.75x, 1301 colours, 17.8% drawn, passed
+settings-general@2x: 1720x1120 at 2x, 1319 colours, 17.5% drawn, passed
+inbox-words-dark-discreet: body 38.1 against inbox-words-light-discreet's 243.2 - the pair differs as a theme
+empty-log-dark-100: body 27.9 against empty-log-light-100's 236.5 - the pair differs as a theme
+empty-log-dark-200: body 27.8 against empty-log-light-200's 236.5 - the pair differs as a theme
+empty-inbox-dark-100: body 24.5 against empty-inbox-light-100's 237.1 - the pair differs as a theme
+empty-inbox-dark-200: body 24.5 against empty-inbox-light-200's 237.2 - the pair differs as a theme
+today-words-dark-discreet: body 76.4 against today-words-light-discreet's 215.3 - the pair differs as a theme
+log-words-dark-discreet: body 27.1 against log-words-light-discreet's 244.5 - the pair differs as a theme
+log-detail-words-dark-discreet: body 26.7 against log-detail-words-light-discreet's 241.1 - the pair differs as a theme
+log-entries-discreet: differs from log-entries as the rule says
+today-section-discreet: differs from today-section as the rule says
+log-section-discreet: differs from log-section as the rule says
+inbox-section-discreet: differs from inbox-section as the rule says
+wrapup-ready-discreet: differs from wrapup-ready as the rule says
+inbox-words-light-discreet: differs from inbox-words-light as the rule says
+inbox-words-dark-discreet: differs from inbox-words-dark as the rule says
+today-words-light-discreet: differs from today-words-light as the rule says
+log-words-light-discreet: differs from log-words-light as the rule says
+today-words-dark-discreet: differs from today-words-dark as the rule says
+log-words-dark-discreet: differs from log-words-dark as the rule says
+log-detail-words-dark-discreet: differs from log-detail-words-dark as the rule says
+recap-hub-discreet: differs from recap-hub as the rule says
+settings-source-sheet-reduced: differs from settings-source-sheet as the setting says
+settings-restore-sheet-reduced: differs from settings-restore-sheet as the setting says
+panel-nothing-logged-reduced: differs from panel-nothing-logged as the setting says
+plan-sheet-reduced: differs from plan-sheet as the setting says
+wrapup-ready-reduced: differs from wrapup-ready as the setting says

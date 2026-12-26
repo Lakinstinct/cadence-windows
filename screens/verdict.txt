@@ -1,0 +1,142 @@
+97 sheets drawn, 97 passed, 0 failed
+screen-today-light-1x: 1100x760 at 1x, 1263 colours, 54.9% drawn, passed
+screen-today-dark-1x: 1100x760 at 1x, 1312 colours, 54.9% drawn, passed
+screen-log-light-1x: 1100x760 at 1x, 157 colours, 26.4% drawn, passed
+screen-log-dark-1x: 1100x760 at 1x, 167 colours, 26.4% drawn, passed
+screen-insights-light-1x: 1100x760 at 1x, 471 colours, 34.2% drawn, passed
+screen-insights-dark-1x: 1100x760 at 1x, 527 colours, 34.2% drawn, passed
+screen-recap-light-1x: 1100x760 at 1x, 110 colours, 6.4% drawn, passed
+screen-recap-dark-1x: 1100x760 at 1x, 134 colours, 6.4% drawn, passed
+screen-proof-light-1x: 1100x760 at 1x, 77 colours, 2.6% drawn, passed
+screen-proof-dark-1x: 1100x760 at 1x, 90 colours, 2.6% drawn, passed
+screen-inbox-light-1x: 1100x760 at 1x, 149 colours, 43.4% drawn, passed
+screen-inbox-dark-1x: 1100x760 at 1x, 163 colours, 43.4% drawn, passed
+screen-settings-general-light-1x: 1100x760 at 1x, 188 colours, 10.4% drawn, passed
+screen-settings-general-dark-1x: 1100x760 at 1x, 212 colours, 10.4% drawn, passed
+screen-settings-reminders-light-1x: 1100x760 at 1x, 180 colours, 9.0% drawn, passed
+screen-settings-reminders-dark-1x: 1100x760 at 1x, 205 colours, 9.0% drawn, passed
+screen-settings-capture-light-1x: 1100x760 at 1x, 171 colours, 8.9% drawn, passed
+screen-settings-capture-dark-1x: 1100x760 at 1x, 195 colours, 8.9% drawn, passed
+screen-settings-sources-light-1x: 1100x760 at 1x, 126 colours, 8.5% drawn, passed
+screen-settings-sources-dark-1x: 1100x760 at 1x, 144 colours, 8.5% drawn, passed
+screen-settings-tickets-light-1x: 1100x760 at 1x, 64 colours, 7.8% drawn, passed
+screen-settings-tickets-dark-1x: 1100x760 at 1x, 78 colours, 7.8% drawn, passed
+screen-settings-privacy-light-1x: 1100x760 at 1x, 80 colours, 7.9% drawn, passed
+screen-settings-privacy-dark-1x: 1100x760 at 1x, 94 colours, 7.9% drawn, passed
+screen-settings-data-light-1x: 1100x760 at 1x, 92 colours, 9.9% drawn, passed
+screen-settings-data-dark-1x: 1100x760 at 1x, 111 colours, 9.9% drawn, passed
+screen-settings-about-light-1x: 1100x760 at 1x, 64 colours, 8.0% drawn, passed
+screen-settings-about-dark-1x: 1100x760 at 1x, 78 colours, 8.0% drawn, passed
+screen-plan-sheet-light-1x: 1100x760 at 1x, 1073 colours, 67.4% drawn, passed
+screen-plan-sheet-dark-1x: 1100x760 at 1x, 1099 colours, 67.4% drawn, passed
+screen-wrapup-sheet-light-1x: 1100x760 at 1x, 1013 colours, 58.2% drawn, passed
+screen-wrapup-sheet-dark-1x: 1100x760 at 1x, 1033 colours, 58.2% drawn, passed
+screen-restore-sheet-light-1x: 1100x760 at 1x, 975 colours, 56.9% drawn, passed
+screen-restore-sheet-dark-1x: 1100x760 at 1x, 998 colours, 56.9% drawn, passed
+screen-source-sheet-light-1x: 1100x760 at 1x, 967 colours, 56.4% drawn, passed
+screen-source-sheet-dark-1x: 1100x760 at 1x, 986 colours, 56.4% drawn, passed
+screen-delete-all-sheet-light-1x: 1100x760 at 1x, 1062 colours, 56.4% drawn, passed
+screen-delete-all-sheet-dark-1x: 1100x760 at 1x, 1087 colours, 56.4% drawn, passed
+screen-first-run-light-1x: 1100x760 at 1x, 1073 colours, 50.8% drawn, passed
+screen-first-run-dark-1x: 1100x760 at 1x, 1089 colours, 50.8% drawn, passed
+screen-panel-light-1x: 388x527 at 1x, 197 colours, 29.9% drawn, passed
+screen-panel-dark-1x: 388x527 at 1x, 210 colours, 30.7% drawn, passed
+screen-capture-bar-light-1x: 620x120 at 1x, 368 colours, 25.5% drawn, passed
+screen-capture-bar-dark-1x: 620x120 at 1x, 409 colours, 42.9% drawn, passed
+screen-recap-story-1x: 900x560 at 1x, 929 colours, 7.0% drawn, passed
+screen-sealing-1x: 1100x760 at 1x, 994 colours, 56.4% drawn, passed
+screen-today-light-2x: 2200x1520 at 2x, 4378 colours, 55.5% drawn, passed
+screen-today-dark-2x: 2200x1520 at 2x, 4413 colours, 55.5% drawn, passed
+screen-log-light-2x: 2200x1520 at 2x, 1396 colours, 26.5% drawn, passed
+screen-log-dark-2x: 2200x1520 at 2x, 1444 colours, 26.5% drawn, passed
+screen-insights-light-2x: 2200x1520 at 2x, 2557 colours, 35.2% drawn, passed
+screen-insights-dark-2x: 2200x1520 at 2x, 3165 colours, 35.2% drawn, passed
+screen-recap-light-2x: 2200x1520 at 2x, 1145 colours, 6.8% drawn, passed
+screen-recap-dark-2x: 2200x1520 at 2x, 1335 colours, 6.8% drawn, passed
+screen-proof-light-2x: 2200x1520 at 2x, 1033 colours, 2.9% drawn, passed
+screen-proof-dark-2x: 2200x1520 at 2x, 1107 colours, 2.9% drawn, passed
+screen-inbox-light-2x: 2200x1520 at 2x, 1410 colours, 43.7% drawn, passed
+screen-inbox-dark-2x: 2200x1520 at 2x, 1568 colours, 43.7% drawn, passed
+screen-settings-general-light-2x: 2200x1520 at 2x, 1319 colours, 11.6% drawn, passed
+screen-settings-general-dark-2x: 2200x1520 at 2x, 1638 colours, 11.6% drawn, passed
+screen-settings-reminders-light-2x: 2200x1520 at 2x, 1314 colours, 9.4% drawn, passed
+screen-settings-reminders-dark-2x: 2200x1520 at 2x, 1551 colours, 9.4% drawn, passed
+screen-settings-capture-light-2x: 2200x1520 at 2x, 1310 colours, 9.3% drawn, passed
+screen-settings-capture-dark-2x: 2200x1520 at 2x, 1533 colours, 9.3% drawn, passed
+screen-settings-sources-light-2x: 2200x1520 at 2x, 1456 colours, 8.9% drawn, passed
+screen-settings-sources-dark-2x: 2200x1520 at 2x, 1596 colours, 8.9% drawn, passed
+screen-settings-tickets-light-2x: 2200x1520 at 2x, 817 colours, 8.0% drawn, passed
+screen-settings-tickets-dark-2x: 2200x1520 at 2x, 935 colours, 8.0% drawn, passed
+screen-settings-privacy-light-2x: 2200x1520 at 2x, 921 colours, 8.2% drawn, passed
+screen-settings-privacy-dark-2x: 2200x1520 at 2x, 1084 colours, 8.2% drawn, passed
+screen-settings-data-light-2x: 2200x1520 at 2x, 1022 colours, 10.3% drawn, passed
+screen-settings-data-dark-2x: 2200x1520 at 2x, 1252 colours, 10.3% drawn, passed
+screen-settings-about-light-2x: 2200x1520 at 2x, 815 colours, 8.4% drawn, passed
+screen-settings-about-dark-2x: 2200x1520 at 2x, 940 colours, 8.4% drawn, passed
+screen-plan-sheet-light-2x: 2200x1520 at 2x, 4073 colours, 67.4% drawn, passed
+screen-plan-sheet-dark-2x: 2200x1520 at 2x, 4095 colours, 67.4% drawn, passed
+screen-wrapup-sheet-light-2x: 2200x1520 at 2x, 3875 colours, 58.2% drawn, passed
+screen-wrapup-sheet-dark-2x: 2200x1520 at 2x, 3979 colours, 58.2% drawn, passed
+screen-restore-sheet-light-2x: 2200x1520 at 2x, 3900 colours, 56.9% drawn, passed
+screen-restore-sheet-dark-2x: 2200x1520 at 2x, 3846 colours, 56.9% drawn, passed
+screen-source-sheet-light-2x: 2200x1520 at 2x, 4016 colours, 56.4% drawn, passed
+screen-source-sheet-dark-2x: 2200x1520 at 2x, 3911 colours, 56.4% drawn, passed
+screen-delete-all-sheet-light-2x: 2200x1520 at 2x, 4153 colours, 56.4% drawn, passed
+screen-delete-all-sheet-dark-2x: 2200x1520 at 2x, 4065 colours, 56.4% drawn, passed
+screen-first-run-light-2x: 2200x1520 at 2x, 3381 colours, 50.8% drawn, passed
+screen-first-run-dark-2x: 2200x1520 at 2x, 3255 colours, 50.8% drawn, passed
+screen-panel-light-2x: 776x1054 at 2x, 1101 colours, 32.3% drawn, passed
+screen-panel-dark-2x: 776x1054 at 2x, 1123 colours, 33.1% drawn, passed
+screen-capture-bar-light-2x: 1240x240 at 2x, 1388 colours, 29.8% drawn, passed
+screen-capture-bar-dark-2x: 1240x240 at 2x, 1749 colours, 45.2% drawn, passed
+screen-recap-story-2x: 1800x1120 at 2x, 2314 colours, 7.7% drawn, passed
+screen-sealing-2x: 2200x1520 at 2x, 3406 colours, 56.4% drawn, passed
+settings-general@1x: 860x560 at 1x, 187 colours, 15.5% drawn, passed
+settings-general@1.25x: 1075x700 at 1.25x, 1135 colours, 17.7% drawn, passed
+settings-general@1.5x: 1290x840 at 1.5x, 1187 colours, 17.3% drawn, passed
+settings-general@1.75x: 1505x980 at 1.75x, 1301 colours, 17.8% drawn, passed
+settings-general@2x: 1720x1120 at 2x, 1319 colours, 17.5% drawn, passed
+screen-today-dark-1x: body 104.6 against screen-today-light-1x's 192.6 - the pair differs as a theme
+screen-log-dark-1x: body 23.7 against screen-log-light-1x's 245.5 - the pair differs as a theme
+screen-insights-dark-1x: body 45.2 against screen-insights-light-1x's 235.3 - the pair differs as a theme
+screen-recap-dark-1x: body 20.1 against screen-recap-light-1x's 242.5 - the pair differs as a theme
+screen-proof-dark-1x: body 19.3 against screen-proof-light-1x's 241.7 - the pair differs as a theme
+screen-inbox-dark-1x: body 29.6 against screen-inbox-light-1x's 245.9 - the pair differs as a theme
+screen-settings-general-dark-1x: body 24.5 against screen-settings-general-light-1x's 238.8 - the pair differs as a theme
+screen-settings-reminders-dark-1x: body 22.6 against screen-settings-reminders-light-1x's 240.8 - the pair differs as a theme
+screen-settings-capture-dark-1x: body 24.5 against screen-settings-capture-light-1x's 238.8 - the pair differs as a theme
+screen-settings-sources-dark-1x: body 21.5 against screen-settings-sources-light-1x's 241.5 - the pair differs as a theme
+screen-settings-tickets-dark-1x: body 20.5 against screen-settings-tickets-light-1x's 242.6 - the pair differs as a theme
+screen-settings-privacy-dark-1x: body 21.0 against screen-settings-privacy-light-1x's 242.2 - the pair differs as a theme
+screen-settings-data-dark-1x: body 23.3 against screen-settings-data-light-1x's 240.8 - the pair differs as a theme
+screen-settings-about-dark-1x: body 21.4 against screen-settings-about-light-1x's 241.8 - the pair differs as a theme
+screen-plan-sheet-dark-1x: body 50.7 against screen-plan-sheet-light-1x's 208.1 - the pair differs as a theme
+screen-wrapup-sheet-dark-1x: body 58.0 against screen-wrapup-sheet-light-1x's 170.3 - the pair differs as a theme
+screen-restore-sheet-dark-1x: body 46.4 against screen-restore-sheet-light-1x's 188.1 - the pair differs as a theme
+screen-source-sheet-dark-1x: body 50.0 against screen-source-sheet-light-1x's 180.4 - the pair differs as a theme
+screen-delete-all-sheet-dark-1x: body 55.0 against screen-delete-all-sheet-light-1x's 164.2 - the pair differs as a theme
+screen-first-run-dark-1x: body 98.0 against screen-first-run-light-1x's 236.4 - the pair differs as a theme
+screen-panel-dark-1x: body 38.9 against screen-panel-light-1x's 246.4 - the pair differs as a theme
+screen-capture-bar-dark-1x: body 107.7 against screen-capture-bar-light-1x's 233.1 - the pair differs as a theme
+screen-today-dark-2x: body 104.6 against screen-today-light-2x's 192.7 - the pair differs as a theme
+screen-log-dark-2x: body 23.7 against screen-log-light-2x's 245.5 - the pair differs as a theme
+screen-insights-dark-2x: body 45.2 against screen-insights-light-2x's 235.3 - the pair differs as a theme
+screen-recap-dark-2x: body 20.0 against screen-recap-light-2x's 242.5 - the pair differs as a theme
+screen-proof-dark-2x: body 19.3 against screen-proof-light-2x's 241.7 - the pair differs as a theme
+screen-inbox-dark-2x: body 29.6 against screen-inbox-light-2x's 245.9 - the pair differs as a theme
+screen-settings-general-dark-2x: body 24.5 against screen-settings-general-light-2x's 238.8 - the pair differs as a theme
+screen-settings-reminders-dark-2x: body 22.6 against screen-settings-reminders-light-2x's 240.8 - the pair differs as a theme
+screen-settings-capture-dark-2x: body 24.5 against screen-settings-capture-light-2x's 238.8 - the pair differs as a theme
+screen-settings-sources-dark-2x: body 21.5 against screen-settings-sources-light-2x's 241.5 - the pair differs as a theme
+screen-settings-tickets-dark-2x: body 20.5 against screen-settings-tickets-light-2x's 242.6 - the pair differs as a theme
+screen-settings-privacy-dark-2x: body 20.9 against screen-settings-privacy-light-2x's 242.2 - the pair differs as a theme
+screen-settings-data-dark-2x: body 23.2 against screen-settings-data-light-2x's 240.9 - the pair differs as a theme
+screen-settings-about-dark-2x: body 21.4 against screen-settings-about-light-2x's 241.8 - the pair differs as a theme
+screen-plan-sheet-dark-2x: body 50.7 against screen-plan-sheet-light-2x's 208.1 - the pair differs as a theme
+screen-wrapup-sheet-dark-2x: body 58.0 against screen-wrapup-sheet-light-2x's 170.3 - the pair differs as a theme
+screen-restore-sheet-dark-2x: body 46.4 against screen-restore-sheet-light-2x's 188.1 - the pair differs as a theme
+screen-source-sheet-dark-2x: body 50.0 against screen-source-sheet-light-2x's 180.4 - the pair differs as a theme
+screen-delete-all-sheet-dark-2x: body 55.0 against screen-delete-all-sheet-light-2x's 164.2 - the pair differs as a theme
+screen-first-run-dark-2x: body 98.0 against screen-first-run-light-2x's 236.4 - the pair differs as a theme
+screen-panel-dark-2x: body 38.9 against screen-panel-light-2x's 246.5 - the pair differs as a theme
+screen-capture-bar-dark-2x: body 107.0 against screen-capture-bar-light-2x's 233.2 - the pair differs as a theme

@@ -1,0 +1,10 @@
+UI-SET-01	settings-general@1x	860x560 at 1x
+CORE-UI-123	settings-general@1x	860x560 at 1x
+UI-SET-01	settings-general@1.25x	1075x700 at 1.25x
+CORE-UI-123	settings-general@1.25x	1075x700 at 1.25x
+UI-SET-01	settings-general@1.5x	1290x840 at 1.5x
+CORE-UI-123	settings-general@1.5x	1290x840 at 1.5x
+UI-SET-01	settings-general@1.75x	1505x980 at 1.75x
+CORE-UI-123	settings-general@1.75x	1505x980 at 1.75x
+UI-SET-01	settings-general@2x	1720x1120 at 2x
+CORE-UI-123	settings-general@2x	1720x1120 at 2x

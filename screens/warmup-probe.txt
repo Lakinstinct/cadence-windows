@@ -1,0 +1,2 @@
+glyphs-24 at 3x, drawn twice at the start of the run: 118 pixel(s) differ of 631728
+components-textbox-plain at 2x, drawn twice at the start of the run: byte-identical
