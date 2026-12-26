@@ -77,6 +77,14 @@ public sealed class TodayView : UserControl
     private readonly StackPanel _planRows = new() { Spacing = CadenceSpace.S8 };
 
     private TextBlock? _sentence;
+    private Grid? _sentenceSlot;
+
+    /// <summary>The name the sentence's reserved slot is announced by, which is how a capture finds it to measure.</summary>
+    public const string SentenceSlotName = "The day's sentence";
+    /// <summary>The day the page is showing, kept so a window that crosses a designed width can rebuild the page it is on.</summary>
+    private DayStateDto? _day;
+    /// <summary>The width class the page in the tree was built at, which is not the same thing as the window's current width.</summary>
+    private Cadence.DesignSystem.Today.TodayWidth _builtAt;
 
     public TodayView()
     {
@@ -195,6 +203,10 @@ public sealed class TodayView : UserControl
     public void Show(DayStateDto day)
     {
         ArgumentNullException.ThrowIfNull(day);
+        _day = day;
+        // What the page in the tree is about to be built at. ApplyWidth compares the window's class against this, so a window
+        // that crosses one of the designed widths rebuilds the page instead of keeping the arrangement it was first drawn with.
+        _builtAt = Cadence.DesignSystem.Today.TodayGeometry.Of(_windowWidth);
         _hero.Children.Clear();
         _planRows.Children.Clear();
         _column.Children.Clear();
@@ -286,9 +298,19 @@ public sealed class TodayView : UserControl
 
         _sentence = Text(CadenceType.Sentence, story.Sentence, _ink);
         _sentence.MaxLines = 2;
-        // Two lines reserved, so the hero never changes height with the words (TodayHero.swift).
-        _sentence.MinHeight = 2 * CadenceType.Sentence.LineHeight;
-        words.Children.Add(_sentence);
+        // Two lines reserved, so the hero never changes height with the words (TodayHero.swift:62). The reservation is a slot
+        // around the text, not a minimum on it: a MinHeight on the text block measured 20 for a one-line sentence on run
+        // 51541026948, which is the box fitting its words after all. The Mac gives the sentence a frame of exactly two line
+        // heights, and none at the compact width, so this does the same. The number and its reason live on TodayGeometry, where
+        // a test holds them rather than in a comment beside a bare 2.
+        _sentenceSlot = new Grid
+        {
+            Height = TodayGeometry.SentenceReservedHeight,
+            VerticalAlignment = VerticalAlignment.Top,
+        };
+        _sentenceSlot.Children.Add(_sentence);
+        AutomationProperties.SetName(_sentenceSlot, SentenceSlotName);
+        words.Children.Add(_sentenceSlot);
 
         // The chart lives inside the hero card, under the words, on the world's own ground: it was being added to the page
         // beside the card, which put the band on the canvas and pulled its axis labels off the left edge.
@@ -390,7 +412,10 @@ public sealed class TodayView : UserControl
                 _column.Children.Add(new FailureCard(FailureCopy.For(FailureKind), OnFailure));
                 break;
             case TodayLayout.DayOff:
-                _column.Children.Add(Card(Strings.ThisWeek, Text(CadenceType.Body, WeekLine(day), CadenceColor.Ink)));
+                // The Mac's WeekCard (TodayCards.swift:327-342, CardSlots at TodayControls.swift:93-118): four slots, not a
+                // sentence of our own. The card used to read "3 sealed workdays this week", which dropped the numeral, the
+                // "You sealed" sentence and the line that tells a person on a day off that the day costs them nothing.
+                _column.Children.Add(WeekCard(day));
                 break;
             case TodayLayout.Unplanned:
                 // The Mac's UnplannedCard (TodayCards.swift:343-380): its own headline, the carried tasks when there are any,
@@ -466,13 +491,66 @@ public sealed class TodayView : UserControl
         _ => day.Tasks.Count == 0 && (day.Context?.Entries.Count ?? 0) == 0 ? TodayLayout.Unplanned : TodayLayout.Full,
     };
 
-    /// <summary>The week card's one line: the sealed workdays the core reported for this week.</summary>
-    private static string WeekLine(DayStateDto day)
+    /// <summary>
+    /// The Mac's <c>WeekCard</c>: the label, "You sealed", the numeral with its unit ("3 of 5 workdays"), and the line
+    /// that says days off are never counted against you. Each is drawn in the Mac's own slot height, so the card keeps its
+    /// shape whether or not the core has a week to report: a week the core did not send draws the Mac's unknown numeral and
+    /// keeps the other three slots, because the rule about days off is true on every day off.
+    /// </summary>
+    private static CadenceSurface WeekCard(DayStateDto day)
     {
-        if (day.Context?.Week is not { } week) return Strings.NoWeek;
-        return week.Sealed.Count == 1
-            ? "1 sealed workday this week"
-            : $"{week.Sealed.Count} sealed workdays this week";
+        var stack = new StackPanel { Spacing = 0 };
+        stack.Children.Add(Text(CadenceType.Label, Strings.ThisWeek, CadenceColor.Ink3));
+
+        var sentence = Text(CadenceType.Sentence, TodayWeekCard.Sentence, CadenceColor.Ink);
+        sentence.MinHeight = CadenceSize.SentenceSlot;
+        sentence.Margin = new Thickness(0, CadenceSpace.S4, 0, 0);
+        stack.Children.Add(sentence);
+
+        stack.Children.Add(WeekNumeral(day.Context?.Week));
+
+        var comparison = Text(CadenceType.Comparison, TodayWeekCard.Comparison, CadenceColor.Ink3);
+        comparison.MinHeight = CadenceSize.ComparisonSlot;
+        stack.Children.Add(comparison);
+
+        var surface = new CadenceSurface
+        {
+            Kind = SurfaceKind.Card,
+            InnerPadding = new Thickness(CadenceSpace.S16),
+            Inner = stack,
+        };
+        // The card announces what it is, so a screen reader hears one named card rather than a run of loose words.
+        AutomationProperties.SetName(surface, Strings.ThisWeek);
+        return surface;
+    }
+
+    /// <summary>
+    /// The week card's numeral: the sealed workdays out of the workdays the week has had (the Mac's <c>weekValue</c>,
+    /// TodayInput.swift:497-500). A week the core did not send, or one with no workday in it yet, draws the Mac's unknown
+    /// mark rather than a zero, which would read as "you sealed nothing" on a Monday morning.
+    /// </summary>
+    private static StackPanel WeekNumeral(WeekSealsDto? week)
+    {
+        var row = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = CadenceSpace.S4,
+            Height = CadenceSize.NumberSlot,
+        };
+
+        var number = Text(CadenceType.Numeral, TodayWeekCard.Number(week), CadenceColor.Ink);
+        number.VerticalAlignment = VerticalAlignment.Bottom;
+        row.Children.Add(number);
+
+        // "of 4 workdays", and "of 1 workday" when the week has had one: the rule is the portable one, tested beside it.
+        var unitText = TodayWeekCard.Unit(week);
+        if (unitText.Length == 0) return row;
+
+        var unit = Text(CadenceType.NumeralUnit, unitText, CadenceColor.Ink);
+        unit.VerticalAlignment = VerticalAlignment.Bottom;
+        unit.Margin = new Thickness(0, 0, 0, CadenceSpace.S6);
+        row.Children.Add(unit);
+        return row;
     }
 
     /// <summary>What the day holds: one line per entry, titled as the entry is titled.</summary>
@@ -1181,12 +1259,16 @@ public sealed class TodayView : UserControl
         var stack = new StackPanel { Spacing = CadenceSpace.S12 };
         stack.Children.Add(Text(CadenceType.Label, label, CadenceColor.Ink3));
         stack.Children.Add(content);
-        return new CadenceSurface
+        var surface = new CadenceSurface
         {
             Kind = SurfaceKind.Card,
             InnerPadding = new Thickness(CadenceSpace.S16),
             Inner = stack,
         };
+        // The card announces what it is - "PLAN", "TODAY", "FOUND TODAY" - so a screen reader hears one named card rather than a
+        // run of loose words, and a check can ask where the plan card is rather than guessing from a heading drawn inside it.
+        AutomationProperties.SetName(surface, label);
+        return surface;
     }
 
     /// <summary>
@@ -1208,6 +1290,17 @@ public sealed class TodayView : UserControl
             _sentence.MaxWidth = Cadence.DesignSystem.Today.TodayGeometry.SentenceCapFor(width, Math.Max(0, windowWidth));
         }
 
+        // A width of zero is not a width: an element that has not been laid out reports one, and treating it as compact cleared the
+        // sentence's reservation on the way past. The same guard the rebuild has, for the same reason.
+        if (_sentenceSlot is not null && windowWidth > 0)
+        {
+            // The Mac reserves the sentence's two lines at every width but the compact one, where the sentence is as tall as it
+            // is (TodayHero.swift:62). NaN is auto in this framework, which is the Mac's nil.
+            _sentenceSlot.Height = width == Cadence.DesignSystem.Today.TodayWidth.Compact
+                ? double.NaN
+                : TodayGeometry.SentenceReservedHeight;
+        }
+
         if (_tempo is not null)
         {
             // The Mac's hero Tempo: 150 wide, 96 when narrow, and gone when compact, where it steps aside for the words.
@@ -1216,6 +1309,30 @@ public sealed class TodayView : UserControl
                 ? Visibility.Collapsed
                 : Visibility.Visible;
         }
+
+        // Whether the plan sits beside the metrics or under them is decided inside Show, so a page built at one width keeps that
+        // arrangement until it is built again. Without this a window resized across the 800 point boundary kept the stacked
+        // arrangement it started with, and a page built before its first layout pass - a capture sheet is built before it is
+        // measured - was built at a width of zero, which is the compact class, so every width sheet drew the stacked page.
+        // Only a window that is on screen and has a real width rebuilds. A page built off-screen - a capture sheet is built before
+        // it is measured - reports a width of zero on its first layout pass, and rebuilding on that pass threw the page away and
+        // built it again as the compact one: it is why a one-word sentence measured 0 high on run 51546203692. The harness sets
+        // WindowWidth instead, so its pages are built at the right width the first time and never rebuilt at all.
+        if (IsLoaded && windowWidth > 0 && _day is { } day && width != _builtAt)
+        {
+            Show(day);
+        }
+    }
+
+    /// <summary>
+    /// The width the page is laid out for. A host that knows the width before the first layout pass - a capture sheet does, and so
+    /// does anything that builds a page off-screen - sets this so the page is built at that width rather than at zero and then
+    /// rebuilt once the window reports its size.
+    /// </summary>
+    public double WindowWidth
+    {
+        get => _windowWidth;
+        set => ApplyWidth(value);
     }
 
     /// <summary>The words this view says itself, kept in one place so they can be translated later.</summary>
@@ -1228,7 +1345,6 @@ public sealed class TodayView : UserControl
         public const string Metrics = "TODAY";
         public const string ThisWeek = "THIS WEEK";
         public const string NoPlan = "Nothing is planned for today yet.";
-        public const string NoWeek = "No sealed days yet this week.";
         // The Mac's own headline rules (TodayInput.swift:333-338). The card used to be labelled TODAY, which is a page
         // name rather than anything about the day in front of the person reading it.
         public const string UnplannedEmpty = "You have not planned today yet";

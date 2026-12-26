@@ -51,6 +51,9 @@ public sealed class LogSection : UserControl, ISection
         _detail.TitleSaved += title => _ = ChangeTitleAsync(title);
         _view.Discreet = Discreet;
         _view.EntrySelected += entry => _ = OpenAsync(entry);
+        // A search asked for from another page arrives before this section is in a window, and a focus on a field that is not
+        // loaded does nothing, so the request waits here until the section is loaded and then puts the keyboard in the field.
+        Loaded += (_, _) => TakeSearch();
 
         var body = new Grid();
         body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -102,6 +105,25 @@ public sealed class LogSection : UserControl, ISection
         Entries = [];
         _notice.Text = result.Error?.Message ?? "The core did not answer.";
         _notice.Visibility = Visibility.Visible;
+    }
+
+    private bool _searchPending;
+
+    /// <summary>
+    /// Puts the keyboard in the search field, which is what Ctrl+F does on the Log (LogView.swift:188) and what it asks for
+    /// from another page (WindowRoot.swift:232, where the Mac switches to the Log and lets it take the search).
+    /// </summary>
+    public void FocusSearch()
+    {
+        _searchPending = true;
+        if (IsLoaded) TakeSearch();
+    }
+
+    private void TakeSearch()
+    {
+        if (!_searchPending) return;
+        _searchPending = false;
+        _view.FocusSearch();
     }
 
     /// <summary>

@@ -136,4 +136,36 @@ public sealed class CaptureBarTests
         // A failure outranks the empty line: the person needs to know the save did not land.
         Assert.Equal("The store is busy.", CaptureBar.Message("shipped the parser", "The store is busy."));
     }
+
+    [Fact]
+    public void TheKindCycleIsTheMacsThirteenKindsThenNote()
+    {
+        // The Mac's list, in the lexicon's order and then note (CaptureAdapter.swift:151-157). The order is the claim: a cycle that
+        // stepped alphabetically would be a different feature with the same name.
+        Assert.Equal(13, CaptureBar.KindCycle.Count);
+        Assert.Equal(EntryKind.ReviewGiven, CaptureBar.KindCycle[0]);
+        Assert.Equal(EntryKind.PrMerged, CaptureBar.KindCycle[1]);
+        Assert.Equal(EntryKind.Shipped, CaptureBar.KindCycle[2]);
+        Assert.Equal(EntryKind.Note, CaptureBar.KindCycle[^1]);
+        Assert.DoesNotContain(EntryKind.PresenceSpan, CaptureBar.KindCycle);
+        Assert.DoesNotContain(EntryKind.GenaiSession, CaptureBar.KindCycle);
+    }
+
+    [Fact]
+    public void TheNextKindStepsThroughTheListAndWrapsAtTheEnd()
+    {
+        Assert.Equal(EntryKind.PrMerged, CaptureBar.NextKind(EntryKind.ReviewGiven));
+        Assert.Equal(EntryKind.Shipped, CaptureBar.NextKind(EntryKind.PrMerged));
+        // The last one wraps to the first, which is what makes it a cycle rather than a list that stops.
+        Assert.Equal(EntryKind.ReviewGiven, CaptureBar.NextKind(EntryKind.Note));
+    }
+
+    [Fact]
+    public void AKindTheCycleDoesNotCarryStepsToTheFirstKind()
+    {
+        // A presence span is not something a person captures by clicking, so a bar showing one steps to the first kind rather than
+        // doing nothing, which would look like a dead control.
+        Assert.Equal(EntryKind.ReviewGiven, CaptureBar.NextKind(EntryKind.PresenceSpan));
+        Assert.Equal(EntryKind.ReviewGiven, CaptureBar.NextKind(EntryKind.GenaiSession));
+    }
 }

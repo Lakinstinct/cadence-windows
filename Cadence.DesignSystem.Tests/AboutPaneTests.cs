@@ -63,3 +63,47 @@ public sealed class AboutPaneTests
         Assert.Equal("Cadence 0.1.0", AboutPane.Version(new Version(0, 1, 0)));
     }
 }
+
+/// <summary>
+/// F-098's privacy claim, which is why the switch and the About pane were built together: the pane says the app makes no network calls, and
+/// that stops being true the moment a check can be switched on. A pane that said "none" with the check on would be a lie told by omission.
+/// </summary>
+public sealed class AboutPaneUpdateTests
+{
+    private static PrivacyFactsDto Facts() =>
+        new("None. Cadence makes no network calls.", "None approved.", true, "In an AppContainer.", "Geist Mono, SIL OFL 1.1");
+
+    [Fact]
+    public void WithTheCheckOffThePaneSaysNone()
+    {
+        var rows = AboutPane.Rows(Facts(), "Cadence 0.1.0");
+        var network = Assert.IsType<SettingsValueRow>(rows[1]);
+        Assert.Equal("value.network", network.Id);
+        Assert.Equal("None. Cadence makes no network calls.", network.Value);
+        Assert.DoesNotContain(rows, row => row.Id == "value.update");
+    }
+
+    [Fact]
+    public void WithTheCheckOnThePaneSaysWhatItCosts()
+    {
+        var rows = AboutPane.Rows(Facts(), "Cadence 0.1.0", updateCheckOn: true);
+        var network = Assert.IsType<SettingsValueRow>(rows[1]);
+        Assert.Equal(AboutPane.UpdateCheckOn, network.Value);
+        Assert.Contains("One request a day", network.Value);
+        Assert.Contains("only because you turned the update check on", network.Value);
+    }
+
+    [Fact]
+    public void AnAvailableReleaseIsOneRowAboveTheNetworkLineAndUpToDateIsNoRowAtAll()
+    {
+        var withRelease = AboutPane.Rows(
+            Facts(), "Cadence 0.1.0", updateCheckOn: true, availableTag: "v0.2.0",
+            availablePage: "https://github.com/Lakinstinct/Cadence-winV2/releases/tag/v0.2.0");
+        var update = Assert.IsType<SettingsValueRow>(withRelease[1]);
+        Assert.Equal("value.update", update.Id);
+        Assert.Equal("v0.2.0 is available: https://github.com/Lakinstinct/Cadence-winV2/releases/tag/v0.2.0", update.Value);
+
+        var upToDate = AboutPane.Rows(Facts(), "Cadence 0.1.0", updateCheckOn: true);
+        Assert.DoesNotContain(upToDate, row => row.Id == "value.update");
+    }
+}

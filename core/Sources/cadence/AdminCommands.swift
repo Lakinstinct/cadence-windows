@@ -61,7 +61,8 @@ struct DoctorCommand: ParsableCommand {
         checks += Self.storeChecks(context)
         checks.append(Self.configCheck(context))
         checks += Self.integrationChecks(context)
-        checks += Self.appLogGuidance()
+        if let logon = Self.logonTaskCheck(context) { checks.append(logon) }
+        checks += Self.appLogGuidance(context)
         return checks
     }
 
@@ -235,16 +236,36 @@ struct DoctorCommand: ParsableCommand {
         ).run().map { Check(name: $0.name, status: $0.level == .ok ? .ok : .warn, detail: $0.detail) }
     }
 
-    /// Where the app's log is. Static guidance only: this binary never reads it. The app logs timings and error codes
-    /// under its bundle identifier, never a title, a note or any entry text (docs/SPEC.md section 13). A build made
-    /// under another `BUNDLE_PREFIX` logs under that name instead.
-    static func appLogGuidance() -> [Check] {
+    /// The logon task the Windows app registers (`Cadence.Platform/StartupTask.cs`), read-only. Nil off Windows: the Mac
+    /// starts from a launch agent the app bundle registers and its report has no line for it, so adding one there would be a
+    /// new check rather than this port's.
+    static func logonTaskCheck(_ context: CLIContext) -> Check? {
+        let result = LogonTaskCheck(
+            runner: SystemProcessRunner(), platform: .current, environment: context.environment,
+            workingDirectory: context.userHome
+        ).run()
+        guard let result else { return nil }
+        return Check(name: result.name, status: result.level == .ok ? .ok : .warn, detail: result.detail)
+    }
+
+    /// Where the app's log is. Static guidance only: this binary never reads it. The app logs timings and error codes, never
+    /// a title, a note or any entry text (docs/SPEC.md section 13). A build made under another `BUNDLE_PREFIX` logs under that
+    /// name instead, and on Windows the log is the file the app writes in its own logs folder.
+    static func appLogGuidance(_ context: CLIContext) -> [Check] {
         #if os(macOS)
             return [
                 Check(
                     name: "app log", status: .ok,
                     detail:
                         #"timings and error codes only, never titles or notes. Read it with: log show --predicate 'subsystem == "in.ashwingopalsamy.cadence"' --info --last 1h"#)
+            ]
+        #elseif os(Windows)
+            return [
+                Check(
+                    name: "app log", status: .ok,
+                    detail:
+                        "timings and error codes only, never titles or notes. The app writes it to \(context.roots.logs.appendingPathComponent("cadence.log").path)"
+                )
             ]
         #else
             return []

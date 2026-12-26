@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using Cadence.DesignSystem.Geometry;
 using Cadence.DesignSystem.Panel;
+using Cadence.UI.Components;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -49,7 +50,9 @@ public sealed class PanelFlyout : Window
         _content = content ?? throw new ArgumentNullException(nameof(content));
         Title = "Cadence";
 
-        Content = content;
+        // The panel inside the room its shadow needs: the window is built around this wrapper, so the surface keeps the width the
+        // design gives it and the shadow has somewhere to fall.
+        Content = new ShadowHost(_content);
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
             presenter.IsResizable = false;
@@ -121,7 +124,7 @@ public sealed class PanelFlyout : Window
     {
         ArgumentNullException.ThrowIfNull(sheet);
         _sheet = sheet;
-        Content = sheet;
+        Content = new ShadowHost(sheet);
         Place();
         if (!IsOpen) Show(_anchor);
     }
@@ -131,7 +134,7 @@ public sealed class PanelFlyout : Window
     {
         if (_sheet is null) return;
         _sheet = null;
-        Content = _content;
+        Content = new ShadowHost(_content);
         Place();
     }
 
@@ -148,8 +151,9 @@ public sealed class PanelFlyout : Window
         var edge = EdgeOfTaskbar();
 
         // The host sets Content to a freshly read panel each time it opens, so the accelerator and the measurement both
-        // follow the content that is there now rather than the one the window was built with.
-        var shown = Content as FrameworkElement ?? _content;
+        // follow the content that is there now rather than the one the window was built with. The element measured is the one a
+        // person sees - the sheet when one is up, otherwise the panel - not the wrapper around it, whose padding is the shadow's.
+        var shown = _sheet ?? _content;
         if (!shown.KeyboardAccelerators.Contains(_escape)) shown.KeyboardAccelerators.Add(_escape);
         shown.KeyboardAcceleratorPlacementMode = KeyboardAcceleratorPlacementMode.Hidden;
 
@@ -162,11 +166,14 @@ public sealed class PanelFlyout : Window
         _anchor = icon;
         var placed = PanelPlacement.Place(icon, work, width, height, edge);
 
+        // The window is the surface plus the shadow's margin on every side, so the surface lands exactly where PanelPlacement put
+        // it and the shadow has room to fall. Without the margin the shadow is clipped at the window's edge and there is none.
+        var margin = CadenceShadow.Margin;
         AppWindow.MoveAndResize(new RectInt32(
-            (int)Math.Round(placed.X),
-            (int)Math.Round(placed.Y),
-            (int)Math.Round(placed.Width),
-            (int)Math.Round(placed.Height)));
+            (int)Math.Round(placed.X - margin),
+            (int)Math.Round(placed.Y - margin),
+            (int)Math.Round(placed.Width + (2 * margin)),
+            (int)Math.Round(placed.Height + (2 * margin))));
     }
 
     /// <summary>

@@ -1,5 +1,9 @@
 # Cadence for Windows
 
+[![The whole build](https://github.com/Lakinstinct/Cadence-winV2/actions/workflows/windows-build.yml/badge.svg?branch=trial-rebase)](https://github.com/Lakinstinct/Cadence-winV2/actions/workflows/windows-build.yml)
+
+<img src="docs/screenshots/marks-light.png" alt="The Cadence mark" width="180">
+
 A native Windows build of Cadence, built to full parity with the macOS app.
 
 The macOS app is the reference: the same workflow, the same screens, the same behaviour. Where this build and the Mac
@@ -9,6 +13,57 @@ disagree, the Mac is right and this is the bug. The reference is the public repo
 
 Nothing here is a web wrapper. It is a native Windows application, and it is built to match the Mac screen for screen
 rather than to approximate it.
+
+## Where this branch stands
+
+`tidy` is the version branch, and the open pull request from it targets `v1-one-tree`. That base is stale: it does not carry
+this branch's Mac reference fix (commit `4ec5642`, which makes a missing reference a warning and takes the verifier from
+this tree) or the data-portability DTOs (commit `bf8a8c6`). A run against that base therefore fails on jobs that have
+nothing to do with this branch's code, and it will keep failing for that reason until the base moves.
+
+The evidence for this branch itself is the run on its own head: run
+[`51903388005`](https://github.com/Lakinstinct/Cadence-winV2/actions/runs/51903388005) on `fef81c2`, all nine jobs green,
+the Swift core on Windows and the installer included. Run
+[`51908147762`](https://github.com/Lakinstinct/Cadence-winV2/actions/runs/51908147762) on `2f5f689` is the same: all nine
+jobs green, with 228 sheets drawn and 228 passed.
+
+Merging to `main` is the owner's decision. Nothing here retargets or merges the pull request.
+
+## What it does
+
+A private, local record of a working day, and the evidence that the day happened.
+
+- **Today** is the day at a glance: the plan, what has been logged, the metrics with a table twin, and the state the day is in, including
+  every way the store can fail.
+- **Log** is everything, in order: entries grouped by day, searchable, filterable by source and by how it was learned, with each entry's
+  versions kept.
+- **Insights** is nine chapters over weeks, months and cycles, each as a chart and as the table it came from, one at a time.
+- **Recap** is the story of a range in five frames, with the month cycle and the one-to-one frame.
+- **Proof** is a range you can hand to someone: the coverage, what the record shows, the codes to check it against, and an export the Mac's own
+  verifier accepts.
+- **Inbox** holds what the collectors propose, and nothing is written until you accept it.
+- **Settings** is eight panes, and every row drives a real change.
+- **The tray, the panel and the capture bar** are the parts you use without opening the window: the mark in its states, a menu that follows the
+  day, and a bar that takes a line from anywhere with a hotkey.
+- **Nothing leaves the machine.** No analytics, no update check, no crash upload, and a test fails the build if a shipped project ever gains a
+  package or a type that could open a connection.
+
+## Screenshots
+
+Every picture below is a capture from this repository's own harness, drawn in CI by run
+[`51670909254`](https://github.com/Lakinstinct/Cadence-winV2/actions/runs/51670909254) from `f12448c`. None of them is a mock-up, and the sheet
+each one comes from is named so it can be found in the run's captures.
+
+| | |
+|---|---|
+| <img src="docs/screenshots/today-populated.png" alt="Today" width="420"> | <img src="docs/screenshots/log-entries.png" alt="Log" width="420"> |
+| **Today**, from the core's own DTO: the plan, what was logged, the metrics and their table twins. Sheet `today-populated`. | **Log**, grouped by day with the filters above it. Sheet `log-entries`. |
+| <img src="docs/screenshots/insights-chapters.png" alt="Insights" width="420"> | <img src="docs/screenshots/recap-hub.png" alt="Recap" width="420"> |
+| **Insights**, nine chapters, each with its chart and the capsule that shows the table instead. Sheet `insights-chapters`. | **Recap**, the hub the story starts from. Sheet `recap-hub`. |
+| <img src="docs/screenshots/proof-cards.png" alt="Proof" width="420"> | <img src="docs/screenshots/panel-in-rhythm.png" alt="Panel" width="420"> |
+| **Proof**, a range ready to hand over, with the codes to check it. Sheet `proof-cards`. | **The panel**, opened from the tray: today's plan and what has been logged. Sheet `panel-in-rhythm`. |
+| <img src="docs/screenshots/capture-bar.png" alt="Capture bar" width="420"> | <img src="docs/screenshots/wrapup-ready.png" alt="Wrap-up" width="420"> |
+| **The capture bar**, taking a line from anywhere. Sheet `capture-bar`. | **The wrap-up sheet**, which closes the day. Sheet `wrapup-ready`. |
 
 ## What is in the tree
 
@@ -46,7 +101,7 @@ A line appears here only when something backs it: a green run, a committed captu
 | Tempo | The rasteriser draws all 49 poses and is measured against the Mac's own 196 reference images | `Cadence.TempoCompare` against the references at `b720f224`: 0 matched, 176 compared, differing share median 1.31 per cent against the Mac's own resampling floor of 1.31, mean channel 25.7 against 16.7, 99.9 per cent of differing pixels on an edge in the reference, no comparison improved by any whole-pixel shift, and 108 differing pixels where the reference is locally flat out of 113,652. Run on the workspace SDK in seven seconds; the same harness runs in CI as "Tempo against the Mac's references, reported not gated" |
 | Tempo | The gesture is the Mac's own motion, and it is pinned | `Cadence.DesignSystem/Tempo/TempoMotion.cs` and `TempoMotionTests`: the clock, the six moves, the four CSS cubic-bezier curves and the bubble, with every expected value worked out from the Swift by hand rather than by the code under test. Held and Reduce Motion are the same nil elapsed time, which is why the held measurement did not move when the gesture was wired. A filmstrip of one gesture at five moments is written by `Cadence.TempoCompare` |
 | Recap | A story frame carries everything the story draws | `core/Sources/CadenceBridge/Contract.swift` sends the headline and paragraph apart, the deep world's name, background and ink, the delivered titles and each tile's style; `RecapFrameDto` reads them as optional fields; two wire tests in `Cadence.Tests` pin the keys against the bridge's own `JsonSerializerOptions` rather than a copy of them |
-| Tests | The portable suites pass, and which Windows projects are built where | 255 tests on the local SDK: 155 in `Cadence.DesignSystem.Tests`, 10 in `Cadence.Contracts.Tests`, 90 in `Cadence.Tests`. `Cadence.UI` does build locally, with `-p:EnableWindowsTargeting=true -p:AppxGeneratePriEnabled=false -p:EnableMsixTooling=false`. `Cadence.App` and `Cadence.UI.CaptureHarness` still do not: their XAML compiler crashes here (`XamlCompiler output file ...output.json was not created`), so those two compile for the first time on the runner |
+| Tests | The portable suites pass, and the app, the UI and the harness all type-check against the real SDK without a Windows desktop | 775 tests on the local SDK at `3fd3f27`: 600 in `Cadence.DesignSystem.Tests`, 157 in `Cadence.Tests`, 18 in `Cadence.Contracts.Tests`, none failing. `tools/winui-check/compile.sh` builds `Cadence.App`, `Cadence.UI` and `Cadence.UI.CaptureHarness` against the SDK, which is the check that would have caught the `CS1061` in `CaptureBarWindow.cs` before a run did |
 | The tree | Every commit on `v1-one-tree` compiles and passes on the runner | Run [`50767290456`](https://github.com/Lakinstinct/Cadence-winV2/actions/runs/50767290456) green on `4fe002f2`: the whole solution built and tested as one tree, the Swift core on Windows, the native shell, Tempo against the Mac's references and the core's budget suites. Run [`50771662494`](https://github.com/Lakinstinct/Cadence-winV2/actions/runs/50771662494) green in full on `5947553`, the installer included |
 | Proofs | The core makes a proof on the runner, and the Mac's own verifier accepts it there | Run [`50559326563`](https://github.com/Lakinstinct/cadence-windows/actions/runs/50559326563), job "The Swift core and its tests", step "Make a proof with this core and verify it with the Mac's own verifier": the step wrote its proof and the verifier printed `RESULT  PASS: the chain is complete and in order, and every item, seal and witness matches it`. The same job builds the core and the CLI and runs the whole suite before it |
 | Bridge | The core answers the shell's whole contract over the pipe protocol, and pushes store changes on the same connection | Run [`50563898673`](https://github.com/Lakinstinct/cadence-windows/actions/runs/50563898673), job "The Swift core and its tests", step "The bridge harness": 44 checks, `ALL PASS`, driving the real method table through the real protocol against a real store. All 49 calls plus the change stream's two notifications are answered; `docs/native-windows/BRIDGE-DESIGN.md` lists them and names what each one delegates to |
@@ -54,8 +109,9 @@ A line appears here only when something backs it: a green run, a committed captu
 | Day mechanics | A day seals with its counts and streak, and reopens with the seal it replaces | Same harness run: `SealResult` and `ReopenResult` printed in `CORE-PARITY-AUDIT.md` |
 | CLI | Every one of the Mac's 54 command names exists, `--json` is the Mac's own `Output.swift` | `docs/native-windows/CLI-PARITY.md`; the CLI is built and exercised in the CI job "The Swift core and its tests" |
 
-Screens, the tray, the design system and the charts are not described here: they are the other half of this build and
-their status belongs to its own record. The release (item 18) waits on a code-signing certificate.
+The screens, the tray, the design system and the charts have their own record, row by row: `docs/native-windows/UI-PARITY.csv` names each
+one, its status and the sheet or test that proves it, and run 51670909254 drew 226 sheets and passed all 226. The release (item 18) waits on a
+code-signing certificate.
 
 ## Building it
 

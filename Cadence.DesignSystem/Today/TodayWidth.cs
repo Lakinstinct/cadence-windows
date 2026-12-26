@@ -35,6 +35,17 @@ public static class TodayGeometry
     /// <summary>How wide the day's sentence may run before it wraps.</summary>
     public const double SentenceMaxWidth = 544;
 
+    /// <summary>
+    /// The lines the hero reserves for the day's sentence (the Mac's <c>TodayHero</c> reserves two, so the cards under the
+    /// hero do not move when a day's sentence is one line instead of two). Named here rather than written as a 2 in the view,
+    /// so a test can hold it: the reservation is the same for a three-word sentence and a thirty-word one, which is the whole
+    /// claim and the thing a single picture cannot show.
+    /// </summary>
+    public const int SentenceReservedLines = 2;
+
+    /// <summary>The height that reservation comes to, in the sentence role's own line height.</summary>
+    public static double SentenceReservedHeight => SentenceReservedLines * Type.CadenceType.Sentence.LineHeight;
+
     /// <summary>A learning dot's diameter (the Mac's <c>learnDot</c>).</summary>
     public const double LearnDot = 22;
 

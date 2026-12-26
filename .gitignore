@@ -48,3 +48,7 @@ core/.build/
 
 # Mono's own registry cache: every local build rewrites these four files, and they are not the tree's work.
 .mono/
+
+# Python bytecode from the gate scripts: a compiled cache is not source, and one got committed by accident on 24 December.
+__pycache__/
+*.pyc

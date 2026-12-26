@@ -129,38 +129,11 @@ public sealed class CadenceTile : StackPanel
 }
 
 /// <summary>
-/// A switch in the design's colours. ToggleSwitch is sealed, so this is a factory: the returned control is a real
-/// ToggleSwitch for keyboard and automation, with the on-state painted brand rather than Windows' accent, because the
-/// palette is the design's and not the system's.
+/// The switch the panes ask for. It is the design's own control now rather than the platform's <c>ToggleSwitch</c>: the platform draws a
+/// 40 by 20 track with a 20 point knob out of its template, and no resource or size setting reaches those numbers, so a pane using it draws
+/// Windows' switch at Windows' size. <see cref="CadenceSwitch"/> keeps the platform behaviour and draws the Mac's 38 by 22.
 /// </summary>
 public static class CadenceToggle
 {
-    public static ToggleSwitch Create()
-    {
-        var toggle = new ToggleSwitch
-        {
-            OnContent = null,
-            OffContent = null,
-            MinWidth = 0,
-            HorizontalAlignment = HorizontalAlignment.Right,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-        Paint(toggle);
-        toggle.RegisterPropertyChangedCallback(ToggleSwitch.IsOnProperty, (sender, _) => Paint((ToggleSwitch)sender!));
-        return toggle;
-    }
-
-    private static void Paint(ToggleSwitch toggle)
-    {
-        var theme = CadenceTheme.Current;
-        toggle.Resources["ToggleSwitchFillOn"] = theme.Brush(CadenceColor.Brand);
-        toggle.Resources["ToggleSwitchFillOnPointerOver"] = theme.Brush(CadenceColor.Brand);
-        toggle.Resources["ToggleSwitchFillOnPressed"] = theme.Brush(CadenceColor.Brand);
-        toggle.Resources["ToggleSwitchFillOff"] = theme.Brush(CadenceColor.Track);
-        toggle.Resources["ToggleSwitchFillOffPointerOver"] = theme.Brush(CadenceColor.Track);
-        toggle.Resources["ToggleSwitchStrokeOff"] = theme.Brush(CadenceColor.Line);
-        toggle.Resources["ToggleSwitchStrokeOn"] = theme.Brush(CadenceColor.Brand);
-        toggle.Resources["ToggleSwitchKnobFillOn"] = theme.Brush(CadenceColor.OnBrand);
-        toggle.Resources["ToggleSwitchKnobFillOff"] = theme.Brush(CadenceColor.Ink2);
-    }
+    public static CadenceSwitch Create() => new();
 }

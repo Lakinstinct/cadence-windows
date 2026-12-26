@@ -299,6 +299,7 @@ public sealed class FirstRunView : UserControl
 
         // The designed switch: a bare ToggleSwitch paints Windows' accent blue, which is not this app's palette.
         var toggle = CadenceToggle.Create();
+        toggle.Label = "Open Cadence when I sign in";
         toggle.IsOn = _facts.OpenAtLogin ?? false;
         // Windows did not say, so the switch is disabled rather than shown as off: an off switch would be a claim.
         toggle.IsEnabled = _facts.OpenAtLogin is not null;

@@ -190,6 +190,7 @@ public sealed class SettingsView : UserControl
         // The designed switch, not a bare ToggleSwitch: the bare one paints Windows' accent blue, which is the system's palette
         // and not this app's. CadenceToggle keeps the platform control for keyboard and automation and paints it brand.
         var toggle = CadenceToggle.Create();
+        toggle.Label = row.Title;
         toggle.IsOn = row.IsOn;
         toggle.IsEnabled = row.Enabled;
         toggle.VerticalAlignment = VerticalAlignment.Center;

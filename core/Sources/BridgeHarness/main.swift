@@ -48,6 +48,28 @@ check(
         && logged?["result"]?["export_policy"]?.stringValue == "include",
     String(describing: logged))
 
+// F-010 and F-009: the actor is the app's and the origin is set once. Both are read from the store rather than from the answer, because the answer
+// could say anything and the ledger is what a later reader will see.
+let createdEvent = try journal.store.db.query(
+    "SELECT actor, type FROM events WHERE type = 'entry.created' ORDER BY seq DESC LIMIT 1").first
+check(
+    "the bridge writes the app's actor, not the command line's",
+    createdEvent?.text("actor") == "app", String(describing: createdEvent))
+
+let entryRowBefore = try journal.store.db.first("SELECT origin FROM entries WHERE id = ?", [.text(entryID ?? "")])
+check(
+    "an entry logged through the app carries the self-reported origin",
+    entryRowBefore?.text("origin") == "self", String(describing: entryRowBefore))
+
+let retitled = await call(
+    "54", "entry.update", #"{"entry_id":"\#(entryID ?? "")","title":"wrote the bridge harness, twice"}"#)
+let entryRowAfter = try journal.store.db.first("SELECT origin, title FROM entries WHERE id = ?", [.text(entryID ?? "")])
+check(
+    "an update changes the title and leaves the origin where it was",
+    retitled?["error"] == nil && entryRowAfter?.text("origin") == "self"
+        && entryRowAfter?.text("title") == "wrote the bridge harness, twice",
+    String(describing: retitled) + " row: \(String(describing: entryRowAfter))")
+
 let day = await call("2", "day.get", #"{"date":"\#(today)"}"#)
 check(
     "day.get answers a DayStateDto with the story and the day's entries",
@@ -130,6 +152,64 @@ if let entryID {
 
 let inbox = await call("13", "inbox.list")
 check("inbox.list answers a list", inbox?["result"]?.arrayValue != nil, String(describing: inbox))
+
+// Accept and dismiss, which the shell's Inbox buttons call. Two proposals logged as an agent's own (origin agent, actor mcp) are
+// what the core puts in the Inbox, exactly as the Mac's `inbox list` finds them.
+var firstProposal = LogRequest(text: "Reviewed the retry budget doc")
+firstProposal.date = journal.today().adding(days: -1)
+let acceptedProposal = try journal.log(firstProposal, actor: .mcp, origin: .agent)
+var secondProposal = LogRequest(text: "Fixed the flaky test")
+secondProposal.date = journal.today().adding(days: -1)
+let dismissedProposal = try journal.log(secondProposal, actor: .mcp, origin: .agent)
+// Every throwing read is hoisted into a local before the check: `check` takes its detail as an autoclosure, and a `try` inside one is a
+// compile error - which is exactly how the first version of these three lines failed the core job, before anything ran.
+let inboxBefore = try journal.inbox().map(\.id)
+check(
+    "the harness's own proposals arrive in the inbox",
+    inboxBefore.contains(acceptedProposal.id) && inboxBefore.contains(dismissedProposal.id),
+    "\(inboxBefore)")
+
+let accepted = await call("46", "inbox.accept", #"{"ids":["\#(acceptedProposal.id)"]}"#)
+let inboxAfterAccept = try journal.inbox().map(\.id)
+check(
+    "inbox.accept takes the proposal and answers it as accepted",
+    accepted?["error"] == nil
+        && accepted?["result"]?["accepted"]?.arrayValue?.contains { $0.stringValue == acceptedProposal.id } == true
+        && (accepted?["result"]?["refused"]?.arrayValue?.isEmpty ?? false)
+        && !inboxAfterAccept.contains(acceptedProposal.id),
+    String(describing: accepted) + " inbox: \(inboxAfterAccept)")
+
+let dismissed = await call("47", "inbox.dismiss", #"{"ids":["\#(dismissedProposal.id)"]}"#)
+let inboxAfterDismiss = try journal.inbox().map(\.id)
+check(
+    "inbox.dismiss takes the proposal and leaves the inbox empty of it",
+    dismissed?["error"] == nil
+        && dismissed?["result"]?["accepted"]?.arrayValue?.contains { $0.stringValue == dismissedProposal.id } == true
+        && !inboxAfterDismiss.contains(dismissedProposal.id),
+    String(describing: dismissed) + " inbox: \(inboxAfterDismiss)")
+
+// Accept all, which the section's head button calls with no ids at all. One more proposal is logged so there is something for "all" to
+// take, and the inbox must be empty of every proposal afterwards.
+var thirdProposal = LogRequest(text: "Wrote the accept-all line")
+thirdProposal.date = journal.today().adding(days: -1)
+let third = try journal.log(thirdProposal, actor: .mcp, origin: .agent)
+let acceptedAll = await call("53", "inbox.accept", #"{"all":true}"#)
+let inboxAfterAll = try journal.inbox().map(\.id)
+check(
+    "inbox.accept with all takes every proposal waiting",
+    acceptedAll?["error"] == nil
+        && acceptedAll?["result"]?["accepted"]?.arrayValue?.contains { $0.stringValue == third.id } == true
+        && inboxAfterAll.isEmpty,
+    String(describing: acceptedAll) + " inbox: \(inboxAfterAll)")
+
+// An id that is not there is refused with a reason rather than failing the whole call: the shell shows what was taken and what
+// was not.
+let refusedAccept = await call("48", "inbox.accept", #"{"ids":["NOPE"]}"#)
+check(
+    "inbox.accept refuses an id that is not there and says why",
+    refusedAccept?["error"] == nil
+        && (refusedAccept?["result"]?["refused"]?.arrayValue?.isEmpty == false),
+    String(describing: refusedAccept))
 
 let parsed = await call("14", "entry.parse", #"{"text":"reviewed the PR for CORE-123, 30m"}"#)
 check(
@@ -278,6 +358,24 @@ check("notifications.plan answers a schedule", plan?["result"]?["scheduled"]?.ar
 let planned = plan?["result"]?["scheduled"]?.arrayValue ?? []
 check("every planned notification carries an id", planned.allSatisfy { $0["id"]?.stringValue?.isEmpty == false },
       String(describing: planned.first))
+
+// F-066: what the app is handed carries counts, not titles, while the setting is off - which is the default. A distinctive
+// entry is logged first, so a payload that leaked a title would be caught by this line rather than by a person reading it.
+var secretEntry = LogRequest(text: "ACME-4821 settlement note")
+secretEntry.date = journal.today()
+_ = try journal.log(secretEntry, actor: .app, origin: .selfReported)
+let quietPlan = await call("49", "notifications.plan", #"{"now":"\#(Timestamp.utc(clock.now()))"}"#)
+let quietTexts = (quietPlan?["result"]?["scheduled"]?.arrayValue ?? []).flatMap { item in
+    [item["title"]?.stringValue ?? "", item["body"]?.stringValue ?? ""]
+}
+// The plan can be empty at some hours of the day - a wrap reminder that has already passed is not scheduled - so this asserts
+// the property over whatever the plan holds and pins the setting the property comes from. The non-vacuous half, where the facts
+// are built directly and both answers are read, is the core's own NotificationPlanTests.titlesNeverAppearUnlessTheSettingIsOn.
+check(
+    "notifications.plan carries no entry titles while the setting is off, which is the default",
+    journal.config.privacy.notificationTitles == false
+        && quietTexts.allSatisfy { !$0.contains("ACME-4821") && !$0.contains("settlement") },
+    "\(quietTexts)")
 check("a planned notification about a day carries that day",
       planned.allSatisfy { item in
           item["category"]?.stringValue == "source" || item["day"]?.stringValue?.isEmpty == false
@@ -324,6 +422,66 @@ let rebuild = await call("41", "rebuild")
 check("rebuild answers the counts it replayed", (rebuild?["result"]?["events"]?.intValue ?? 0) >= 1,
       String(describing: rebuild))
 
+// MARK: All of a person's data (F-064)
+
+// A home of its own, because these checks empty a folder and the harness's own store is in use above. The methods are the real
+// table; only the store behind it is absent, which is the state the delete is for.
+let dataHome = URL(fileURLWithPath: NSTemporaryDirectory())
+    .appendingPathComponent("cadence-data-\(UUID().uuidString)")
+let dataRoots = FileRoots(home: dataHome)
+for folder in dataRoots.folders { try PlatformInfo.preparePrivateFolder(folder, repair: true) }
+try Data(#"{"format":"config/1","workdays":["mon"]}"#.utf8).write(to: dataRoots.config)
+try Data(#"{"setup_completed":true}"#.utf8).write(to: dataRoots.home.appendingPathComponent("windows.json"))
+try Data("a backup".utf8).write(to: dataRoots.backups.appendingPathComponent("2026-12-25.db"))
+
+let dataServer = BridgeServer(
+    methods: CoreMethods(open: { throw CadenceError.validation("this harness holds no store for the export") },
+                         roots: dataRoots, clock: clock),
+    feed: nil)
+func dataCall(_ id: String, _ method: String, _ params: String = "{}") async -> JSONValue? {
+    let line = #"{"jsonrpc":"2.0","id":"\#(id)","method":"\#(method)","params":\#(params)}"#
+    guard let reply = await dataServer.handle(line: line) else { return nil }
+    return try? JSONParser.parse(reply)
+}
+
+let exported = await dataCall("50", "data.export")
+let exportPath = exported?["result"]?["path"]?.stringValue
+let dumpText = exportPath.flatMap { try? String(contentsOfFile: $0, encoding: .utf8) }
+let dumpObject = dumpText.flatMap { try? JSONParser.parse($0) }
+check(
+    "data.export writes a JSON dump that lists the store and carries the config as JSON",
+    exported?["error"] == nil && exportPath != nil
+        && dumpObject?["format"]?.stringValue == "cadence.export/1"
+        && (dumpObject?["file_count"]?.intValue ?? 0) >= 3
+        && dumpObject?["config"]?["format"]?.stringValue == "config/1"
+        && (dumpObject?["files"]?.arrayValue?.contains { $0["path"]?.stringValue == "windows.json" } ?? false),
+    String(describing: exported) + " " + (dumpText ?? "no dump"))
+
+let deleted = await dataCall("51", "data.delete")
+let leftovers = (try? FileManager.default.subpathsOfDirectory(atPath: dataHome.path)) ?? []
+check(
+    "data.delete empties the store folder and removes the file that records setup, so the app is back at first run",
+    deleted?["error"] == nil && (deleted?["result"]?["removed"]?.arrayValue?.count ?? 0) >= 3 && leftovers.isEmpty
+        && !FileManager.default.fileExists(atPath: dataRoots.home.appendingPathComponent("windows.json").path),
+    String(describing: deleted) + " leftovers: \(leftovers)")
+
+// A folder holding somebody else's files and none of ours is refused, and nothing in it is touched.
+let foreignHome = URL(fileURLWithPath: NSTemporaryDirectory())
+    .appendingPathComponent("cadence-foreign-\(UUID().uuidString)")
+try FileManager.default.createDirectory(at: foreignHome, withIntermediateDirectories: true)
+try Data("keep me".utf8).write(to: foreignHome.appendingPathComponent("someone-elses-file.txt"))
+let foreignServer = BridgeServer(
+    methods: CoreMethods(open: { throw CadenceError.validation("no store") }, roots: FileRoots(home: foreignHome), clock: clock),
+    feed: nil)
+let foreignLine = #"{"jsonrpc":"2.0","id":"52","method":"data.delete","params":{}}"#
+let foreignReply = await foreignServer.handle(line: foreignLine)
+let foreignAnswer = foreignReply.flatMap { try? JSONParser.parse($0) }
+check(
+    "data.delete refuses a folder that is not this app's, and leaves the file in it",
+    foreignAnswer?["error"]?["data"]?["kind"]?.stringValue == "invalid"
+        && FileManager.default.fileExists(atPath: foreignHome.appendingPathComponent("someone-elses-file.txt").path),
+    String(describing: foreignAnswer))
+
 // MARK: The protocol's own answers
 
 let unknown = await call("42", "no.such.method")
@@ -342,6 +500,13 @@ check(
     restore?["error"]?["data"]?["kind"]?.stringValue == "invalid"
         && (restore?["error"]?["message"]?.stringValue?.contains("Mac has no restore") ?? false),
     String(describing: restore))
+
+// The doctor is the process's own, not the bridge's: a process that was not given one must say so rather than invent a report.
+// The report itself is proven where it lives, by the CLI's own tests against a real home on Windows.
+let noDoctor = await call("45", "doctor")
+check(
+    "doctor without a doctor in the process answers invalid rather than inventing a report",
+    noDoctor?["error"]?["data"]?["kind"]?.stringValue == "invalid", String(describing: noDoctor))
 
 print(failures == 0 ? "ALL PASS" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)

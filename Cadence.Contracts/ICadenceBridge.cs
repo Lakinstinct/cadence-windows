@@ -76,6 +76,14 @@ public interface ICadenceBridge
     Task<CadenceResult<StoreFactsDto>> GetStoreFactsAsync(PlainRequest request);
     Task<CadenceResult<PrivacyFactsDto>> GetPrivacyFactsAsync(PlainRequest request);
 
+    // ---- All of a person's data (F-064) --------------------------------------------------------------------
+
+    /// <summary>Writes a JSON dump of the store, and a proof beside it when the request names a range.</summary>
+    Task<CadenceResult<ExportDataDto>> ExportDataAsync(ExportDataRequest request);
+
+    /// <summary>Empties the store folder and nothing else. Refused for a folder that is not this app's.</summary>
+    Task<CadenceResult<DeleteAllDataDto>> DeleteAllDataAsync(DeleteAllDataRequest request);
+
     // ---- Change stream -------------------------------------------------------------------------------------
 
     /// <summary>
@@ -114,3 +122,9 @@ public sealed record ImportPresenceRequest(string Id, string? Path = null, DateO
 public sealed record SetPauseRequest(string Id, DateTimeOffset? Until, string? Reason = null) : CadenceRequest(Id);
 public sealed record NotificationPlanRequest(string Id, DateTimeOffset Now) : CadenceRequest(Id);
 public sealed record RestoreRequest(string Id, string Path) : CadenceRequest(Id);
+
+/// <summary>An export of all data. A range is optional: without one there is a dump and no proof, because a proof is a range.</summary>
+public sealed record ExportDataRequest(string Id, string? DestinationPath = null, DateOnly? From = null, DateOnly? To = null) : CadenceRequest(Id);
+
+/// <summary>Deletion of all data. It takes nothing, because the folder it empties is the one the core resolved at launch.</summary>
+public sealed record DeleteAllDataRequest(string Id) : CadenceRequest(Id);

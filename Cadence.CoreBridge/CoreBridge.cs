@@ -204,6 +204,17 @@ public sealed class CoreBridge : ICadenceBridge, IAsyncDisposable
     public Task<CadenceResult<PrivacyFactsDto>> GetPrivacyFactsAsync(PlainRequest request) =>
         CallAsync<PrivacyFactsDto>("privacy.facts", request.Id, null, CadenceTimeouts.Default, "privacy.facts");
 
+    // ---- All of a person's data (F-064) --------------------------------------------------------------------
+
+    public Task<CadenceResult<ExportDataDto>> ExportDataAsync(ExportDataRequest request) =>
+        CallAsync<ExportDataDto>(
+            "data.export", request.Id,
+            new { destination_path = request.DestinationPath, from = request.From, to = request.To },
+            CadenceTimeouts.Long, CadenceCalls.DataExport);
+
+    public Task<CadenceResult<DeleteAllDataDto>> DeleteAllDataAsync(DeleteAllDataRequest request) =>
+        CallAsync<DeleteAllDataDto>("data.delete", request.Id, null, CadenceTimeouts.Long, CadenceCalls.DataDelete);
+
     // ---- Change stream -------------------------------------------------------------------------------------
 
     public IAsyncEnumerable<ChangeEvent> WatchChangesAsync(CancellationToken cancellationToken) =>

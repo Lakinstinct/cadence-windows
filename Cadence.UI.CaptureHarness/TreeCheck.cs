@@ -7,6 +7,20 @@ using Windows.Foundation;
 namespace Cadence.UI.CaptureHarness;
 
 /// <summary>
+/// Where one named area of a sheet has to sit relative to another. Reflow is a claim about two areas at once - the metrics
+/// beside the plan on the wide page and under it on the narrow one - and neither a picture nor a check for a word can see it:
+/// both layouts draw every word, and a page that stopped reflowing passes every other check here.
+/// </summary>
+internal enum Relative
+{
+    /// <summary>The first area is to the left of the second, and they share rows.</summary>
+    Beside,
+
+    /// <summary>The first area is above the second, and they share columns.</summary>
+    Below,
+}
+
+/// <summary>
 /// What a picture can be asked that a person was being asked instead. The harness already refuses a blank sheet; these are the
 /// three things every "I looked at it" pass checks by eye, written down so the run checks them:
 ///
@@ -31,7 +45,9 @@ internal static class TreeCheck
         IReadOnlyList<string>? requires = null,
         IReadOnlyList<string>? forbids = null,
         IReadOnlyList<string>? absent = null,
-        IReadOnlyList<string>? usable = null)
+        IReadOnlyList<string>? usable = null,
+        IReadOnlyList<(string First, string Second)>? ordered = null,
+        IReadOnlyList<(string First, string Second, Relative Where)>? placed = null)
     {
         var failures = new List<string>();
         var warnings = new List<string>();
@@ -41,6 +57,9 @@ internal static class TreeCheck
         // Found, and whether it was a Control that could be asked. A name that lands on something which cannot be asked is a
         // check that cannot check, and it fails rather than passing for being drawn.
         var pressed = new Dictionary<string, (bool Askable, bool CanPress)>(StringComparer.Ordinal);
+        // Where each named area ended up, in the sheet's own coordinates. The last element under a name wins, which is the one
+        // a person sees when a name is used twice.
+        var placedAt = new Dictionary<string, Rect>(StringComparer.Ordinal);
         var width = root.ActualWidth;
         var height = root.ActualHeight;
         Walk(root, element =>
@@ -55,6 +74,16 @@ internal static class TreeCheck
             if (!string.IsNullOrEmpty(own))
             {
                 found.Add(own);
+                // The area's own box, so a check can say where it is rather than only that it exists. A transform can throw for
+                // an element that is no longer connected to this root, and an element with no box is left out rather than
+                // recorded as a point at the origin.
+                try
+                {
+                    placedAt[own] = visual.TransformToVisual(root).TransformBounds(new Rect(0, 0, visual.ActualWidth, visual.ActualHeight));
+                }
+                catch (ArgumentException)
+                {
+                }
                 // Named controls the sheet says are usable: the last one under a name decides, which is the one a person sees.
                 // IsEnabled is a Control's, not a FrameworkElement's. A name that lands on anything else cannot be checked,
                 // and a check that cannot check says so instead of passing.
@@ -141,6 +170,26 @@ internal static class TreeCheck
             }
         }
 
+        // Words the sheet must carry in this order. Order is the one thing a picture cannot show: two headings look the
+        // same whichever way round they are, and every other check here would pass a list that had been reversed. The walk
+        // has already collected every word in tree order, so this compares positions in that list.
+        foreach (var (first, second) in ordered ?? [])
+        {
+            var atFirst = spoken.FindIndex(text => text.Contains(first, StringComparison.Ordinal));
+            var atSecond = spoken.FindIndex(text => text.Contains(second, StringComparison.Ordinal));
+            if (atFirst < 0 || atSecond < 0)
+            {
+                // Named apart from the word checks' own `missing`, which is in scope here: CS0136 cost a run when it was not.
+                var wordNotOnTheSheet = atFirst < 0 ? first : second;
+                failures.Add($"the sheet should say \"{wordNotOnTheSheet}\" to be checked for order, and does not");
+                continue;
+            }
+            if (atFirst > atSecond)
+            {
+                failures.Add($"the sheet says \"{first}\" after \"{second}\", and the order it claims is the other way round");
+            }
+        }
+
         foreach (var forbidden in forbids ?? [])
         {
             var where = spoken.FirstOrDefault(text => text.Contains(forbidden, StringComparison.Ordinal));
@@ -169,8 +218,40 @@ internal static class TreeCheck
             }
         }
 
+        // 9. Where one named area sits relative to another. This is the reflow claim and nothing else: the wide page puts the
+        // metrics beside the plan, the narrow page puts them under it, and every word is drawn either way, so no other check
+        // here can tell the two layouts apart. It fails loudly when either area is missing rather than passing for want of
+        // something to measure.
+        foreach (var (first, second, where) in placed ?? [])
+        {
+            if (!placedAt.TryGetValue(first, out var one) || !placedAt.TryGetValue(second, out var other))
+            {
+                var absentArea = placedAt.ContainsKey(first) ? second : first;
+                failures.Add($"\"{first}\" should be {Word(where)} \"{second}\" and \"{absentArea}\" is not on the sheet to measure");
+                continue;
+            }
+
+            var (inPlace, wanted) = where switch
+            {
+                Relative.Beside => (one.Right <= other.Left + 1 && Overlaps(one.Top, one.Bottom, other.Top, other.Bottom), "to the left of, on the same rows as"),
+                _ => (one.Bottom <= other.Top + 1 && Overlaps(one.Left, one.Right, other.Left, other.Right), "above, on the same columns as"),
+            };
+            if (!inPlace)
+            {
+                failures.Add(
+                    $"\"{first}\" should be {wanted} \"{second}\" and is drawn at " +
+                    $"({one.Left:0},{one.Top:0} to {one.Right:0},{one.Bottom:0}) against ({other.Left:0},{other.Top:0} to {other.Right:0},{other.Bottom:0})");
+            }
+        }
+
         return new Result(failures, warnings);
     }
+
+    /// <summary>The word a person would use for a placement, so a failure reads as the claim rather than as the enum.</summary>
+    private static string Word(Relative where) => where == Relative.Beside ? "beside" : "below";
+
+    /// <summary>Whether two extents share any of their length, which is what makes "beside" mean the same row.</summary>
+    private static bool Overlaps(double fromA, double toA, double fromB, double toB) => Math.Min(toA, toB) - Math.Max(fromA, fromB) > 1;
 
     /// <summary>
     /// 7. The order a drawing's layers are painted in, which no other check in this file can see.

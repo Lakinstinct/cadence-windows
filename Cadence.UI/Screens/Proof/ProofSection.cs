@@ -93,6 +93,13 @@ public sealed class ProofSection : UserControl, ISection
     /// <summary>The codes the page is showing, kept so the card's button can copy them without reading the range again.</summary>
     private IReadOnlyList<WitnessDto> _witnesses = [];
 
+    /// <summary>
+    /// Export and check, run from the key the Mac gives it (WindowRoot.swift:235 and section 4.8: on the Proof page the page's
+    /// own shortcut takes over and the key is the Export and check button). Nothing happens when no coverage has been read
+    /// yet, which is the same state that leaves the button with nothing to act on.
+    /// </summary>
+    public void ExportAndCheck() => _ = ExportAsync();
+
     /// <summary>Exports the range to the file the person picks, then reports what the core's own verifier said.</summary>
     private async Task ExportAsync()
     {

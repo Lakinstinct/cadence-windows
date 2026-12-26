@@ -4,6 +4,7 @@ using Cadence.DesignSystem.Geometry;
 using Cadence.DesignSystem.Type;
 using Cadence.UI.DesignSystem;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
@@ -31,6 +32,22 @@ public enum LogFieldAfter
 public sealed class LogFieldBox : Grid
 {
     private readonly TextBox _field;
+
+    /// <summary>
+    /// The line as a person sees it while the field is not being edited. A WinUI TextBox has no ellipsis of its own: it clips
+    /// its words at its edge, which cut "Review the retry budget" to "Review the retry budge" on the panel's own sheet. The
+    /// Mac's field is single-line, scrollable and truncating at the tail (CaptureBarView.swift:390-393), so this draws the
+    /// same line with the ellipsis while the field is unfocused, and steps aside the moment the field takes the caret, where
+    /// the TextBox scrolls sideways as the Mac's does.
+    /// </summary>
+    private readonly TextBlock _display = new()
+    {
+        TextTrimming = TextTrimming.CharacterEllipsis,
+        TextWrapping = TextWrapping.NoWrap,
+        VerticalAlignment = VerticalAlignment.Center,
+        Visibility = Visibility.Collapsed,
+        IsHitTestVisible = false,
+    };
     private readonly StackPanel _chips = new()
     {
         Orientation = Orientation.Horizontal,
@@ -71,6 +88,9 @@ public sealed class LogFieldBox : Grid
 
         _trailing.Children.Add(_chips);
         Children.Add(_field);
+        // The display sits over the field, in the field's own cell: one or the other is visible, never both.
+        Children.Add(_display);
+        AutomationProperties.SetAccessibilityView(_display, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         SetColumn(_trailing, 1);
         Children.Add(_trailing);
 
@@ -87,6 +107,10 @@ public sealed class LogFieldBox : Grid
             args.Handled = true;
             Submit();
         };
+        // The trimmed line follows the words and the caret: shown whenever there are words and the field is not being edited.
+        _field.TextChanged += (_, _) => SyncDisplay();
+        _field.GotFocus += (_, _) => SyncDisplay();
+        _field.LostFocus += (_, _) => SyncDisplay();
     }
 
     /// <summary>The parser this field asks. Setting it re-reads the current line, so a field wired after it was given one still draws.</summary>
@@ -104,6 +128,23 @@ public sealed class LogFieldBox : Grid
 
     /// <summary>Whether discreet mode is on, where a link is "Link" and never its name.</summary>
     public Func<bool> Discreet { get; set; } = () => false;
+
+    /// <summary>
+    /// Whether the field is showing its line trimmed with an ellipsis rather than letting the text box clip it. A sheet cannot
+    /// see an ellipsis in the tree - the text is the same either way - so this is what a capture asserts, and the picture is
+    /// what a person reads.
+    /// </summary>
+    public bool ShowsTrimmedLine => _display.Visibility == Visibility.Visible;
+
+    private void SyncDisplay()
+    {
+        var trimmed = _field.Text.Length > 0 && _field.FocusState == FocusState.Unfocused;
+        _display.Text = _field.Text;
+        _display.Visibility = trimmed ? Visibility.Visible : Visibility.Collapsed;
+        // The text box keeps its words and its caret while it is being edited; while it is not, its own clipped drawing steps
+        // under the trimmed one so the two never show at once.
+        _field.Opacity = trimmed ? 0 : 1;
+    }
 
     /// <summary>The line. Setting it parses, whoever set it.</summary>
     public string Text
@@ -125,6 +166,9 @@ public sealed class LogFieldBox : Grid
             // The set parses here, and not through the change event: a set that raises nothing - which is what a box not yet in the
             // tree does - would otherwise leave the chips empty, which is the fault this control exists to end.
             _ = ReparseAsync();
+            // The trimmed line for the same reason: without this the display block stayed collapsed on a box set before it was
+            // in the tree, so the field drew the text box's clipped line and no sheet could see the ellipsis at all.
+            SyncDisplay();
         }
     }
 

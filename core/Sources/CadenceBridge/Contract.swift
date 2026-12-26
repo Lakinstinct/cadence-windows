@@ -867,6 +867,27 @@ public enum Contract {
         ]
     }
 
+    /// `ExportDataDto`: where the dump went, how big it is, how many files it lists, and the proof written beside it when a
+    /// range was given.
+    public static func dataExport(path: String, bytes: Int, files: Int, proof: String?, summary: String) -> JSONValue {
+        [
+            "path": .string(path),
+            "bytes": .int(Int64(bytes)),
+            "files": .int(Int64(files)),
+            "proof": proof.map { .string($0) } ?? .null,
+            "summary": .string(summary),
+        ]
+    }
+
+    /// `DeleteAllDataDto`: what was removed, relative to the store folder, and where the folder was.
+    public static func dataDelete(folder: String, removed: [String], summary: String) -> JSONValue {
+        [
+            "folder": .string(folder),
+            "removed": .array(removed.map { .string($0) }),
+            "summary": .string(summary),
+        ]
+    }
+
     // MARK: - The day's context
 
     static func dayContext(
@@ -894,9 +915,14 @@ public enum Contract {
             "first_activity": state.startedAt.map { .string(Timestamp.utc($0)) } ?? .null,
             "last_activity": context?.view.day.lastActivity.flatMap { Timestamp.parse($0) }.map { .string(Timestamp.utc($0)) }
                 ?? .null,
+            // The two counts are the Mac's week card (TodayInput.swift:497-500): "You sealed 3 of 5 workdays". The dates
+            // alone cannot say "of how many", and the core already keeps both counts on the context, so they travel with
+            // the dates rather than being counted again by whoever draws them.
             "week": .object([
                 "sealed": .array(weekSealed.map { .string($0.description) }),
                 "week_start": .string(monday.description),
+                "sealed_count": .int(Int64(context?.weekSealed ?? 0)),
+                "workdays": .int(Int64(context?.weekWorkdays ?? 0)),
             ]),
             "inbox_count": .int(Int64(context?.inbox ?? 0)),
         ]

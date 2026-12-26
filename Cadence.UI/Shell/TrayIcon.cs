@@ -72,7 +72,7 @@ public sealed class TrayIcon : IDisposable
         _hwnd = hwnd;
         _icon = icon;
         _ownsIcon = ownsIcon;
-        _tip = tip.Length > 120 ? tip[..120] : tip;
+        _tip = Cadence.DesignSystem.Tray.TrayTip.Cut(tip);
     }
 
     /// <summary>The tray icon was clicked with the left button. The host toggles the panel.</summary>
@@ -124,7 +124,7 @@ public sealed class TrayIcon : IDisposable
     {
         set
         {
-            var text = value.Length > 120 ? value[..120] : value;
+            var text = Cadence.DesignSystem.Tray.TrayTip.Cut(value);
             if (text == _tip) return;
             _tip = text;
         }

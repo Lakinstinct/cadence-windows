@@ -80,7 +80,18 @@ public sealed partial class MainWindow : Window
             _shell.Bridge, () => _shell.Settings.EffectivePreferences.Discreet));
         frame.Register("Inbox", () => new InboxSection(
             _shell.Bridge, () => _shell.Settings.EffectivePreferences.Discreet));
-        frame.Register("Settings", () => new SettingsSection(_shell.Bridge, SettingsFor()));
+        frame.Register("Settings", () =>
+        {
+            var section = new SettingsSection(_shell.Bridge, SettingsFor());
+            // Deleting all data removes the file that records setup, so the app goes back to first run: the settings are
+            // re-read rather than remembered, and the window draws the card a new install shows.
+            section.DataDeleted += () =>
+            {
+                _shell.ReloadSettings();
+                ShowFirstRun();
+            };
+            return section;
+        });
         frame.Open("Today");
         _frame = frame;
         ShowNotificationsNotice(frame);
@@ -251,6 +262,15 @@ public sealed partial class MainWindow : Window
                 return result.Ok ? null : result.Detail;
             },
             NotificationDelivery = () => _shell.Notifications.Capability,
+            // F-098: the check's own preference file, beside the store, and the check itself. Off is the default, so this is only reached
+            // after somebody turns the switch on; the About pane's network line changes with it, and the two were built together for that
+            // reason.
+            UpdatePreferencesPath = () => System.IO.Path.Combine(_shell.Folders.Root, "update-check.json"),
+            CheckForUpdates = () => UpdateFeed.Check(
+                System.IO.Path.Combine(_shell.Folders.Root, "update-check.json"),
+                typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "0.0.0",
+                DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+                new UpdateFeed.CurlFetcher()),
             Preferences = () => _shell.Settings.EffectivePreferences,
             SavePreferences = preferences =>
             {

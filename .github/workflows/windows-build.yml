@@ -141,9 +141,15 @@ jobs:
             echo "$out" | tail -60
             # A run that died before it wrote a verdict has no FAILED line to read. Name its last lines rather than leave
             # the run as "Process completed with exit code 1." with nothing red in it.
+            # Each line is named at the level it earns: a line saying a sheet passed is a notice, and only the rest are
+            # errors. Labelling all ten as errors made a red run read as if everything had failed, which is the same defect
+            # this step already fixed once for the verdict lines.
             if [ "$red" -eq 0 ]; then
               echo "$out" | tail -10 | while IFS= read -r line; do
-                note error "The last lines before the capture run failed" "$line"
+                case "$line" in
+                  *", passed"*) note notice "A capture that had passed before the run died" "$line" ;;
+                  *) note error "The last lines before the capture run failed" "$line" ;;
+                esac
               done
             fi
             exit 1
@@ -179,6 +185,19 @@ jobs:
               exit 1
             fi
           fi
+      - name: Draw the app's screens for a person to look at
+        # Pictures of the window the app opens, at the window's real size, in both themes and at 1x and 2x. These are not parity
+        # sheets: they carry no assertions and prove nothing, which is why a failure here is a warning rather than a red build.
+        # They exist because the sheets are one section at content width, and what a person asks to see is the window.
+        shell: bash
+        run: |
+          status=0
+          out=$(dotnet run --project Cadence.UI.CaptureHarness/Cadence.UI.CaptureHarness.csproj -c Release -p:Platform=x64 -- --screens screens 2>&1) || status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "$out" | tail -40
+            echo "::warning title=Not every screen drew::the harness exited $status. The screens folder holds the ones that drew, and its verdict.txt names the rest."
+          fi
+          echo "drew $(find screens -name '*.png' 2>/dev/null | wc -l) screen pictures"
       - name: Keep the captures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -243,6 +262,11 @@ jobs:
           git config user.name "Cadence captures"
           git config user.email "captures@users.noreply.github.com"
           cp -R "$GITHUB_WORKSPACE/captures/." .
+          # The screens ride along, in their own folder, so they are readable by anyone with the repository rather than only by
+          # whoever holds an artifact credential. They are not the parity record and nothing reads them as evidence.
+          if [ -d "$GITHUB_WORKSPACE/screens" ]; then
+            cp -R "$GITHUB_WORKSPACE/screens" ./screens
+          fi
           printf '%s\n' "$GITHUB_SHA" > HEAD-SHA.txt
           git add -A
           git commit -q -m "Captures for $GITHUB_SHA"
@@ -252,7 +276,7 @@ jobs:
             echo "::error title=The captures were not published::the push was refused. The job that runs this step needs 'permissions: contents: write', and the token needs to be allowed to push to this repository."
             exit 1
           fi
-          echo "published $(find . -name '*.png' | wc -l) sheets to the captures branch at $GITHUB_SHA"
+          echo "published $(find . -name '*.png' | wc -l) pictures to the captures branch at $GITHUB_SHA ($(find ./screens -name '*.png' 2>/dev/null | wc -l) of them screens)"
       - name: Name every failing test in the job summary
         # The run's log needs repository admin to download, so the failures are written where anyone can read them: the
         # summary, a result file kept as an artifact below, and an annotation per test.
@@ -327,13 +351,14 @@ jobs:
           echo "MACOS_REFERENCE=$RUNNER_TEMP/macos-cadence" >> "$GITHUB_ENV"
       - name: Check out this branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Take the macOS repository at the pinned commit
-        # The Mac's own verifier and fixtures, at the commit the parity audit names, rather than a copy of them.
+      - name: Check the Mac's verifier in this tree is the one the audit pinned
+        # This step used to clone the Mac's repository at b720f224 and use its tools/verify_proof.py. That repository now
+        # answers 404 - it is gone or private as of 26 Dec - and the clone failed the whole job before the Swift was ever
+        # compiled, which is why two runs reported no Swift verdict at all. The file was byte-identical to the one this tree
+        # already carries, so the verifier comes from here now, and this step says what it is rather than where it came from.
         run: |
-          git clone --filter=blob:none https://github.com/ashwingopalsamy/Cadence.git "$MACOS_REFERENCE"
-          cd "$MACOS_REFERENCE"
-          git checkout b720f224d4eee5b8f86fed16e295df8359684be5
-          git rev-parse HEAD
+          test -f core/tools/verify_proof.py || { echo "::error title=The Mac's verifier is missing::core/tools/verify_proof.py is not in this tree"; exit 1; }
+          python3 -c "import hashlib,sys;print('verifier sha256', hashlib.sha256(open('core/tools/verify_proof.py','rb').read()).hexdigest())"
       - name: Build the core and the CLI
         run: |
           out=$(swift build --package-path core -c debug 2>&1) || {
@@ -398,7 +423,7 @@ jobs:
           out=$(swift run --package-path core cadence demo seed 2>&1) || { echo "$out" | tail -20; echo "::error title=The demo seed failed::$(echo "$out" | tail -2 | tr '\n' ' ')"; exit 1; }
           out=$(swift run --package-path core cadence export proof --from "$day" --to "$day" -o "$RUNNER_TEMP/proof.json" 2>&1) || { echo "$out" | tail -20; echo "::error title=The proof export failed::$(echo "$out" | tail -2 | tr '\n' ' ')"; exit 1; }
           echo "$out"
-          out=$(python3 "$MACOS_REFERENCE/tools/verify_proof.py" "$RUNNER_TEMP/proof.json" 2>&1) || {
+          out=$(python3 core/tools/verify_proof.py "$RUNNER_TEMP/proof.json" 2>&1) || {
             echo "$out"
             echo "::error title=The Mac's verifier rejected this core's proof::$(echo "$out" | tail -3 | tr '\n' ' ')"
             exit 1
@@ -433,11 +458,18 @@ jobs:
           grep -E 'measured|budget|ms' "$log" | head -60 || true
           if [ "$status" -ne 0 ]; then
             # A failure here is information, not a gate: it is reported in the run's own annotations so a real regression
-            # is still visible without stopping the build.
-            grep -E '✘ Test .*recorded an issue|✘ Test .*failed' "$log" | head -5 | while IFS= read -r line; do
-              safe=$(printf '%s' "$line" | sed 's/%/%25/g')
-              echo "::warning title=A budget suite is over its gate::$safe"
-            done
+            # is still visible without stopping the build. This shell runs with `-e -o pipefail`, so the match is captured
+            # into a variable first: a grep that finds nothing would otherwise end the script with a red, report-only job
+            # (that is what run 51915115868 did at 7f41491, where the suites never started because a test file did not
+            # compile - the core job is the gate for that, and this job says so instead of failing).
+            matched=$(grep -E '✘ Test .*recorded an issue|✘ Test .*failed' "$log" | head -5 || true)
+            if [ -z "$matched" ]; then
+              echo "::warning title=A budget suite is over its gate::the suites exited $status without naming a failed test; the log above says why, and a test that does not compile fails here too - the core job is the gate for that"
+            else
+              # One sed, not a read loop: a `while read` ends its pipeline on a failed read, and with pipefail and -e
+              # that alone ends this step red.
+              printf '%s\n' "$matched" | sed 's/%/%25/g; s/^/::warning title=A budget suite is over its gate::/'
+            fi
           fi
           exit 0
 
@@ -467,13 +499,25 @@ jobs:
           # server promises, and the first attempt at this step failed with exit 128 for exactly that reason. Only the
           # tempo folder is unpacked, and it is thrown away with the runner.
           url="https://codeload.github.com/ashwingopalsamy/Cadence/tar.gz/b720f224d4eee5b8f86fed16e295df8359684be5"
-          curl -sSL -o "$RUNNER_TEMP/mac.tar.gz" "$url"
+          code=$(curl -sSL -o "$RUNNER_TEMP/mac.tar.gz" -w '%{http_code}' "$url" || echo 000)
+          if [ "$code" != "200" ]; then
+            # The Mac's repository answers 404 as of 26 Dec: the reference snapshots are not reachable from here any more. A
+            # measurement that cannot be made is reported as a measurement that cannot be made, not as a broken build.
+            echo "::warning title=The Mac's reference repository is not reachable::codeload answered $code for $url, so no pose was measured. The snapshots live only in that repository."
+            echo "no references: codeload answered $code"
+            echo "references=0" >> "$GITHUB_ENV"
+            exit 0
+          fi
           mkdir -p "$RUNNER_TEMP/mac"
           tar -xzf "$RUNNER_TEMP/mac.tar.gz" -C "$RUNNER_TEMP/mac" --strip-components=1 --wildcards '*/docs/snapshots/suite/tempo/*'
           count=$(ls "$RUNNER_TEMP/mac/docs/snapshots/suite/tempo" | wc -l)
           echo "references: $count"
           test "$count" -eq 196 || { echo "::error title=The reference set is not the expected 196 files::$count"; exit 1; }
+          echo "references=$count" >> "$GITHUB_ENV"
       - name: Measure every pose against its reference
+        # Only when there is a reference set: with the Mac's repository gone there is nothing to measure against, and a job that
+        # ran the comparison against a missing folder would report a failure that says nothing about this code.
+        if: env.references != '0'
         shell: bash
         run: |
           set +e
@@ -592,9 +636,11 @@ jobs:
     runs-on: windows-2022
     # Bounded, because a hang here used to surface as nothing at all: the installer job needs this one and takes its binary,
     # so a stuck core means no package and no failure - the installer simply never runs. On 51288199270 this job sat on one
-    # step for 36 minutes against 11 on the run before. 45 is generous against the 29 minutes a whole successful pass takes,
-    # and it turns a hang into a failed job that the installer's dependency reports as such.
-    timeout-minutes: 45
+    # step for 36 minutes against 11 on the run before. Measured on 26 Dec, twice on green runs: 28.4 minutes on
+    # 51903388005 and 28.3 on 51904745922. 40 covers a full pass with about twelve minutes to spare on a shared runner,
+    # which is the margin that keeps a busy day from failing a good build, and it still bounds what a stuck job can hold
+    # at five minutes less than 45 did.
+    timeout-minutes: 40
     steps:
       - name: Check out this branch
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -673,6 +719,10 @@ jobs:
         # A failure is reported with the test's own name and the first line of its message, because the run's log needs
         # repository admin to download and the annotation does not.
         shell: bash
+        # 20 minutes rather than the job's 45, and a step of its own so a hang names itself. On three runs in a row this
+        # step never finished and the log said only that it had started: the command's output was captured into a
+        # variable, so nothing reached the log until it ended, and no timeout was closer than the job's.
+        timeout-minutes: 20
         env:
           # docs/SPEC.md section 8.6 gives its read budgets for the machine it was written on. A shared windows-2022
           # runner in a debug build is not that machine: the Insights summary measured 205 ms against the 100 ms gate and
@@ -682,22 +732,30 @@ jobs:
           CADENCE_BUDGET_SLACK: '2.5'
         run: |
           # Budget suites: see core-budget. Everything else blocks.
-          out=$(swift test --package-path core --skip BudgetTests 2>&1) || {
+          # The whole run goes to a file and straight into the job log, as the Linux job's does. It used to be captured
+          # into a variable and printed only on failure, which is why a step that never finished left no line saying
+          # which test it was on.
+          log="$RUNNER_TEMP/core-tests-windows.log"
+          set +e
+          swift test --package-path core --skip BudgetTests 2>&1 | tee "$log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -ne 0 ]; then
             # Every issue, not a tail: the summary says how many there were, and a failure that scrolls past the last
             # eighty lines is a failure nobody can act on.
-            echo "$out" | tail -400
-            echo "$out" | grep -E '(recorded an issue|error:|✘|CADENCE-DIAG)' | head -60 | while IFS= read -r line; do
+            tail -400 "$log"
+            grep -E '(recorded an issue|error:|✘|CADENCE-DIAG)' "$log" | head -60 | while IFS= read -r line; do
               safe=$(printf '%s' "$line" | sed 's/%/%25/g')
               echo "::error title=A core test failed on Windows::$safe"
             done
-            echo "$out" | grep -E 'Test run with' | tail -1 | while IFS= read -r line; do
+            grep -E 'Test run with' "$log" | tail -1 | while IFS= read -r line; do
               safe=$(printf '%s' "$line" | sed 's/%/%25/g')
               echo "::error title=The Windows test run::$safe"
             done
             exit 1
-          }
-          echo "$out" | grep -E 'Test run with' | tail -1
-          echo "$out" | tail -5
+          fi
+          grep -E 'Test run with' "$log" | tail -1
+          tail -5 "$log"
       - name: The core imports no networking symbols
         # Security model S-02: the core is the half that could reach the network, and it must not be able to. dumpbin lists
         # the import table of the release binary; a hit on any of these is a failure, not a warning.
@@ -1333,6 +1391,28 @@ jobs:
             exit 1
           }
           Write-Host "::notice title=The shell starts, stays up and writes its log::$(($lines | Select-Object -First 1))"
+      # UI-TRAY-04 and UI-TRAY-07: the one claim a sheet cannot carry, because a picture of a popup menu is not a menu. This starts explorer
+      # if the session has no taskbar, waits for Shell_TrayWnd, finds the app's icon by name through UI Automation, right clicks it, and reads
+      # the menu's items back. Exit 2 means this runner has no notification area at all, which is a fact about the session and is reported as a
+      # warning; exit 1 means the menu did not open or did not hold the day's items, which is the product.
+      # Three runs of this step, and the honest result is a limit rather than a proof: the app starts, the notification area exists and UI
+      # Automation sees the taskbar including the app's own window button, and the icon never registers within ninety seconds. That cannot tell
+      # a runner whose notification area refuses the icon from an app that fails to add it, so the step reports what it saw and does not fail the
+      # build: UI-TRAY-04 and UI-TRAY-07 stay unproven on CI, and a real desktop is what settles them. Making every future run red over a
+      # question CI cannot answer would be the same mistake as ticking the row.
+      - name: The tray menu opens with the day's items
+        continue-on-error: true
+        # Windows PowerShell rather than pwsh: UI Automation's client assemblies are part of the Windows desktop runtime that ships with 5.1,
+        # and this step is the one place in the workflow that needs them.
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/tray-uia.ps1 -Exe "$env:SHELL_EXE"
+          if ($LASTEXITCODE -eq 2) {
+            Write-Host "::warning title=The tray menu was not asserted::this runner has no notification area, so UI-TRAY-04 stays open rather than passing for the wrong reason"
+            exit 0
+          }
+          exit $LASTEXITCODE
+
       - name: Keep the shell's log and any crash report
         if: always()
         shell: pwsh

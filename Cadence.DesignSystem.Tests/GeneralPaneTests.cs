@@ -126,3 +126,25 @@ public sealed class GeneralPaneTests
         Assert.Equal("Cadence could not change whether it starts at login.", GeneralPane.LoginFailure(null));
     }
 }
+
+/// <summary>F-098's switch lives with the other settings, is off unless somebody turns it on, and says what on costs.</summary>
+public sealed class GeneralPaneUpdateTests
+{
+    private static IReadOnlyList<SettingsRow> Rows(bool on) =>
+        GeneralPane.Rows(new GeneralSnapshot(true, true, true, false, false, SoundLevel.Subtle, CheckForUpdates: on));
+
+    [Fact]
+    public void TheSwitchIsInThePaneAndOffByDefault()
+    {
+        var off = Assert.IsType<SettingsToggleRow>(Rows(false).Single(row => row is SettingsToggleRow toggle && toggle.Key == "checkForUpdates"));
+        Assert.Equal("Check for updates", off.Title);
+        Assert.False(off.IsOn);
+        Assert.True(off.Enabled);
+        Assert.Contains("One request a day", off.Detail);
+        // The sentence has to say it installs nothing: a person reading "check for updates" may expect an updater.
+        Assert.Contains("nothing is downloaded or installed", off.Detail);
+
+        var on = Assert.IsType<SettingsToggleRow>(Rows(true).Single(row => row is SettingsToggleRow toggle && toggle.Key == "checkForUpdates"));
+        Assert.True(on.IsOn);
+    }
+}

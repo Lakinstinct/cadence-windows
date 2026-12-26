@@ -112,12 +112,16 @@ public sealed class PanelView : UserControl
         root.Children.Add(padded);
         root.Children.Add(Footer());
 
-        Content = new Border
+        var ground = new Border
         {
             CornerRadius = new CornerRadius(CadenceRadius.Card),
             Background = Theme.ReduceTransparency ? Theme.ReducedGlass : Theme.Brush(CadenceColor.Card),
             Child = root,
         };
+        Content = ground;
+
+        // UI-PANEL-01's shadow is carried by the ShadowHost the panel's window wraps this view in, which also gives it the 48
+        // points of margin the shadow needs; the ground itself stays a plain rounded border.
 
         AutomationProperties.SetName(this, "Cadence panel");
 

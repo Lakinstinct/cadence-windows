@@ -67,6 +67,47 @@ public static class CaptureBar
     }
 
     /// <summary>
+    /// The kinds the kind chip steps through, in the lexicon's order and then note, which is the Mac's own list
+    /// (CaptureAdapter.swift:151-157). A kind the list does not carry - a presence span, a session - is not in the cycle, because a
+    /// person does not capture one by clicking.
+    /// </summary>
+    public static IReadOnlyList<EntryKind> KindCycle { get; } =
+    [
+        EntryKind.ReviewGiven,
+        EntryKind.PrMerged,
+        EntryKind.Shipped,
+        EntryKind.WorkDone,
+        EntryKind.DiscussionRaised,
+        EntryKind.DecisionChallenged,
+        EntryKind.MeetingLed,
+        EntryKind.MeetingAttended,
+        EntryKind.Mentoring,
+        EntryKind.IncidentHandled,
+        EntryKind.InitiativeStarted,
+        EntryKind.DocWritten,
+        EntryKind.Note,
+    ];
+
+    /// <summary>
+    /// The kind after this one in the cycle, wrapping at the end, and the first kind for one the cycle does not carry. The Mac's
+    /// nextKind(after:) is the same rule, so the two builds step the same way (CaptureAdapter.swift:159-162).
+    /// </summary>
+    public static EntryKind NextKind(EntryKind kind)
+    {
+        var index = -1;
+        for (var i = 0; i < KindCycle.Count; i++)
+        {
+            if (KindCycle[i] == kind)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        return index < 0 ? KindCycle[0] : KindCycle[(index + 1) % KindCycle.Count];
+    }
+
+    /// <summary>
     /// What Enter does. A plain Enter saves and closes the bar; Ctrl+Enter saves and keeps it open for the next line, which is
     /// the Mac's rule for a run of captures.
     /// </summary>

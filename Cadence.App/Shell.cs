@@ -95,6 +95,13 @@ public sealed class Shell : IDisposable
         Settings.Save(Folders);
     }
 
+    /// <summary>
+    /// Re-reads <c>windows.json</c> from disk, for the one case where this process did not write it: deleting all data removes
+    /// the file that records setup, so the shell's copy has to be re-read rather than remembered, or the window would go on
+    /// believing setup was finished after everything it recorded was gone.
+    /// </summary>
+    public void ReloadSettings() => Settings = WindowsSettings.Load(Folders);
+
     public bool IsAnotherInstance => !_instance.IsFirst;
     public bool IsCoreRunning => _bridge.IsCoreRunning;
     public string LogPath => _file.Path;

@@ -270,6 +270,8 @@ public sealed class FakeBridge : ICadenceBridge
 
     /// <summary>Not answered by this fake yet: a row that needs it names it here before the sheet can be trusted.</summary>
     public Task<CadenceResult<DoctorDto>> DoctorAsync(PlainRequest request) => Unanswered<DoctorDto>("DoctorAsync");
+    public Task<CadenceResult<ExportDataDto>> ExportDataAsync(ExportDataRequest request) => Unanswered<ExportDataDto>("ExportDataAsync");
+    public Task<CadenceResult<DeleteAllDataDto>> DeleteAllDataAsync(DeleteAllDataRequest request) => Unanswered<DeleteAllDataDto>("DeleteAllDataAsync");
 
     /// <summary>Not answered by this fake yet: a row that needs it names it here before the sheet can be trusted.</summary>
     public Task<CadenceResult<RebuildDto>> RebuildProjectionsAsync(PlainRequest request) => Unanswered<RebuildDto>("RebuildProjectionsAsync");

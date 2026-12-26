@@ -28,6 +28,14 @@ public sealed class LogView : UserControl
     private readonly StackPanel _rows = new() { Spacing = CadenceSpace.S4 };
     private readonly TextBlock _count;
     private readonly TextBox _search = SearchField();
+
+    /// <summary>
+    /// Puts the keyboard in the search field, which is what Ctrl+F asks for on the Log (LogView.swift:188) and what the frame
+    /// asks for from another page. A focus on a field that is not in a window yet does nothing, so the caller that builds a
+    /// section and focuses it in the same pass needs the section to hold the request until it is loaded; that is
+    /// <see cref="LogSection.FocusSearch"/>'s job rather than this one's.
+    /// </summary>
+    public void FocusSearch() => _search.Focus(FocusState.Programmatic);
     private readonly List<CadenceFilterChip> _familyChips = [];
     private readonly List<CadenceFilterChip> _originChips = [];
     private readonly CadenceButton _clear;

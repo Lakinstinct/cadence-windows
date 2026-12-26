@@ -1,4 +1,5 @@
 using Cadence.Contracts;
+using Cadence.UI.Components;
 using Cadence.UI.Screens.Capture;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -12,8 +13,8 @@ namespace Cadence.App;
 /// doing without bringing the main window forward.
 ///
 /// The Mac's bar is 620 wide and sits near the top of the screen. This one is the same size and is centred on the display the
-/// app is on; the rest of the Mac's chrome - the non-activating behaviour, the shadow margin, the grow-downward rule - is not
-/// built yet and the row for it says so.
+/// app is on, inside the same 48 point margin the Mac gives it so its shadow has room to fall; the rest of the Mac's chrome -
+/// the non-activating behaviour and the grow-downward rule - is not built yet and the row for it says so.
 /// </summary>
 public sealed class CaptureBarWindow : Window
 {
@@ -29,7 +30,8 @@ public sealed class CaptureBarWindow : Window
     {
         ArgumentNullException.ThrowIfNull(bridge);
         Title = "Cadence";
-        Content = _view;
+        // The bar sits inside the margin its shadow needs; the window is sized around this wrapper below.
+        Content = new ShadowHost(_view);
 
         _view.Parse = async text =>
         {
@@ -70,6 +72,10 @@ public sealed class CaptureBarWindow : Window
         };
 
         _view.Closed += Hide;
+        // The bar grows downward as its chips wrap, which is the Mac's rule and the one thing this window has to do after it is
+        // placed: the top edge never moves, so the bar's own top stays where the person saw it open. A height that has not changed
+        // is not a resize, which is what keeps this from looping on every layout pass.
+        _view.HeightWanted += (_, _) => FitToContent();
 
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
@@ -89,13 +95,39 @@ public sealed class CaptureBarWindow : Window
 
         var display = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary);
         var area = display.WorkArea;
+        // The window is the bar plus the shadow's margin on every side: the bar keeps its 620 width and lands where it did, and
+        // the shadow has somewhere to fall instead of being clipped at the window's edge.
+        var margin = (int)CadenceShadow.Margin;
         AppWindow.MoveAndResize(new RectInt32(
-            area.X + ((area.Width - Width) / 2),
-            area.Y + (area.Height / 6),
-            Width,
-            Height));
+            area.X + ((area.Width - Width) / 2) - margin,
+            area.Y + (area.Height / 6) - margin,
+            Width + (2 * margin),
+            Height + (2 * margin)));
         Activate();
         _view.FocusField();
+        FitToContent();
+    }
+
+    /// <summary>
+    /// Grows or shrinks the window to the bar's own content, keeping the top edge where it is. The content is measured at the bar's
+    /// width, and the window is the bar plus the shadow's margin on every side, so the arithmetic is the same one ShowBar does.
+    /// Nothing happens before the first layout, when the content has no height to offer.
+    /// </summary>
+    private void FitToContent()
+    {
+        var content = _view.WantedHeight;
+        if (content <= 0) return;
+
+        var margin = (int)CadenceShadow.Margin;
+        var wanted = (int)Math.Ceiling(content) + (2 * margin);
+        // The size and the position are two different values on this API: SizeInt32 has a width and a height, PointInt32 has where the
+        // window is. Reading X and Y off the size does not compile, which is how the native shell job failed on run 51666952624 - and the
+        // local check did not catch it because it never built this project.
+        var size = AppWindow.Size;
+        if (Math.Abs(size.Height - wanted) < 1) return;
+
+        var at = AppWindow.Position;
+        AppWindow.MoveAndResize(new RectInt32(at.X, at.Y, size.Width, wanted));
     }
 
     /// <summary>

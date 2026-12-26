@@ -6,6 +6,7 @@ using Cadence.DesignSystem.Colour;
 using Cadence.DesignSystem.FirstRun;
 using Cadence.DesignSystem.Geometry;
 using Cadence.DesignSystem.Mark;
+using Cadence.DesignSystem.Recap;
 using Cadence.DesignSystem.Settings;
 using Cadence.DesignSystem.Today;
 using Cadence.DesignSystem.Type;
@@ -32,7 +33,27 @@ namespace Cadence.UI.CaptureHarness;
 /// <summary>Draws every sheet, writes it to PNG, and refuses to call a blank or empty render a success.</summary>
 internal static class Harness
 {
-    public static async Task<int> RunAsync(string output)
+    /// <summary>
+    /// Exceptions that reached the dispatcher rather than a sheet's own try. Written from the application's unhandled handler,
+    /// which runs on the UI thread, and read by the run loop, so it is locked.
+    /// </summary>
+    private static readonly List<string> Escaped = [];
+
+    /// <summary>
+    /// Records an exception the framework could not deliver to a sheet, and lets the run go on. Called from the application's
+    /// unhandled handler, which sets Handled: a harness that stops at the first throw proves nothing about the sheets after it,
+    /// and run 51546203692 stopped at sheet 94 of 224 with 130 never drawn.
+    /// </summary>
+    internal static void EscapedFromTheDispatcher(Exception error)
+    {
+        ArgumentNullException.ThrowIfNull(error);
+        var line = "harness: FAILED - an exception reached the dispatcher while a sheet was drawing: " +
+                   $"{error.GetType().Name}: {error.Message}";
+        lock (Escaped) Escaped.Add(line);
+        Console.Error.WriteLine(line);
+    }
+
+    public static async Task<int> RunAsync(string output, IEnumerable<Sheet>? sheets = null)
     {
         Directory.CreateDirectory(output);
         var window = new Window { Title = "Cadence captures" };
@@ -79,6 +100,33 @@ internal static class Harness
                 var path = Path.Combine(output, name + ".png");
                 var (root, width, height, pixels) = await Render(sheet, path, scale);
                 var check = PixelCheck.Check(width, height, pixels);
+
+                // The ink of an area: the mean brightness of its darkest tenth, in logical coordinates scaled like every other
+                // box. Null when the area is not on the sheet, which the dimming check fails on rather than skips.
+                double? Ink(int bx, int by, int bw, int bh)
+                {
+                    var left = Math.Max(0, (int)Math.Round(bx * scale));
+                    var top = Math.Max(0, (int)Math.Round(by * scale));
+                    var right = Math.Min(width - 1, (int)Math.Round((bx + bw) * scale));
+                    var bottom = Math.Min(height - 1, (int)Math.Round((by + bh) * scale));
+                    if (right <= left || bottom <= top) return null;
+                    var values = new List<int>((right - left + 1) * (bottom - top + 1));
+                    for (var y = top; y <= bottom; y++)
+                    {
+                        for (var x = left; x <= right; x++)
+                        {
+                            var at = (y * width + x) * 4;
+                            values.Add((pixels[at + 2] * 299 + pixels[at + 1] * 587 + pixels[at] * 114) / 1000);
+                        }
+                    }
+                    if (values.Count == 0) return null;
+                    values.Sort();
+                    var take = Math.Max(1, values.Count / 10);
+                    var sum = 0;
+                    for (var i = 0; i < take; i++) sum += values[i];
+                    return (double)sum / take;
+                }
+
                 drawn[name] = new Reading(MeanBrightness(pixels), BodyBrightness(width, height, pixels), Hash(pixels));
                 sheetPixels[name] = pixels;
                 sheetSizes[name] = (width, height);
@@ -214,6 +262,80 @@ internal static class Harness
                     }
                 }
 
+                // Whether a page reaches an area at all, asked against the page's own ground. The figure check above counts
+                // pixels that are neither the area's dominant colour nor white, which is right for a drawing on a known ground
+                // and wrong for a page: the plan card at the bottom of Today is white on a white page, so a band there measured
+                // 957 per mille white and failed a picture that was right. This counts pixels that differ from the ground the
+                // sheet declares, which is the question actually being asked - is anything drawn here - and no percentage
+                // enters into it.
+                foreach (var (gx, gy, gw, gh, minDifferent) in sheet.Differs)
+                {
+                    var left = Math.Max(0, (int)Math.Round(gx * scale));
+                    var top = Math.Max(0, (int)Math.Round(gy * scale));
+                    var right = Math.Min(width - 1, (int)Math.Round((gx + gw) * scale));
+                    var bottom = Math.Min(height - 1, (int)Math.Round((gy + gh) * scale));
+                    var different = 0;
+                    for (var y = top; y <= bottom; y++)
+                    {
+                        for (var x = left; x <= right; x++)
+                        {
+                            var at = (y * width + x) * 4;
+                            // Three counts of tolerance: a ground is a ground, and a card's edge is antialiased against it.
+                            if (Math.Abs(pixels[at + 2] - sheet.Background.R) > 3 ||
+                                Math.Abs(pixels[at + 1] - sheet.Background.G) > 3 ||
+                                Math.Abs(pixels[at] - sheet.Background.B) > 3)
+                            {
+                                different++;
+                            }
+                        }
+                    }
+                    if (different < minDifferent)
+                    {
+                        verdict.Add($"{name}: FAILED - the area {gx},{gy} {gw}x{gh} holds {different} pixel(s) that are not the " +
+                            $"page's ground {sheet.Background.ToHexRgb()}, and at least {minDifferent} expected: the page stops " +
+                            "short of where its content runs");
+                        Console.Error.WriteLine($"{name}: nothing but ground at {gx},{gy}: {different} different");
+                        failures++;
+                    }
+                }
+
+                // A dimmed thing, measured against the thing it is dimmer than. The measure is the mean of the darkest tenth
+                // of each area - the ink - because a done row and an open row share their ground and differ only in the ink.
+                foreach (var (dx1, dy1, dw1, dh1, dx2, dy2, dw2, dh2, minDelta) in sheet.Dimmer)
+                {
+                    var dim = Ink(dx1, dy1, dw1, dh1);
+                    var bright = Ink(dx2, dy2, dw2, dh2);
+                    if (dim is null || bright is null)
+                    {
+                        verdict.Add($"{name}: FAILED - the dimming check needs both areas inside the sheet, and " +
+                            $"{dx1},{dy1} {dw1}x{dh1} or {dx2},{dy2} {dw2}x{dh2} is not");
+                        Console.Error.WriteLine($"{name}: dimming area outside the sheet");
+                        failures++;
+                        continue;
+                    }
+                    if (dim.Value < bright.Value + minDelta)
+                    {
+                        verdict.Add($"{name}: FAILED - the area at {dx1},{dy1} is not dimmer than {dx2},{dy2}: its ink measures " +
+                            $"{dim.Value:0.0} against {bright.Value:0.0}, and at least {minDelta} lighter was expected");
+                        Console.Error.WriteLine($"{name}: not dimmer: {dim.Value:0.0} vs {bright.Value:0.0}");
+                        failures++;
+                    }
+                }
+
+                // The sheet's own width, against the width it declares. A designed width is a fact about the sheet's size, and
+                // a builder that used the wrong one would otherwise pass every word and every pixel on it.
+                if (sheet.DeclaredWidth is { } declared)
+                {
+                    var want = (int)Math.Round(declared * scale);
+                    if (Math.Abs(width - want) > 1)
+                    {
+                        verdict.Add($"{name}: FAILED - the sheet is {width} pixels wide at {scale:0.##}x, so its content is " +
+                            $"{width / scale:0.#} logical, and the row claims {declared}");
+                        Console.Error.WriteLine($"{name}: width {width} at {scale:0.##}x, wanted {want}");
+                        failures++;
+                    }
+                }
+
                 CadenceTheme.Current.ForcedDark = null;
                 CadenceTheme.Current.ForcedContrast = null;
                 CadenceTheme.Current.Refresh();
@@ -229,7 +351,16 @@ internal static class Harness
                     }
                 }
 
-                var tree = TreeCheck.Check(root, sheet.Expected, sheet.Words, sheet.Forbidden, sheet.Absences, sheet.Usable);
+                // UI-SET-13: the switch's size, measured on the sheet that draws it rather than read out of the control's own source.
+                // A template or a row that stretches it draws something the Mac does not, and every other check on the sheet would pass.
+                foreach (var failure in SwitchSizes(root))
+                {
+                    Console.Error.WriteLine($"{name}: {failure}");
+                    verdict.Add($"{name}: FAILED - {failure}");
+                    failures++;
+                }
+
+                var tree = TreeCheck.Check(root, sheet.Expected, sheet.Words, sheet.Forbidden, sheet.Absences, sheet.Usable, sheet.Ordered, sheet.Placements);
                 foreach (var failure in tree.Failures)
                 {
                     Console.Error.WriteLine($"{name}: {failure}");
@@ -263,8 +394,20 @@ internal static class Harness
                 Console.Error.WriteLine(error.ToString());
                 exceptions.Add($"=== {name} ===");
                 exceptions.Add(error.ToString());
+                // Every flag the sheet forced, not two of the three, and the window cleared: a half-built tree left in the window is
+                // what makes the sheet after a failure fail for a reason that belongs to the one before it.
                 CadenceTheme.Current.ForcedDark = null;
+                CadenceTheme.Current.ForcedContrast = null;
+                CadenceTheme.Current.ForcedReduceTransparency = null;
                 CadenceTheme.Current.Refresh();
+                try
+                {
+                    host.Children.Clear();
+                }
+                catch (Exception clearFailure)
+                {
+                    Console.Error.WriteLine($"{name}: the window could not be cleared after the failure: {clearFailure.Message}");
+                }
                 var line = $"{name}: FAILED - {error.GetType().Name}: {error.Message}";
                 verdict.Add(line);
                 Console.Error.WriteLine(line);
@@ -395,7 +538,51 @@ internal static class Harness
             await File.WriteAllLinesAsync(Path.Combine(output, "warmup-probe.txt"), measured);
         }
 
-        foreach (var sheet in Sheets.All()) failures += await Draw(sheet, sheet.Name, sheet.Scale);
+        // The verdict is written after every sheet as well as at the end. A run that died mid-render used to leave no verdict
+        // file at all: run 51541026948 threw during the render pass and the whole run became unreadable, with the sheets before
+        // it never recorded and the gate's own annotation step reduced to labelling the log. The head says "so far" until the
+        // end, so a partial file cannot be mistaken for a finished one.
+        // An exception raised on the dispatcher does not come back through the await in Draw, so it is collected here and the run
+        // carries on to the sheets after it.
+        List<string> TakeEscaped()
+        {
+            lock (Escaped)
+            {
+                if (Escaped.Count == 0) return [];
+                var taken = new List<string>(Escaped);
+                Escaped.Clear();
+                return taken;
+            }
+        }
+
+        // Counted from the lines rather than from the sheet bookkeeping, which is declared further down: this file has to be
+        // written from the first sheet onwards.
+        string SoFar() =>
+            $"{sheetCount} sheets drawn so far, {sheetCount - verdict.Count(line => line.Contains("FAILED", StringComparison.Ordinal))} passed, " +
+            $"{verdict.Count(line => line.Contains("FAILED", StringComparison.Ordinal))} failed";
+
+        async Task FlushVerdict(string head)
+        {
+            try
+            {
+                await File.WriteAllLinesAsync(Path.Combine(output, "verdict.txt"), verdict.Prepend(head));
+            }
+            catch (IOException)
+            {
+                // The next sheet writes it again; a verdict that could not be flushed is not worth failing a run over.
+            }
+        }
+
+        foreach (var sheet in sheets ?? Sheets.All())
+        {
+            failures += await Draw(sheet, sheet.Name, sheet.Scale);
+            foreach (var escaped in TakeEscaped())
+            {
+                verdict.Add(escaped);
+                failures++;
+            }
+            await FlushVerdict(SoFar());
+        }
 
         // The Mac captures its screens at five display scales, because a layout that holds at 100% can still break at 175%.
         // Each of these is drawn at every factor and must pass the same pixel check: a sheet that goes blank or loses its
@@ -405,6 +592,12 @@ internal static class Harness
             foreach (var sheet in Sheets.Sweep())
             {
                 failures += await Draw(sheet, $"{sheet.Name}@{scale:0.##}x", scale);
+                foreach (var escaped in TakeEscaped())
+                {
+                    verdict.Add(escaped);
+                    failures++;
+                }
+                await FlushVerdict(SoFar());
             }
         }
 
@@ -752,6 +945,35 @@ internal static class Harness
     /// quietly renders differently from the product is a harness that can pass while the product looks wrong. It is not
     /// forced today: the size is waited for instead, which is the honest version of the same goal.
     /// </summary>
+    /// <summary>
+    /// Every switch on the sheet, measured: the Mac's is 38 by 22 (SettingsStyle.swift:57-62) and this build draws its own control to those
+    /// numbers, so a switch that draws any other size is a visible difference. The numbers come from SettingsMetrics rather than from the
+    /// control, so a control that changed its own mind would fail here rather than redefine the claim.
+    /// </summary>
+    private static IReadOnlyList<string> SwitchSizes(DependencyObject root)
+    {
+        var failures = new List<string>();
+        var wanted = Cadence.DesignSystem.Settings.SettingsMetrics.SwitchWidth;
+        var wantedHeight = Cadence.DesignSystem.Settings.SettingsMetrics.SwitchHeight;
+
+        void Visit(DependencyObject node)
+        {
+            if (node is Cadence.UI.Components.CadenceSwitch drawn)
+            {
+                if (Math.Abs(drawn.ActualWidth - wanted) > 0.5 || Math.Abs(drawn.ActualHeight - wantedHeight) > 0.5)
+                {
+                    failures.Add($"a switch drew {drawn.ActualWidth:0.#} by {drawn.ActualHeight:0.#} logical, and the Mac's is " +
+                                 $"{wanted:0.#} by {wantedHeight:0.#} (SettingsStyle.swift:57-62)");
+                }
+            }
+            var count = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(node);
+            for (var index = 0; index < count; index++) Visit(Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(node, index));
+        }
+
+        Visit(root);
+        return failures;
+    }
+
     private static async Task<(int Width, int Height, byte[] Pixels)> Capture(FrameworkElement element, string path, double scale)
     {
         var width = Math.Max(1, (int)Math.Ceiling(element.ActualWidth));
@@ -784,6 +1006,23 @@ internal sealed record Sheet(
     IReadOnlyList<string>? Absent = null,
     bool BandLayers = false,
     IReadOnlyList<(int X, int Y, int W, int H, int MinDrawn, int MaxWhitePermille)>? FigureIn = null,
+    // An area that must hold at least MinDifferent pixels that are not the sheet's own declared ground. This is the check a
+    // page needs: whether the page reaches an edge, asked against the ground it is drawn on rather than against white. A page
+    // that legitimately ends on a white card is not a short page, and a check that cannot tell those apart gets turned off.
+    IReadOnlyList<(int X, int Y, int W, int H, int MinDifferent)>? DiffersFromGround = null,
+    // Two areas of the same sheet, the first of which must be drawn dimmer than the second: the ink brightness of the first
+    // has to be at least MinDelta lighter. Dimming is a comparison, and no single area can carry it.
+    IReadOnlyList<(int X, int Y, int W, int H, int X2, int Y2, int W2, int H2, int MinDelta)>? DimmerThan = null,
+    // The logical width this sheet's content must be drawn at. The three designed widths are a claim about the sheet's own
+    // size, which nothing else on the sheet can measure.
+    int? WidthIs = null,
+    // Two words the sheet must carry in this order. A picture cannot show order: two headings look the same either way
+    // round, and every other check here would pass a list that had been reversed.
+    IReadOnlyList<(string First, string Second)>? OrderedWords = null,
+    // Two named areas and where one must sit relative to the other. Reflow is a claim about two areas at once, and nothing
+    // else here can carry it: the wide page draws the metrics beside the plan and the narrow one under it, while both draw
+    // every word, so a page that stopped reflowing passes every other check on this record.
+    IReadOnlyList<(string First, string Second, Relative Where)>? Placed = null,
     Func<Task<FrameworkElement>>? AsyncRoot = null,
     bool Reduced = false,
     IReadOnlyList<string>? Enabled = null)
@@ -840,6 +1079,21 @@ internal sealed record Sheet(
     /// and a figure drawn correctly has thousands of pixels of its own colours in it.
     /// </summary>
     public IReadOnlyList<(int X, int Y, int W, int H, int MinDrawn, int MaxWhitePermille)> Figures => FigureIn ?? [];
+
+    /// <summary>Areas that must hold something that is not this sheet's own ground.</summary>
+    public IReadOnlyList<(int X, int Y, int W, int H, int MinDifferent)> Differs => DiffersFromGround ?? [];
+
+    /// <summary>The pairs this sheet says are drawn dimmer than each other, the first against the second.</summary>
+    public IReadOnlyList<(int X, int Y, int W, int H, int X2, int Y2, int W2, int H2, int MinDelta)> Dimmer => DimmerThan ?? [];
+
+    /// <summary>The logical width this sheet's content is drawn at, when the sheet declares one.</summary>
+    public int? DeclaredWidth => WidthIs;
+
+    /// <summary>The pairs of words this sheet must carry in this order, first before second.</summary>
+    public IReadOnlyList<(string First, string Second)> Ordered => OrderedWords ?? [];
+
+    /// <summary>The areas this sheet says are placed relative to each other, first against second.</summary>
+    public IReadOnlyList<(string First, string Second, Relative Where)> Placements => Placed ?? [];
 
     /// <summary>Words the sheet must carry.</summary>
     public IReadOnlyList<string> Words => Requires ?? [];
@@ -904,6 +1158,8 @@ internal static class Sheets
                 "Appears only in Insights. Reminders never mention it.",
                 "Show Tempo",
                 "The little metronome beside the day. Everything still works without it.",
+                "Check for updates",
+                "One request a day to this app's own release page. Off unless you turn it on, and it only tells you - nothing is downloaded or installed.",
                 "Sound when an agent logs work",
                 "Discreet mode",
                 "Press Ctrl+Alt+D to turn it on or off.",
@@ -923,13 +1179,24 @@ internal static class Sheets
     private static readonly Rgba LightBarGround = Rgba.FromHex("#E4E4EA");
     private static readonly Rgba DarkBarGround = Rgba.FromHex("#27272D");
 
-    public static IEnumerable<Sheet> All()
+    /// <summary>
+    /// The specimens the bridged views read, handed to the bridge once: the bridge cannot build them, because the gate compiles
+    /// that file on its own, so the harness gives it the same DTOs the bare-view sheets draw.
+    ///
+    /// Both runs call this, and the screens run did not at first: it drew the real sections with a bridge that had never been
+    /// given a day, so Today came out short and half the window was empty. A screens run is a picture of the app, and the app
+    /// always has a day to show.
+    /// </summary>
+    private static void PrepareBridges()
     {
-        // The specimen the bridged sheets read, handed to the bridge once: the bridge cannot build it, because the gate
-        // compiles that file on its own, so the harness gives it the same DTOs the bare-view sheets draw.
         FakeBridge.Insights = InsightsSpecimen();
         FakeBridge.Day = Specimen(DayState.InRhythm, [], 0, withPlan: true);
         FakeBridge.Entries = LogEntries();
+    }
+
+    public static IEnumerable<Sheet> All()
+    {
+        PrepareBridges();
 
         // A sheet that must fail, so a run can be shown going red on purpose instead of on trust. The colour it declares is not
         // the colour it draws, so the check that catches it is the sheet disagreeing with itself rather than an assertion about
@@ -1000,7 +1267,7 @@ internal static class Sheets
             () => TodayFor(Specimen(DayState.Morning, [], 0, withPlan: false)),
             CadenceColor.Canvas.Value(false),
             2,
-            Proves: ["UI-TODAY-20"],
+            Proves: ["UI-TODAY-20", "UI-TODAY-23"],
             Requires: ["You have not planned today yet", "Merges, reviews and sessions appear here as they happen."]);
         yield return new Sheet(
             "today-unplanned-carried",
@@ -1020,11 +1287,25 @@ internal static class Sheets
             () => CaptureBar("shipped the parser ACME-482913 PR #88 for 45m yesterday 3 times #release", allChips: true),
             CadenceColor.Canvas.Value(false),
             2,
-            Proves: ["UI-CAP-04"],
-            Requires: ["Shipped", "ACME-482913", "PR #88", "now", "yesterday", "45m", "3 times", "#release"]);
+            // UI-CAP-07 joins them: the sheet now requires the family dot by its automation name, which the tree check counts only
+            // when the dot is Visible, so this sheet is where the dot is proved or not proved.
+            Proves: ["UI-CAP-04", "UI-CAP-06", "UI-CAP-07"],
+            Requires: ["Shipped", "ACME-482913", "PR #88", "now", "yesterday", "45m", "3 times", "#release"],
+            // UI-CAP-07: the family dot. The tree check only counts an element that is Visible, so this name is present only when
+            // the dot is actually shown - which is the failure this exists for: the dot was in the tree and Collapsed because the
+            // chip was given its family after its one paint, and the sheet passed because it asserted words. Every chip on this
+            // sheet that carries a family carries the Delivery one, so one name covers the row of eight.
+            Expects: ["family Delivery"],
+            // UI-CAP-06: the chips wrap. Eight chips do not fit one row at the bar's inner width, so the second row is a band
+            // that must be drawn in - a box, not a named colour, so a font change cannot fail it. Measured off the capture at
+            // 2x: the band holds 19,166 pixels that are not its ground and 190 per mille pure white. A bar that stopped
+            // wrapping would leave the band empty, which is the failure this exists for.
+            FigureIn: [(0, 60, 620, 16, 8000, 600)]);
         yield return new Sheet("type-specimen", () => TypeSpecimen(), Rgba.FromHex("#F7F6FA"), 2);
-        yield return new Sheet("components-light", () => Components(), CadenceColor.Canvas.Value(false), 2);
-        yield return new Sheet("components-dark", () => Components(), CadenceColor.Canvas.Value(true), 2);
+        // UI-SET-13 rides on these two: the gallery's toggle row draws the design's switch, and every switch on a sheet is measured
+        // against the Mac's 38 by 22 by the harness itself, so the size is checked wherever a switch is drawn and not only here.
+        yield return new Sheet("components-light", () => Components(), CadenceColor.Canvas.Value(false), 2, Proves: ["UI-SET-13"]);
+        yield return new Sheet("components-dark", () => Components(), CadenceColor.Canvas.Value(true), 2, Proves: ["UI-SET-13"]);
         // The filter chip alone, in its three states: a sheet that fails here names the chip and nothing else.
         yield return new Sheet("components-filter-chip", () => FilterChips(), CadenceColor.Canvas.Value(false), 2);
         // The Log's filter bar split into its three parts. All five failing sheets carry the whole bar and the chip sheet
@@ -1052,6 +1333,31 @@ internal static class Sheets
             // name it is announced by - is unchanged; the name now points at the row that has one.
             Expects: ["Done: Write the migration note"],
             ExpectsPixels: [(8, 8, "#FF9A6B")]);
+        // The found card (UI-TODAY-17): what the collectors found, five rows and the way to the rest of them. No sheet drew it
+        // before this one, because the card only appears when the day carries entries and every Today sheet was given none, so
+        // the row had no evidence of any kind. The sixth entry is the one the card must leave out: it draws five rows and then
+        // "See everything", and a sheet that showed six would be a card that stopped counting.
+        yield return new Sheet(
+            "today-found",
+            () => TodayFor(Specimen(DayState.InRhythm, FoundEntries(), 0, withPlan: true)),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-TODAY-17"],
+            // The five rows the card draws, in the order they were found, with the ticket each one carries, and the way to the
+            // rest. The dot, the forty-point time column and the row's own height are layout a word cannot show: the row says
+            // which of its parts this sheet proves.
+            Requires:
+            [
+                "FOUND TODAY",
+                "Merged the retry budget for the capture path",
+                "Reviewed the ADR for the pipe",
+                "On call: paged twice, both resolved",
+                "Claude Code session on the migration",
+                "Wrote the migration note",
+                "ACME-482913",
+                "See everything",
+            ],
+            Forbids: ["Read the incident review"]);
         // The frame with Today in it: the toolbar and the section host, which is what the app opens on.
         // One picture, one name. There used to be a second sheet here, window-frame-inbox-none, drawn with a count of zero;
         // null and zero both draw no badge, so the two sheets were the same picture to within three pixels and the second
@@ -1062,8 +1368,10 @@ internal static class Sheets
             () => Frame(),
             CadenceColor.Canvas.Value(false),
             2,
-            Proves: ["UI-INBOX-05"],
-            Requires: ["Inbox"]);
+            Proves: ["UI-INBOX-05", "UI-WIN-02"],
+            // UI-WIN-02: the toolbar's five tabs by their own names, which WindowFrame builds from its Pages array, plus the
+            // Inbox button beside them. The frame registers every one of them, so a tab that stops being drawn fails the run.
+            Requires: ["Today", "Log", "Insights", "Recap", "Proof", "Inbox"]);
         // The Inbox control with its count, which is the Mac's tray symbol and badge. The number is a picture of a number, so
         // the sheet requires the announced name rather than hunting for a glyph.
         yield return new Sheet(
@@ -1078,6 +1386,9 @@ internal static class Sheets
         // state means a row moves on its own picture rather than on a sheet of all twenty-three at once.
         foreach (var state in Enum.GetValues<DayState>())
         {
+            // The first run is drawn once, below, under a literal name: a generated name cannot be read out of source, so a
+            // loop sheet cannot claim a row, and two names for one picture is what the duplicate rule fails.
+            if (state == DayState.FirstRun) continue;
             yield return new Sheet(
                 $"today-{Kebab(state.ToString())}", () => TodayFor(Specimen(state, [], state is DayState.Sealed or DayState.EditedAfterWrapUp ? 3 : 0, withPlan: HasPlan(state))),
                 CadenceColor.Canvas.Value(false), 2);
@@ -1097,8 +1408,10 @@ internal static class Sheets
             () => TodayFor(Specimen(DayState.InRhythm, [], 0, withPlan: true), width: 1000),
             CadenceColor.Canvas.Value(false),
             2,
-            Proves: ["UI-TODAY-15", "UI-TODAY-16"],
-            Requires: ["Table"]);
+            Proves: ["UI-TODAY-15", "UI-TODAY-16", "UI-TODAY-14"],
+            // UI-TODAY-14: the four cards by the names the specimen sends and TodayMetrics.Order lists. The specimen builds
+            // all four for any state that draws metrics, so a card that loses its name fails the run.
+            Requires: ["Table", "Delivery", "Reviews", "Day length", "Beyond the plan"]);
         yield return new Sheet(
             "today-earlier-day",
             () => TodayFor(Specimen(DayState.InRhythm, [], 0, withPlan: true), earlier: true),
@@ -1142,7 +1455,11 @@ internal static class Sheets
             // with "the mark at 738,290 is not drawn: 0 dark pixel(s) within 6, expected at least 40" and the same at 169,276 -
             // the band had moved 33 points down under the old numbers, so the check was reading empty canvas and was right to
             // fail. Each dot here is a 6 by 6 point blob of about 170 dark pixels, well above the floor of 40.
-            ExpectsMarks: [(741, 324, 6, 40), (157, 309, 6, 40)],
+            // Re-measured on run 51546203692's picture, which is the first that drew this page in the wide layout the 1,200 point
+            // sheet is built for: the band sits 85 points higher than it did when the page was drawn compact, so the second dot's
+            // mark moved from y 309 to y 224. The dot at 157,224 measures 70 dark pixels within six points, and the one at 741,324
+            // still measures 128, both well above the floor of 40.
+            ExpectsMarks: [(741, 324, 6, 40), (157, 224, 6, 40)],
             // The same page as today-yesterday-card with no last workday to wrap up: the card and its button are not drawn. Without
             // this, the pair of sheets would only prove that a card can be drawn, not that one is drawn when there is something to
             // wrap up and not otherwise.
@@ -1182,19 +1499,38 @@ internal static class Sheets
             CadenceColor.Canvas.Value(false),
             2,
             Contrast: true,
-            Proves: ["UI-A11Y-04"]);
+            Proves: ["UI-A11Y-04"],
+            // The band's own label and the day's headline, so a contrast sheet cannot pass with the chart missing: the row is
+            // about the chart under the stronger values, and the words are how the sheet says it is there.
+            Requires: ["Items logged per workday", WordsFor(DayState.InRhythm, 0).Headline]);
         // The three designed widths, measured rather than assumed: the captures are 2000x2280, 1520x2280 and 840x2280 at 2x, which is
         // 1000, 760 and 420 points wide, the widths asked for. The classification itself is TodayGeometry's and its boundaries are
         // pinned by SystemTests at 479, 480, 800, 801 and 1200.
         yield return new Sheet(
             "today-width-wide", () => TodayFor(Specimen(DayState.InRhythm, [], 0, withPlan: true), width: 1000),
-            CadenceColor.Canvas.Value(false), 2, Proves: ["UI-WIN-05"]);
+            // CORE-UI-087: three designed widths, and each sheet declares the one it must be drawn at, so a builder that used
+            // the wrong number fails the run instead of drawing a convincing page at the wrong size.
+            CadenceColor.Canvas.Value(false), 2, Proves: ["UI-WIN-05", "CORE-UI-087"], WidthIs: 1000,
+            // CORE-UI-087's reflow, measured on the tree rather than eyeballed: the plan card announces "PLAN" and the metrics
+            // card "TODAY", and at 1000 points the Mac puts the metrics to the right of the plan on the same rows.
+            Placed: [("PLAN", "TODAY", Relative.Beside)],
+            // The same words the compact sheet requires, so a layout that stopped keeping the day's own words at this width
+            // fails here rather than passing because only the narrowest page was checked.
+            Requires: [WordsFor(DayState.InRhythm, 0).Headline, WordsFor(DayState.InRhythm, 0).Sentence]);
         yield return new Sheet(
             "today-width-narrow", () => TodayFor(Specimen(DayState.InRhythm, [], 0, withPlan: true), width: 760),
-            CadenceColor.Canvas.Value(false), 2, Proves: ["UI-WIN-05"]);
+            CadenceColor.Canvas.Value(false), 2, Proves: ["UI-WIN-05", "CORE-UI-087"], WidthIs: 760,
+            // The same two areas at 760, where the Mac stacks them: the metrics card goes under the plan, on the same columns.
+            Placed: [("PLAN", "TODAY", Relative.Below)],
+            Requires: [WordsFor(DayState.InRhythm, 0).Headline, WordsFor(DayState.InRhythm, 0).Sentence]);
         yield return new Sheet(
             "today-width-compact", () => TodayFor(Specimen(DayState.InRhythm, [], 0, withPlan: true), width: 420),
-            CadenceColor.Canvas.Value(false), 2, Proves: ["CORE-UI-086", "UI-WIN-05"]);
+            CadenceColor.Canvas.Value(false), 2, Proves: ["CORE-UI-086", "UI-WIN-05", "CORE-UI-087"], WidthIs: 420,
+            // And at 420, the same stacking, so the narrowest page cannot pass with the metrics beside the plan.
+            Placed: [("PLAN", "TODAY", Relative.Below)],
+            // The compact page is the same day at 420 points, so the words that must survive the narrowest layout are the day's
+            // own: its headline and its sentence, read from the same words the specimen draws.
+            Requires: [WordsFor(DayState.InRhythm, 0).Headline, WordsFor(DayState.InRhythm, 0).Sentence]);
         // The hero with Tempo on it. No Today capture has ever drawn the figure, for two separate reasons: every one of them is
         // taken at 720 points, where the Mac hides Tempo on purpose (TodayGeometry.TempoFor), and the specimen carried no pose at
         // all, so there was nothing to draw even at a width that shows it. This sheet is 1000 points, the wide layout, and carries
@@ -1218,7 +1554,24 @@ internal static class Sheets
             // cent white. The thresholds sit between those two, and both numbers are in the comment because a threshold nobody can
             // check against a measurement is a number somebody made up.
             FigureIn: [(870, 64, 124, 172, 2000, 400)]);
-        yield return new Sheet("today-day-off", () => TodayFor(Specimen(DayState.Weekend, [], 3)), CadenceColor.Canvas.Value(false), 2);
+        // The day off's card is the Mac's WeekCard: the label, "You sealed", the numeral with its unit, and the line about
+        // days off. All four slots are words on the sheet, so the sheet can require them and the run fails if the card loses
+        // one - which is what happened when it drew a single sentence of its own instead.
+        yield return new Sheet(
+            "today-day-off", () => TodayFor(Specimen(DayState.Weekend, [], 3)), CadenceColor.Canvas.Value(false), 2,
+            Proves: ["UI-TODAY-19"],
+            Requires: ["You sealed", "of 4 workdays", "Days off are never counted against you"]);
+        // The hero's sentence box with two sentences of different lengths (UI-TODAY-05). The row says the Mac reserves two
+        // lines for the sentence; one sheet cannot show a reserved height rather than a fitted one, so this draws both and
+        // measures the two sentence blocks in the drawn tree, failing unless they are the same height.
+        yield return new Sheet(
+            "today-sentence-two-lengths",
+            TodaySentenceLengths,
+            CadenceColor.Canvas.Value(false),
+            1,
+            Proves: ["UI-TODAY-05"],
+            Requires: [SentenceShort, SentenceLong]);
+
         // Today's log field with a line in it: the same two chips the panel draws, from the same control, plus the Log button the Mac
         // puts at the end of that row. This is the sheet UI-TODAY-18 was missing.
         yield return new Sheet("today-log-typed", () => TodayFor(Specimen(DayState.InRhythm, [], 0, withPlan: true), typed: LogLine),
@@ -1278,6 +1631,9 @@ internal static class Sheets
         foreach (var state in Enum.GetValues<Cadence.Contracts.DayState>())
         {
             if (state == Cadence.Contracts.DayState.StoreProblem) continue;
+            // The first run is drawn below under a literal name, so it can claim UI-TODAY-24: a generated name cannot be read
+            // out of source, and a claim that cannot be read is a claim the gate cannot check.
+            if (state == Cadence.Contracts.DayState.FirstRun) continue;
             // A state's sheet claims the ledger row that describes it, where one exists. Until now none of these claimed
             // anything, because the name is generated and a generated name cannot be read out of source: a row proven by one
             // of these pictures was DONE on a read picture that nothing tied back to it. Weekend is the first, read on run
@@ -1294,6 +1650,16 @@ internal static class Sheets
                     _ => null,
                 });
         }
+        // The first run, under its own literal name so it can claim its row. There used to be three sheets for this one
+        // picture - today-state-first-run from the loop, today-setup-placeholder beside it, and a sweep copy - all identical to
+        // the pixel, which the duplicate rule caught on run 51506177512. One state, one picture, one name.
+        yield return new Sheet(
+            "today-first-run",
+            () => TodayFor(Specimen(Cadence.Contracts.DayState.FirstRun, [], 0, withPlan: false)),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-TODAY-24"],
+            Requires: ["Cadence could not start setup."]);
         // The section head: the label and the search field on the first line, the page's title on the second
         // (LogParts.swift:57-80).
         yield return new Sheet(
@@ -1301,8 +1667,11 @@ internal static class Sheets
             () => Log(),
             CadenceColor.Canvas.Value(false),
             2,
-            Proves: ["UI-LOG-01", "UI-LOG-02"],
-            Requires: ["Everything, in order.", "LOG"]);
+            Proves: ["UI-LOG-01", "UI-LOG-02", "CORE-UI-088"],
+            Requires: ["Everything, in order.", "LOG"],
+            // CORE-UI-088: day groups run newest first. Read off log-entries.png: Fri 30 Oct is above Thu 29 Oct. A picture
+            // cannot prove this - the two headings are the same colour and either order draws - so it is asserted on the tree.
+            OrderedWords: [("Fri 30 Oct", "Thu 29 Oct")]);
         // The Log with discreet mode on: rows are their place in the day and no ticket key is drawn (LogView.swift:339-376).
         yield return new Sheet(
             "log-entries-discreet",
@@ -1326,7 +1695,16 @@ internal static class Sheets
             Proves: ["UI-LOG-10"],
             Requires: ["Nothing matches"]);
         // An entry logged after its day was wrapped: the mark beside its title.
-        yield return new Sheet("log-after-wrap-up", () => Log(withLate: true), CadenceColor.Canvas.Value(false), 2);
+        // The late entry's own badge (CORE-UI-093). LogView draws the words "After wrap-up" on the row and adds them to what the row
+        // announces; the sheet drew the page for a month without asserting either, so the row had no evidence at all. This requires
+        // the words, which is the mark a person reads.
+        yield return new Sheet(
+            "log-after-wrap-up",
+            () => Log(withLate: true),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["CORE-UI-093"],
+            Requires: ["After wrap-up"]);
         // An entry opened: the detail beside the list, with its versions and the actor that made each.
         // The detail with its links: each one with a Remove named for what it removes, and the way to add one. The row is a
         // write that already existed (entry.update carries a links array), so the sheet is the whole proof of the control.
@@ -1468,17 +1846,6 @@ internal static class Sheets
             Proves: ["UI-LOG-08"],
             Requires: ["Done"]);
 
-        // The first-run placeholder: the card the Mac draws when setup cannot be shown, on the day that has no plan yet. Its own
-        // name, because the loop above already draws a sheet called today-first-run for the state, and two sheets with one name
-        // is one picture lost - the guard that exists because that happened.
-        yield return new Sheet(
-            "today-setup-placeholder",
-            () => TodayFor(Specimen(DayState.FirstRun, [], 0, withPlan: false)),
-            CadenceColor.Canvas.Value(false),
-            2,
-            Proves: ["UI-TODAY-24"],
-            Requires: ["Cadence could not start setup."]);
-
         // The Inbox *section*, built the way the app builds it and fed by a bridge that answers, so the read path above the
         // view is the one under test: the count line, the footnote, and the notice on a refusal. The switch is named on the
         // sheet, because a slow read and a failed read must not look like the same picture.
@@ -1616,6 +1983,31 @@ internal static class Sheets
                 "Discreet mode",
                 "Ctrl+Alt+D",
             ]);
+        // The recorder itself, which no sheet had drawn: UI-SET-12's third part is a control that changes what it says while
+        // it listens, and only a sheet can show both states at once. The two are the Capture pane's own control, built the way
+        // the pane builds it, and the second is started the way a press starts it.
+        yield return new Sheet(
+            "settings-hotkey-recorder",
+            () => HotkeyRecorderSheet(),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-SET-12"],
+            // What the control draws, read off settings-hotkey-recorder.png after run 51533658714 drew it: the idle chip says its
+            // chord, and the listening one says "Type a shortcut" instead. The titles are not drawn - they are what the control
+            // announces - so they are asserted as names, which is the same fact a screen reader gets. The first attempt required
+            // "Capture hotkey" as a word and failed correctly: nothing draws it.
+            Requires: ["Ctrl+Alt+L", "Type a shortcut"],
+            Expects: ["Capture hotkey shortcut", "Quick note shortcut"]);
+        // The refusal a person reads when they record a shortcut another action already holds. The words are the rule's own -
+        // Hotkeys.Set asked with a chord Capture already has - and the row is the one the Capture pane inserts, in the same
+        // place, so the sheet shows the pane's answer rather than a sentence written here.
+        yield return new Sheet(
+            "settings-hotkey-refused",
+            () => SettingsPane("Capture", CaptureRowsWithRefusal(), height: 620),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-SET-12"],
+            Requires: ["Ctrl+Alt+L is already used by Capture."]);
         // Read off settings-sources.png on run 51236931415: the rule at the top, a source waiting for approval with its exact
         // command, and a source that has synced with its own words.
         yield return new Sheet(
@@ -1637,7 +2029,15 @@ internal static class Sheets
                 "Details",
             ]);
         yield return new Sheet("settings-tickets", () => SettingsPane("Tickets", TicketRows()), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["UI-SET-08"]);
+            Proves: ["UI-SET-08"],
+            // The pane's own words, taken from the constants the pane builds its rows with, so the sheet cannot pass with the
+            // three rules missing.
+            Requires:
+            [
+                Cadence.DesignSystem.Settings.TicketPane.PatternTitle,
+                Cadence.DesignSystem.Settings.TicketPane.SelfInitiatedTitle,
+                Cadence.DesignSystem.Settings.TicketPane.WindowTitle,
+            ]);
         // Read off settings-privacy.png on run 51236931415: what is private, what presence keeps, and the one line that says
         // why a notification cannot leak anything.
         yield return new Sheet(
@@ -1685,10 +2085,26 @@ internal static class Sheets
                 "Back up now",
                 "Show folder",
                 "Restore",
+                "Export data",
+                "Delete all data",
                 "Quitting never deletes anything, and uninstalling leaves your data in place.",
             ]);
         // Read off settings-about.png on run 51236931415: the version, the three facts about what leaves the app, and the font's
         // licence.
+        // F-098's switch, in the pane where settings live.
+        yield return new Sheet(
+            "settings-about-update",
+            () => SettingsPane("About", AboutUpdateRows()),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["CORE-UI-132"],
+            Requires:
+            [
+                "About",
+                "Update",
+                "v0.2.0 is available: https://github.com/Lakinstinct/Cadence-winV2/releases/tag/v0.2.0",
+                "One request a day, to this app's own release page, and only because you turned the update check on. Nothing is downloaded or installed.",
+            ]);
         yield return new Sheet(
             "settings-about",
             () => SettingsPane("About", AboutRows()),
@@ -1717,7 +2133,20 @@ internal static class Sheets
             () => SourceSheet(),
             CadenceColor.Canvas.Value(false),
             2,
-            Proves: ["CORE-UI-127"]);
+            Proves: ["CORE-UI-127"],
+            // UI-SET-12's source half: the words the sheet draws, read off settings-source-sheet.png - the question, the
+            // promise that it runs only after approval, the command, the one variable it reads, and both buttons. The row's
+            // other two parts are the restore sheet (CORE-UI-131, which asserts its own) and the hotkey recorder, which no
+            // sheet draws at all.
+            Requires:
+            [
+                "Approve GitHub?",
+                "It runs only after you approve",
+                "gh pr list --author @me",
+                "Reads one variable: GH_TOKEN",
+                "Cancel",
+                "Approve this command",
+            ]);
         // The restore sheet, claimed on its own picture: read on run 51236931415 and drawing "Restore from a backup", the Mac's
         // sentence, three dated backups each with Show in folder, the folder they sit in, and Done (CORE-UI-131).
         yield return new Sheet(
@@ -1736,6 +2165,25 @@ internal static class Sheets
                 "Restoring never overwrites your log. Cadence cannot restore from inside the app yet, so your backups stay as they are.",
                 "Show in folder",
                 "Done",
+            ]);
+        // F-064's question, claimed on its own picture: the folder, what is in it, what happens after, and the safe answer
+        // emphasised. The behaviour behind the buttons is asserted elsewhere - the core's own bridge harness empties a store and
+        // finds the file that records setup gone, and DataPaneTests maps each label back to its action - because a sheet can
+        // show that the question is asked and cannot show that the answer was carried out.
+        yield return new Sheet(
+            "settings-data-delete",
+            () => DeleteAllSheet(),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["CORE-UI-130", "UI-SET-10"],
+            Requires:
+            [
+                "Delete all data?",
+                "Your log, its 3 backups and its settings will be deleted. This cannot be undone.",
+                "C:/Users/you/AppData/Local/Cadence",
+                "Cadence goes back to first run, as it was the first time you opened it.",
+                "Cancel",
+                "Delete everything",
             ]);
         // The two settings sheets with the effects setting forced on. Both are an 820-wide view with the 540-wide sheet
         // centred in it, so 410 is the sheet's own centre and, at half the padding, a point in its top band.
@@ -1774,8 +2222,24 @@ internal static class Sheets
             ]);
         // The issue banner: a write that did not land, with the text still copyable and one way to put it away. Two sheets,
         // because the banner has two shapes - with the text to copy and without it.
-        yield return new Sheet("window-issue-banner", () => IssueBanner(), CadenceColor.Canvas.Value(false), 2);
-        yield return new Sheet("window-issue-banner-no-text", () => IssueBanner(canCopy: false), CadenceColor.Canvas.Value(false), 2);
+        // UI-WIN-07: the banner's two buttons, by the words each one carries. The sheet builds IssueBanner itself, so both
+        // labels are drawn unconditionally when there is text to copy, and the no-text shape draws only the one that puts it
+        // away - which the second sheet forbids rather than leaves unmentioned.
+        yield return new Sheet(
+            "window-issue-banner",
+            () => IssueBanner(),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-WIN-07"],
+            Requires: ["Copy my text", "Dismiss"]);
+        yield return new Sheet(
+            "window-issue-banner-no-text",
+            () => IssueBanner(canCopy: false),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-WIN-07"],
+            Requires: ["Dismiss"],
+            Forbids: ["Copy my text"]);
         // The floating capture bar, with a line the core's parser would have chipped: the one surface that is a window rather
         // than a section, so a capture is the only way to judge it without a desktop.
         yield return new Sheet(
@@ -1786,8 +2250,34 @@ internal static class Sheets
             // The three chips, by the whole name each one carries - the chip's visible words, not its label alone, which is what
             // a screen reader announces. These are exact: the check compares names, not substrings, so "Shipped" alone would
             // never match "kind Shipped" and the sheet would fail while the picture was right.
-            Expects: ["kind Shipped", "ticket ACME-482913 assigned", "duration 45m", "time now"],
-            Proves: ["CORE-UI-043", "UI-CAP-03"]);
+            // UI-CAP-03's two halves that a word and a band can carry: the Return key cap is on the line row with the label a reader
+            // hears (the Mac's CaptureKeyHint, accessibilityLabel "Return saves", CaptureBarView.swift:313-325), and the app's face is
+            // drawn in the 26-point slot beside it. "Return saves" is an exact name, so a bar without the cap fails this sheet.
+            Expects: ["kind Shipped", "ticket ACME-482913 assigned", "duration 45m", "time now", "family Delivery", "Return saves"],
+            // UI-CAP-03's icon: the slot is the line row's first column, 26 points wide and as tall as the row, so this band is that
+            // column and nothing else - the field's words start eight points to its right and cannot pass it. The numbers are the
+            // geometry, not a measurement: 26 by 26 points at the sheet's 2x is 2,704 pixels, and the tile's rounded corners and its
+            // own light pixels leave well over 1,500 of them that are neither the card's ground nor white. An empty slot draws none of
+            // them and fails. The first capture after this was written is where the drawn count gets read and the number tightened.
+            FigureIn: [(16, 16, 26, 44, 1500, 800)],
+            // UI-CAP-01: the bar's rounded corner, measured off capture-bar.png. The sheet is the bar itself, 1240x240 at 2x,
+            // so both top corners are canvas while the ground eight pixels down the middle is the card. The width is not a pixel
+            // check: the bar fills the sheet, so 1240 at 2x is 620 logical is what the run's own capture line reports.
+            // Points are strictly inside the sheet, and the colours are six digits: an eight digit hex with alpha never matches.
+            // Logical points: the checker multiplies by the sheet's scale before sampling, so a 2x capture's pixel
+            // coordinates are these doubled. At 2x, (1,1) is pixel (2,2), (619,1) is (1238,2) and (310,4) is (620,8).
+            ExpectsPixels:
+            [
+                (1, 1, "#F2F1F7"),
+                (619, 1, "#F2F1F7"),
+                (310, 4, "#FFFFFF"),
+            ],
+            // UI-CAP-11: the hint under the field, in the Mac's own words (CaptureAdapter.swift:52). The row is the half a person
+            // reads on screen; what the words promise - Tab moving between chips, a click changing one - belongs to UI-CAP-13 and
+            // UI-CAP-05 and is not claimed here. Requires matches text anywhere in the tree, so this says the words are drawn;
+            // the picture is what shows them under the field, and nothing in the tree says where they sit.
+            Requires: [Cadence.DesignSystem.Capture.CaptureBar.Hint],
+            Proves: ["CORE-UI-043", "UI-CAP-03", "UI-CAP-11", "UI-CAP-01"]);
         // The bar before anything is typed: the empty line's own message, which is the one state with no chips on it.
         yield return new Sheet(
             "capture-bar-empty",
@@ -1795,14 +2285,63 @@ internal static class Sheets
             CadenceColor.Canvas.Value(false),
             2,
             Proves: ["CORE-UI-042"]);
-        // The bar just after an empty line's Enter: the message it says instead of saving, which is UI-CAP-08's other half.
+        // The bar just after an empty line's Enter: the message it says instead of saving, which is UI-CAP-08's other half,
+        // and now named on the sheet rather than only in the row's prose.
         // Nothing is substituted - the view runs the same refusal the keypress runs.
         yield return new Sheet(
             "capture-bar-empty-save",
             () => CaptureBar(text: null, refused: true),
             CadenceColor.Canvas.Value(false),
             2,
+            Proves: ["UI-CAP-08"],
             Requires: ["Write a few words first, and I will work out the rest"]);
+        // A save that did not land (UI-CAP-09): the reason takes the line under the field, the words stay where they were, and
+        // the bar does not close. A sheet cannot press Enter, so the builder asks for the same save the key makes and throws
+        // if the field lost its words or the bar closed - the two things a still would have to be trusted about otherwise.
+        yield return new Sheet(
+            "capture-bar-save-failure",
+            () => CaptureBar(saveFailure: "The store is busy."),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-CAP-09"],
+            Requires: ["The store is busy."]);
+
+        // The bar's own field with a line longer than it can show, unfocused (UI-CAP-03). Same rule as the panel's field and
+        // the same Mac reference: the line ends in an ellipsis while the field is idle. The builder throws unless the trimmed
+        // line is the one showing.
+        yield return new Sheet(
+            "capture-bar-long-line",
+            CaptureBarLongLine,
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-CAP-03"],
+            Requires: [LongLine]);
+
+        // A log field with more words than it can show, unfocused (UI-PANEL-16). The Mac's field truncates at the tail with an
+        // ellipsis when it is not being edited (CaptureBarView.swift:390-393); a WinUI text box clips instead, which cut the
+        // panel's own line to "Review the retry budge". The picture is for a person to read, and the builder throws unless the
+        // trimmed line is the one showing, which is the half a tree cannot see.
+        yield return new Sheet(
+            "panel-log-long-line",
+            LogFieldLongLine,
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-PANEL-16"],
+            Requires: [LongLine]);
+
+        // The up arrow's recall (UI-CAP-12): the field carries the last line logged today and says it is editing, and saving
+        // replaces that line rather than adding a second one. A sheet cannot press a key, so the builder asks for the recall
+        // and then the save, and throws if either half of the rule did not happen.
+        yield return new Sheet(
+            "capture-bar-recall",
+            // An empty field, because up belongs to the caret when there are words: CaptureBar.Recall refuses a line when the
+            // field already holds one, which is why this sheet brought nothing back on run 51506177512.
+            () => CaptureBar(text: null, recalled: true),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["UI-CAP-12"],
+            Requires: [Cadence.DesignSystem.Capture.CaptureBar.EditingHint]);
+
         // The quick-note shortcut's bar: the kind starts as a note rather than being read from the words.
         yield return new Sheet(
             "capture-bar-note",
@@ -1832,13 +2371,22 @@ internal static class Sheets
             () => FirstRun(FirstRunStep.Welcome),
             CadenceColor.Canvas.Value(false),
             2,
-            Proves: ["UI-FR-01", "UI-FR-03", "UI-FR-04", "UI-FR-06", "CORE-UI-134"],
+            Proves: ["UI-FR-01", "UI-FR-03", "UI-FR-04", "UI-FR-06", "UI-FR-02", "CORE-UI-134"],
             Requires:
             [
                 "Hello. I keep time for your work.",
                 "Your log stays on this PC.",
                 "runs only a command you approve",
                 "Get started",
+            ],
+            // UI-FR-02: art and text share the width five to seven. Measured off first-run-welcome.png: at 2x the lavender art
+            // ends at pixel 633 and the white text panel starts at 634, which is 5/12 of 1520 to within a pixel. The pair
+            // pins the boundary, so a split that drifted fails the run. The row's other half, a minimum step height of 56,
+            // is a layout rule no sheet can measure.
+            ExpectsPixels:
+            [
+                (316, 280, "#D9CCFF"),
+                (317, 280, "#FFFFFF"),
             ]);
         // Read off first-run-your-data.png on the same run: where the log lives, that it is optional, and the drive's own fact.
         yield return new Sheet(
@@ -1937,27 +2485,57 @@ internal static class Sheets
             2,
             Proves: ["CORE-UI-098"],
             Requires: ["YOUR PATTERNS", "5", "of 15 workdays", "Trends appear after three weeks, because two points are not a pattern.", "Until then, here is what is already true."]);
+        // The page as it opens: the range segments, and the chapters under them. It asserted nothing of its own until CORE-UI-108
+        // came to it - a sheet that draws a whole page and requires no words is a sheet that only has to be non-blank.
         yield return new Sheet("insights-chapters", () => Insights(), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["UI-INSIGHT-01"]);
+            Proves: ["UI-INSIGHT-01", "CORE-UI-108", "UI-INSIGHT-13"],
+            // The three segments in the Mac's own order, from the design system's own labels rather than retyped here, and the twin
+            // link every chapter with a picture carries while its picture is up.
+            Requires:
+            [
+                .. Cadence.DesignSystem.Insights.InsightsRanges.All.Select(range => Cadence.DesignSystem.Insights.InsightsRanges.Title(range)),
+                "Show table",
+            ],
+            // UI-INSIGHT-13's voice half: each chart is one named element whose name is the sentence the core sent with its figures, so a
+            // screen reader reads the chart rather than announcing an image. The name is asserted as a control name, not as words on the
+            // sheet, because that is what it is.
+            Expects: ["Share of plan done by week."]);
+        // The same page with every picture put away: each chapter shows its table and the capsule says Show chart, which is the other
+        // half of the twin. Without this sheet the label's second word would be a claim about code rather than a picture.
+        yield return new Sheet("insights-chapter-tables", () => Insights(tables: true), CadenceColor.Canvas.Value(false), 2,
+            Proves: ["UI-INSIGHT-13"],
+            Requires: ["Show chart"],
+            // The picture must be gone, not merely hidden behind the table: the label is the same either way, so the absence is what
+            // says the switch happened.
+            Forbids: ["Show table"]);
         // One sheet per picture, so each chart can be judged on its own and its parity row can move by itself.
         yield return new Sheet("insights-plan-weeks", () => Insights(ChartKind.PlanWeeks), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-099", "CORE-UI-109"]);
+            Proves: ["CORE-UI-099", "CORE-UI-109"],
+            Requires: ChapterWords(ChartKind.PlanWeeks));
         yield return new Sheet("insights-streak-road", () => Insights(ChartKind.StreakRoad), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-100", "CORE-UI-109"]);
+            Proves: ["CORE-UI-100", "CORE-UI-109"],
+            Requires: ChapterWords(ChartKind.StreakRoad));
         yield return new Sheet("insights-consistency-calendar", () => Insights(ChartKind.ConsistencyCalendar), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-101", "CORE-UI-109"]);
+            Proves: ["CORE-UI-101", "CORE-UI-109"],
+            Requires: ChapterWords(ChartKind.ConsistencyCalendar));
         yield return new Sheet("insights-split-bar", () => Insights(ChartKind.SplitBar), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-102", "CORE-UI-109"]);
+            Proves: ["CORE-UI-102", "CORE-UI-109"],
+            Requires: ChapterWords(ChartKind.SplitBar));
         yield return new Sheet("insights-week-bars", () => Insights(ChartKind.WeekBars), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-103", "CORE-UI-109"]);
+            Proves: ["CORE-UI-103", "CORE-UI-109"],
+            Requires: ChapterWords(ChartKind.WeekBars));
         yield return new Sheet("insights-strata", () => Insights(ChartKind.Strata), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-104", "CORE-UI-109"]);
+            Proves: ["CORE-UI-104", "CORE-UI-109"],
+            Requires: ChapterWords(ChartKind.Strata));
         yield return new Sheet("insights-slip-reasons", () => Insights(ChartKind.SlipReasons), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-105", "CORE-UI-109"]);
+            Proves: ["CORE-UI-105", "CORE-UI-109"],
+            Requires: ChapterWords(ChartKind.SlipReasons));
         yield return new Sheet("insights-day-shape", () => Insights(ChartKind.DayShape), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-106", "CORE-UI-109"]);
+            Proves: ["CORE-UI-106", "CORE-UI-109"],
+            Requires: ChapterWords(ChartKind.DayShape));
         yield return new Sheet("insights-count-tiles", () => Insights(ChartKind.CountTiles), CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-107", "CORE-UI-109"]);
+            Proves: ["CORE-UI-107", "CORE-UI-109"],
+            Requires: ChapterWords(ChartKind.CountTiles));
         // The streak chapter with the setting that hides it: the chapter is gone rather than drawn at zero, and the other
         // eight are still there, which is what UI-INSIGHT-17 claims (InsightsView.swift:39-52, 82-85).
         yield return new Sheet(
@@ -2047,7 +2625,9 @@ internal static class Sheets
             // carried tasks with their count, the log field with its shortcut, the day's one action ("Plan your day") and the
             // footer. The row used to add "Enjoy the day" with "Working after all" to this list; that pair belongs to the day-off
             // panel (PanelContent.swift:132), which is panel-day-off's picture, not this one's.
-            Proves: ["CORE-UI-030", "UI-PANEL-14"]);
+            Proves: ["CORE-UI-030", "UI-PANEL-14", "UI-PANEL-18"],
+            // UI-PANEL-18: the day's one action, by the words the panel builds it from (PanelContent.PlanDay).
+            Requires: ["Plan your day"]);
         yield return new Sheet(
             "panel-yesterday-open", () => Panel(
                 DayState.YesterdayOpen,
@@ -2065,7 +2645,11 @@ internal static class Sheets
                 items: 8,
                 startedAt: "09:41"),
             CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-032", "CORE-UI-040", "UI-PANEL-06"],
+            Proves: ["CORE-UI-032", "CORE-UI-040", "UI-PANEL-06", "UI-PANEL-12", "UI-PANEL-01"],
+            // UI-PANEL-12: a done row is dimmer than an open one. The two areas are the first done row's line and the first open
+            // row's line on this sheet, and the measure is each area's ink - the mean of its darkest tenth - so the shared ground
+            // cancels. Measured on the capture at 2x: the done row's ink is 134.8 against the open row's 105.9.
+            DimmerThan: [(67, 133, 280, 20, 67, 253, 280, 20, 12)],
             // Read off panel-in-rhythm.png on run 51236931415: the tick that is still waiting for its four seconds, the count
             // that says so, and the one action that takes it back.
             Requires:
@@ -2081,6 +2665,21 @@ internal static class Sheets
                 "Insights",
                 "Recap",
                 "Day off",
+            ],
+            // UI-PANEL-01: the panel's 340 width and its rounded corner, measured off panel-in-rhythm.png rather than described.
+            // The sheet is the panel plus the host's 24 padding, so at 2x the panel runs x48..x727 with the canvas either side,
+            // and its top-left corner at (48,48) is canvas because the corner is round - a square corner would be panel there.
+            // The shadow is still not asserted by anything.
+            // Logical points, as above: the panel is 340 wide at x24..x363, its corner starts at (24,24), and the middle of a
+            // 527 high sheet is y263. At 2x those are pixels 48..727 across, which is what the capture measures.
+            ExpectsPixels:
+            [
+                (23, 263, "#F2F1F7"),
+                (24, 263, "#FFFFFF"),
+                (363, 263, "#FFFFFF"),
+                (364, 263, "#F2F1F7"),
+                (24, 24, "#F2F1F7"),
+                (48, 24, "#FFFFFF"),
             ]);
         yield return new Sheet(
             "panel-wrap-up-due", () => Panel(
@@ -2089,7 +2688,9 @@ internal static class Sheets
                 items: 9,
                 startedAt: "09:41"),
             CadenceColor.Canvas.Value(false), 2,
-            Proves: ["CORE-UI-033"]);
+            Proves: ["CORE-UI-033", "UI-PANEL-18"],
+            // UI-PANEL-18: wrap-up due, with the count the panel puts in the button.
+            Requires: ["Wrap up"]);
         // A11Y-05: glass becomes the solid panel colour. The two sheets are the same panel at the same state, one built with the
         // setting off and one with it on, and each states the colour its card is drawn in at a point inside the card's own ground.
         // That is the requirement measured rather than described: if the flag reached nothing, the second sheet asserts the panel
@@ -2364,12 +2965,40 @@ internal static class Sheets
         // CORE-UI-115's claim is checked rather than inferred from a picture of one range.
         yield return new Sheet(
             "recap-story-ranges",
-            () => RecapStoryRanges(),
+            () => RecapStoryForRanges(),
             CadenceColor.Canvas.Value(false),
             1,
             Proves: ["CORE-UI-115"],
-            Requires: ["OCTOBER", "THIS CYCLE", "SINCE YOUR LAST 1:1", "The week you planned, told back."]);
-        yield return new Sheet("recap-story", () => RecapStory(), CadenceColor.Canvas.Value(false), 2);
+            // The words required are the captions the sheet itself draws, taken from the same array the drawing reads, so a
+            // caption cannot change without the requirement changing with it. The first version of this sheet required the
+            // recap's own uppercase name ("OCTOBER"), which the story frame does not draw: the frame draws the sentence-case
+            // caption, so run 51469135324 failed a sheet that was drawing exactly what it should.
+            Requires: [
+                RecapStoryRanges.Month, RecapStoryRanges.Cycle, RecapStoryRanges.OneOnOne,
+                "The week you planned, told back."]);
+        // Frame 1, the first page of the story. It used to assert nothing at all: CORE-UI-110 was DONE on a picture somebody
+        // read, and a frame that lost its headline tomorrow would still pass.
+        //
+        // It does not carry the tiles band its siblings carry, and this is not an omission. Read on the capture from run
+        // 51514111968: frame 1 is the opening page - the pager's five dashes with the first one filled, "Week 44", Close, the
+        // Tempo figure, the headline, the sentence, "Copy as text" and "Next". There is no tiles grid on it and no "Back",
+        // because it is the first frame. The guard that was put here first asked for both and failed the sheet on run
+        // 51521006292 with "nothing is drawn in the figure's area" and "the sheet should say Back and does not" - the check
+        // was wrong, not the frame. What it asserts now is what it draws.
+        yield return new Sheet(
+            "recap-story",
+            () => RecapStory(),
+            CadenceColor.Canvas.Value(false),
+            2,
+            Proves: ["CORE-UI-110"],
+            Requires:
+            [
+                "Week 44",
+                "The week you planned, told back.",
+                "Four of five workdays, and the plan held its shape.",
+                "Copy as text",
+                "Next",
+            ]);
         // The five frames from the core's own payload, drawn one under another. This is the sheet CORE-UI-110 to 114 are
         // proven by: the other story sheets build their frames here, and a row that says "from the core's own frames" cannot
         // be proven by a frame this file invented. The band under each frame that carries tiles is asked for 10,000 drawn
@@ -2608,6 +3237,26 @@ internal static class Sheets
     }
 
     /// <summary>
+    /// Six entries for the found card (UI-TODAY-17): the five the card draws and a sixth it must leave for the whole list, with a
+    /// ticket on the first so the row's ticket chip has something to carry. The sixth is the assertion: a card that drew every
+    /// entry it was given would be a card that stopped counting at five and never said there was more.
+    /// </summary>
+    private static List<EntryDto> FoundEntries()
+    {
+        var day = new DateOnly(2026, 10, 30);
+        return
+        [
+            Entry("01JA0000000000000000000021", day, EntryKind.PrMerged, Family.Delivery, "Merged the retry budget for the capture path", new DateTimeOffset(2026, 10, 30, 14, 2, 0, TimeSpan.FromHours(5.5)))
+                with { Ticket = new TicketDto("ACME-482913", true) },
+            Entry("01JA0000000000000000000022", day, EntryKind.ReviewGiven, Family.Review, "Reviewed the ADR for the pipe", new DateTimeOffset(2026, 10, 30, 11, 40, 0, TimeSpan.FromHours(5.5))),
+            Entry("01JA0000000000000000000023", day, EntryKind.IncidentHandled, Family.Ownership, "On call: paged twice, both resolved", new DateTimeOffset(2026, 10, 30, 9, 15, 0, TimeSpan.FromHours(5.5))),
+            Entry("01JA0000000000000000000024", day, EntryKind.GenaiSession, Family.Ai, "Claude Code session on the migration", new DateTimeOffset(2026, 10, 30, 16, 15, 0, TimeSpan.FromHours(5.5))),
+            Entry("01JA0000000000000000000025", day, EntryKind.WorkDone, Family.Delivery, "Wrote the migration note", new DateTimeOffset(2026, 10, 30, 17, 5, 0, TimeSpan.FromHours(5.5))),
+            Entry("01JA0000000000000000000026", day, EntryKind.ReviewGiven, Family.Review, "Read the incident review", new DateTimeOffset(2026, 10, 30, 18, 30, 0, TimeSpan.FromHours(5.5))),
+        ];
+    }
+
+    /// <summary>
     /// The Log's filter bar with only the parts asked for, in the same arrangement the Log uses: a ScrollViewer with
     /// horizontal scrolling disabled around a StackPanel. Three sheets off this name the control that throws.
     /// </summary>
@@ -2790,6 +3439,45 @@ internal static class Sheets
     private static IReadOnlyList<SettingsRow> CaptureRows() =>
         CapturePane.Rows(HotkeyRows.From("Ctrl+Alt+L", "Ctrl+Alt+N", "Ctrl+Alt+D"));
 
+    /// <summary>
+    /// The shortcut recorder in both of its states: idle, showing the shortcut, and listening, which says "Type a shortcut"
+    /// instead of the chord. The control is the Capture pane's own, so what the sheet draws is what the pane draws.
+    /// </summary>
+    private static FrameworkElement HotkeyRecorderSheet()
+    {
+        var idle = new HotkeyRecorder(HotkeyAction.Capture, "Capture hotkey", "Ctrl+Alt+L", _ => { });
+        var listening = new HotkeyRecorder(HotkeyAction.QuickNote, "Quick note", "Ctrl+Alt+N", _ => { });
+        listening.Start();
+        var column = new StackPanel { Orientation = Orientation.Vertical, Spacing = CadenceSpace.S16 };
+        column.Children.Add(idle);
+        column.Children.Add(listening);
+        return new Border
+        {
+            Width = 520,
+            Background = CadenceTheme.Current.Brush(CadenceColor.Card),
+            Padding = new Thickness(CadenceSpace.S24),
+            Child = column,
+        };
+    }
+
+    /// <summary>
+    /// The Capture pane's rows with the refusal the pane puts above the shortcut it is about. The chord is the one Capture
+    /// already holds, so Hotkeys.Set is the thing that decides there is a clash and the thing that writes the sentence.
+    /// </summary>
+    private static IReadOnlyList<SettingsRow> CaptureRowsWithRefusal()
+    {
+        var held = HotkeyRows.From("Ctrl+Alt+L", "Ctrl+Alt+N", "Ctrl+Alt+D");
+        List<SettingsRow> rows = [.. CapturePane.Rows(held)];
+        var taken = Hotkeys.Set(
+            held.Select(row => row.Binding).ToList(),
+            HotkeyRows.Chord(HotkeyAction.QuickNote, 0x4C, Cadence.Platform.Hotkeys.Control | Cadence.Platform.Hotkeys.Alt));
+        // Index 3 is where SettingsSection puts it: after the three shortcuts and before the pane's two stated rows. If the rule
+        // ever stops refusing this chord the row is missing and the sheet fails on the words it must carry, which is the loud
+        // version of the same fault.
+        if (!taken.Accepted && taken.Clash is { } clash) rows.Insert(3, new SettingsStatusRow("hotkey", clash, false));
+        return rows;
+    }
+
     private static IReadOnlyList<SettingsRow> SourceRows() =>
         SourcePane.Rows(
             [
@@ -2818,14 +3506,24 @@ internal static class Sheets
     private static IReadOnlyList<SettingsRow> DataRows() => DataPane.Rows(StoreSpecimen(), new DateOnly(2026, 12, 22));
 
     private static IReadOnlyList<SettingsRow> AboutRows() =>
+        AboutPane.Rows(PrivacySpecimen(), "Cadence 0.1.0");
+
+    private static PrivacyFactsDto PrivacySpecimen() =>
+        new(
+            "None. Cadence makes no network calls.",
+            "None approved.",
+            true,
+            "Running in an AppContainer without the internet capability.",
+            "Geist Mono, SIL OFL 1.1");
+
+    /// <summary>
+    /// The About pane with the update check on and a release waiting. F-098's two halves are one claim, so the sheet that shows the network
+    /// line saying "none" and the sheet that shows it saying "one request a day" have to exist together.
+    /// </summary>
+    private static IReadOnlyList<SettingsRow> AboutUpdateRows() =>
         AboutPane.Rows(
-            new PrivacyFactsDto(
-                "None. Cadence makes no network calls.",
-                "None approved.",
-                true,
-                "Running in an AppContainer without the internet capability.",
-                "Geist Mono, SIL OFL 1.1"),
-            "Cadence 0.1.0");
+            PrivacySpecimen(), "Cadence 0.1.0", updateCheckOn: true, availableTag: "v0.2.0",
+            availablePage: "https://github.com/Lakinstinct/Cadence-winV2/releases/tag/v0.2.0");
 
     /// <summary>A store with three backups, so the newest one, the size and the restore list all have something to draw.</summary>
     private static StoreFactsDto StoreSpecimen() =>
@@ -2845,7 +3543,7 @@ internal static class Sheets
 
     private static FrameworkElement CaptureBar(
         string? text = "shipped the parser ACME-482913 for 45m", bool note = false, bool duplicate = false,
-        bool refused = false, bool allChips = false)
+        bool refused = false, bool allChips = false, string? saveFailure = null, bool recalled = false)
     {
         // A known answer, not the bridge. These sheets used to supply a parse written here, which made the picture prove the
         // drawing of a chip the app never draws - and then, when that was removed, drew a bar with no chips at all and could
@@ -2869,8 +3567,10 @@ internal static class Sheets
         var chips = allChips
             ? new[]
               {
-                  new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Kind, "kind", "Shipped", Editable: false),
-                  new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Ticket, "ticket", "ACME-482913", Editable: true, Detail: "assigned"),
+                  // The kind carries its family, which is the dot before the label, and the ticket is a figure, which is the face its value
+                  // is set in - the two facts the Mac draws a chip from (CaptureBarView.swift:207-214).
+                  new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Kind, "kind", "Shipped", Editable: false, Family: Cadence.Contracts.Family.Delivery),
+                  new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Ticket, "ticket", "ACME-482913", Editable: true, Detail: "assigned", IsFigure: true),
                   new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Link, "link", "PR #88", Editable: true),
                   new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Time, "time", "now", Editable: false),
                   new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Day, "day", "yesterday", Editable: true),
@@ -2881,11 +3581,12 @@ internal static class Sheets
             : new[]
               {
                   new Cadence.Contracts.CaptureChipDto(
-                      Cadence.Contracts.CaptureChipType.Kind, "kind", note ? "Note" : "Shipped", Editable: false),
+                      Cadence.Contracts.CaptureChipType.Kind, "kind", note ? "Note" : "Shipped", Editable: false,
+                      Family: note ? Cadence.Contracts.Family.Presence : Cadence.Contracts.Family.Delivery),
                   new Cadence.Contracts.CaptureChipDto(
-                      Cadence.Contracts.CaptureChipType.Ticket, "ticket", "ACME-482913", Editable: true, Detail: "assigned"),
+                      Cadence.Contracts.CaptureChipType.Ticket, "ticket", "ACME-482913", Editable: true, Detail: "assigned", IsFigure: true),
                   new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Duration, "duration", "45m", Editable: true),
-                  new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Time, "time", "now", Editable: false),
+                  new Cadence.Contracts.CaptureChipDto(Cadence.Contracts.CaptureChipType.Time, "time", "now", Editable: false, IsFigure: true),
               };
         bar.Parse = _ => Task.FromResult<Cadence.Contracts.CaptureParseDto?>(
             new Cadence.Contracts.CaptureParseDto(
@@ -2899,8 +3600,72 @@ internal static class Sheets
         // The empty line's Enter, which a sheet cannot press: the bar is asked to refuse the line it holds, through the same
         // call the save makes.
         if (refused) bar.ShowRefusal();
+        // The save that did not land, through the same call Enter makes. The stub answers with a reason and nothing else, so
+        // it cannot hang; the two assertions are the parts of UI-CAP-09 a picture cannot carry, because a field's words are
+        // not words on the sheet and a bar that closed is not in the picture at all.
+        if (saveFailure is { } reason)
+        {
+            var closed = false;
+            bar.Closed += () => closed = true;
+            bar.Save = _ => Task.FromResult<string?>(reason);
+            bar.SaveOnce().GetAwaiter().GetResult();
+            if (closed) throw new InvalidOperationException("the bar closed on a save that did not land");
+            if (bar.Text != text)
+            {
+                throw new InvalidOperationException(
+                    $"the field lost its words after a save that did not land: it reads \"{bar.Text}\"");
+            }
+        }
+
+        // The up arrow's recall, then a save of what came back (UI-CAP-12). The last line is the store's answer, the save is a
+        // stub that records what it was handed, and the three checks are the parts a still cannot carry: the field's words,
+        // the line the save received, and the recalled state being dismissed once the new version landed.
+        if (recalled)
+        {
+            string? saved = null;
+            var dismissed = false;
+            bar.LastLine = () => Task.FromResult<string?>(RecalledLine);
+            bar.DismissRecalled = () => { dismissed = true; return Task.CompletedTask; };
+            bar.Save = line => { saved = line; return Task.FromResult<string?>(null); };
+            if (!bar.RecallLast().GetAwaiter().GetResult())
+            {
+                throw new InvalidOperationException("the up arrow brought nothing back, so the sheet has no recalled state to show");
+            }
+
+            if (bar.Text != RecalledLine)
+            {
+                throw new InvalidOperationException($"the field did not take the recalled line: it reads \"{bar.Text}\"");
+            }
+
+            bar.SaveOnce().GetAwaiter().GetResult();
+            if (saved != RecalledLine)
+            {
+                throw new InvalidOperationException($"saving a recalled line saved \"{saved}\" instead of the line it recalled");
+            }
+
+            if (!dismissed)
+            {
+                throw new InvalidOperationException("the recalled state was not dismissed after its new version was saved");
+            }
+
+            // Put the bar back into the recalled state the sheet is a picture of: a save that landed clears the editing hint
+            // and returns the field to the plain one, so a sheet drawn after the save would show a field with no editing hint
+            // at all - and the requirement on that hint would fail on a sheet that was drawing the wrong moment.
+            // The field still holds the saved line, and the up arrow only acts on an empty field, so it is emptied first: that
+            // is the state the arrow is pressed in, not a trick to make the recall succeed.
+            bar.SetText(string.Empty);
+            bar.Save = _ => Task.FromResult<string?>(null);
+            if (!bar.RecallLast().GetAwaiter().GetResult())
+            {
+                throw new InvalidOperationException("the bar would not return to the recalled state after a save");
+            }
+        }
+
         return bar;
     }
+
+    /// <summary>The line the up arrow brings back: a real entry as the store returns it, worded by the bar's own rule.</summary>
+    private const string RecalledLine = "Review the retry budget ACME-4821 @14:30";
 
     private static FrameworkElement IssueBanner(bool canCopy = true) => new StackPanel
     {
@@ -2929,6 +3694,12 @@ internal static class Sheets
     };
 
     /// <summary>The restore sheet, which lists the backups and restores nothing.</summary>
+    private static FrameworkElement DeleteAllSheet()
+    {
+        var store = StoreSpecimen();
+        return new DeleteAllSheetView(store.FolderDisplay, store) { Width = 820, Height = 460 };
+    }
+
     private static FrameworkElement RestoreSheet()
     {
         var store = StoreSpecimen();
@@ -2943,10 +3714,16 @@ internal static class Sheets
     /// The chapters, or only the one whose picture is `only`. One sheet per picture is what lets a row in UI-PARITY move on
     /// its own: a sheet of nine proves they all render, and cannot be looked at closely enough to judge one of them.
     /// </summary>
-    private static FrameworkElement Insights(ChartKind? only = null, bool showStreak = true)
+    private static FrameworkElement Insights(ChartKind? only = null, bool showStreak = true, bool tables = false)
     {
         var view = new InsightsView { Width = 876, ShowsStreak = showStreak };
-        view.Show(InsightsSpecimen(only));
+        var specimen = InsightsSpecimen(only);
+        view.Show(specimen);
+        if (!tables) return view;
+
+        // The other half of the twin: every chapter that has a picture is put into its table, through the same call the capsule
+        // makes, so the sheet draws the state a press produces rather than a state built beside it.
+        foreach (var chapter in specimen.Chapters.Where(chapter => chapter.Chart is not null)) view.ToggleTwin(chapter.Id);
         return view;
     }
 
@@ -2970,6 +3747,20 @@ internal static class Sheets
         var day = new DateOnly(2026, 10, 30);
         var range = new RangeDto(RangeKind.Cycle, day.AddDays(-90), day, "1 Aug to 30 Oct");
         return new InsightsDto(range, [], true, null, 5, 15);
+    }
+
+    /// <summary>
+    /// The words a chapter's sheet must carry: the chapter's own label, number and claim, read from the specimen the sheet draws.
+    /// These sheets were registered with a Proves line and no requirement at all, so "passed every check the harness makes" meant
+    /// "it drew" and the run could not tell a chapter that lost its claim from one that kept it. Reading the words from the same
+    /// chapter the sheet draws means a chapter that changes its words changes what its sheet requires.
+    /// </summary>
+    private static IReadOnlyList<string> ChapterWords(ChartKind kind)
+    {
+        var chapter = InsightsSpecimen(kind).Chapters[0];
+        // The view draws the chapter's label uppercased (InsightsView.swift:170 in the Mac, InsightsView.cs:170 here), so the
+        // sheet asks for the label as it is drawn. Requiring the mixed-case label failed six sheets on run 51506177512.
+        return [chapter.Label.ToUpperInvariant(), chapter.Number, chapter.Claim];
     }
 
     /// <summary>The nine chapters in the Mac's order, each with the figures and the table rows it draws.</summary>
@@ -3109,6 +3900,183 @@ internal static class Sheets
     /// Today alone, which stopped being true when the frame started carrying every section: a comment that describes a shape
     /// the code no longer has is how the two-segment toolbar survived this long.
     /// </summary>
+    /// <summary>
+    /// Every screen the app has, drawn inside the real <see cref="WindowFrame"/> at the window's real first size, in both
+    /// themes and at both pixel scales.
+    ///
+    /// This is not the parity sheet set: a sheet proves a row and carries assertions, and most of them are one section at
+    /// content width. These are pictures of the window a person would open, for a person to look at - which is why they carry
+    /// no assertions and prove nothing. What they are is the app's own classes: the same <see cref="WindowFrame"/>, the same
+    /// sections, the same pane views, drawn offscreen by the same code the app hosts. The one thing a picture cannot show is
+    /// the OS window chrome, which Windows draws, not this app.
+    ///
+    /// The list is the app's own, taken from where the app declares it: the seven <c>frame.Register</c> calls in
+    /// Cadence.App/MainWindow.xaml.cs, the eight panes in SettingsSection's own list, and the surfaces that are not the window
+    /// (the tray's panel, the capture bar, the first-run card, the recap's story pager) plus the six sheets the window hosts.
+    /// </summary>
+    public static IEnumerable<Sheet> Screens()
+    {
+        // The same specimens the sheets draw: without them the real sections read an empty bridge and draw an empty window.
+        PrepareBridges();
+        // The window's real first size is Cadence.Platform.WindowFrameSize.Initial (the Mac's own 1100 by 760), and Framed
+        // sets it: these screens are that window, not a section on a page of its own.
+
+        // Each screen twice: once at 1x for a person to look at, once at 2x for a copy that stays sharp when it is scaled.
+        foreach (var scale in new[] { 1.0, 2.0 })
+        {
+            var suffix = scale == 1 ? "1x" : "2x";
+
+            // The six pages that are tabs or the toolbar's own controls.
+            foreach (var page in new[] { "Today", "Log", "Insights", "Recap", "Proof", "Inbox" })
+            {
+                var name = page.ToLowerInvariant();
+                // Today is drawn through its own view rather than through the section, and the section is why: the page
+                // decides its arrangement from the window's width, and a section built before it is measured has no width to
+                // decide with - it drew the arrangement a zero-width window produces, inside a scroller, so the plan card was
+                // below the viewport and the picture stopped at 490 of 760. The view is given the window's width and told not
+                // to scroll, which is what a still of a page is.
+                Func<FrameworkElement> built = page == "Today"
+                    ? () => Framed(page, today: () => TodayFor(Specimen(DayState.InRhythm, [], 0, withPlan: true), width: 1100))
+                    : () => Framed(page);
+                // A page whose content always overruns the window must reach the bottom edge, and that is the difference
+                // between a page and a page clipped by a scroller - the defect three runs missed. The band is declared only
+                // for Today and Insights because their content is known to overrun whatever the width class: Log with four
+                // entries and Inbox with two can honestly end halfway down, and from the outside a short page and a clipped
+                // one look the same. It asks against the page's own ground, not against white, because Today's last card is
+                // white on a white page and a white ceiling failed a picture that was right.
+                var bottom = page is "Today" or "Insights"
+                    ? new[] { (0, 700, 1100, 44, 200) }
+                    : null;
+                yield return new Sheet($"screen-{name}-light-{suffix}", built, CadenceColor.Canvas.Value(false), scale, DiffersFromGround: bottom);
+                yield return new Sheet($"screen-{name}-dark-{suffix}", built, CadenceColor.Canvas.Value(true), scale, Dark: true, DiffersFromGround: bottom);
+            }
+
+            // The Settings page opens on General, and the other seven panes are the screens the nav reaches.
+            foreach (var (pane, _) in PanesForScreens())
+            {
+                var name = "settings-" + pane.ToLowerInvariant();
+                yield return new Sheet($"screen-{name}-light-{suffix}", () => Framed("Settings", pane), CadenceColor.Canvas.Value(false), scale);
+                yield return new Sheet($"screen-{name}-dark-{suffix}", () => Framed("Settings", pane), CadenceColor.Canvas.Value(true), scale, Dark: true);
+            }
+
+            // The sheets the window hosts, drawn over the window: in the app they are a card on a scrim, not a page.
+            foreach (var (name, build) in SheetsOverTheWindow())
+            {
+                yield return new Sheet($"screen-{name}-light-{suffix}", () => Framed("Today", overlay: build), CadenceColor.Canvas.Value(false), scale);
+                yield return new Sheet($"screen-{name}-dark-{suffix}", () => Framed("Today", overlay: build), CadenceColor.Canvas.Value(true), scale, Dark: true);
+            }
+
+            // The first run: the window's own content before there is a store, so it is the window's size with the card in it.
+            yield return new Sheet($"screen-first-run-light-{suffix}", () => WindowSized(() => FirstRun(FirstRunStep.Welcome)), CadenceColor.Canvas.Value(false), scale);
+            yield return new Sheet($"screen-first-run-dark-{suffix}", () => WindowSized(() => FirstRun(FirstRunStep.Welcome)), CadenceColor.Canvas.Value(true), scale, Dark: true);
+
+            // Two surfaces that are their own windows in the app, so each is drawn at its own real size rather than the window's:
+            // the tray's panel is 340 wide by design and the capture bar 620, and a panel stretched to 1100 would be a picture of
+            // something the app never draws.
+            yield return new Sheet($"screen-panel-light-{suffix}", () => Panel(DayState.InRhythm, plan: PanelPlan(), held: PanelId(2), items: 8), CadenceColor.Canvas.Value(false), scale);
+            yield return new Sheet($"screen-panel-dark-{suffix}", () => Panel(DayState.InRhythm, plan: PanelPlan(), held: PanelId(2), items: 8), CadenceColor.Canvas.Value(true), scale, Dark: true);
+            yield return new Sheet($"screen-capture-bar-light-{suffix}", () => CaptureBar(), CadenceColor.Canvas.Value(false), scale);
+            yield return new Sheet($"screen-capture-bar-dark-{suffix}", () => CaptureBar(), CadenceColor.Canvas.Value(true), scale, Dark: true);
+
+            // One picture each, not a theme pair, and the run's own rule is why: the recap's story is drawn on the frame's deep
+            // colour world rather than on the app's theme, and the sealing moment is drawn over the window in its own colour.
+            // A "dark" version of either would be the same picture under a second name, which is the fault the harness has a
+            // near-duplicate pass to catch - it caught exactly that on the first screens run.
+            yield return new Sheet($"screen-recap-story-{suffix}", () => RecapStory(), ColorWorld.Forest.Bg.Value(false), scale);
+            yield return new Sheet($"screen-sealing-{suffix}", () => Framed("Today", overlay: () => Sealing()), ColorWorld.Forest.Bg.Value(false), scale);
+        }
+    }
+
+    /// <summary>The panel's day, the same one the sheet "panel-in-rhythm" draws.</summary>
+    private static IReadOnlyList<PlanTaskDto> PanelPlan() => PanelTasks(
+        SpecimenDay,
+        [TaskStatus.Done, TaskStatus.Done, TaskStatus.Open, TaskStatus.Open, TaskStatus.Open, TaskStatus.Open, TaskStatus.Open]);
+
+    /// <summary>The five sheets the window hosts, each built by the same builder the parity sheets use.</summary>
+    private static IEnumerable<(string Name, Func<FrameworkElement> Build)> SheetsOverTheWindow()
+    {
+        yield return ("plan-sheet", () => PlanSheet(planned: 2));
+        yield return ("wrapup-sheet", () => WrapUp(Cadence.DesignSystem.Sheets.WrapUpStepKind.Ready));
+        yield return ("restore-sheet", RestoreSheet);
+        yield return ("source-sheet", SourceSheet);
+        yield return ("delete-all-sheet", DeleteAllSheet);
+    }
+
+    /// <summary>
+    /// A section laid out at the page's own height rather than at the height its content happened to want. The window gives
+    /// its content the whole page; a section measured on its own does not, and the difference is a page that stops halfway.
+    /// </summary>
+    private static FrameworkElement Stretched(FrameworkElement section)
+    {
+        section.VerticalAlignment = VerticalAlignment.Stretch;
+        section.Height = 704;   // the window's 760 less the toolbar's own 56
+        return section;
+    }
+
+    /// <summary>A surface that is the window's content before there is a store, at the window's own size.</summary>
+    private static FrameworkElement WindowSized(Func<FrameworkElement> content)
+    {
+        var host = new Grid { Width = 1100, Height = 760 };
+        var inner = content();
+        inner.HorizontalAlignment = HorizontalAlignment.Center;
+        inner.VerticalAlignment = VerticalAlignment.Center;
+        host.Children.Add(inner);
+        return host;
+    }
+
+    /// <summary>
+    /// The panes the Settings nav reaches, each with the rows its own pane builds. General is here too: the Settings page
+    /// opens on it, and a picture of the page and a picture of the pane are the same screen drawn twice, so the list is the
+    /// seven others and the page itself carries General.
+    /// </summary>
+    private static IEnumerable<(string Pane, IReadOnlyList<SettingsRow> Rows)> PanesForScreens()
+    {
+        yield return ("General", GeneralRows());
+        yield return ("Reminders", ReminderRows());
+        yield return ("Capture", CaptureRows());
+        yield return ("Sources", SourceRows());
+        yield return ("Tickets", TicketRows());
+        yield return ("Privacy", PrivacyRows());
+        yield return ("Data", DataRows());
+        yield return ("About", AboutRows());
+    }
+
+    /// <summary>
+    /// One page of the app, inside the real frame at the window's real size, with the app's own sections registered in the
+    /// app's own order (Cadence.App/MainWindow.xaml.cs). A section is built by <see cref="Section"/>, so it is the loaded
+    /// view and not an empty one.
+    /// </summary>
+    private static FrameworkElement Framed(
+        string page, string? pane = null, Func<FrameworkElement>? overlay = null, Func<FrameworkElement>? today = null)
+    {
+        var frame = new WindowFrame { Width = 1100, Height = 760 };
+        // Each section is stretched to the page's own height, which is what the window does with it: a section left at its
+        // desired height drew Today's hero and chart and stopped at 490 of 760, with the plan cards below the fold of a
+        // content host that had sized itself to the content. The window he would open fills.
+        frame.Register("Today", today is null
+            ? () => Stretched(Section(new Cadence.UI.Screens.Today.TodaySection(new FakeBridge())))
+            : () => Stretched(today()));
+        frame.Register("Log", () => Stretched(Section(new Cadence.UI.Screens.Log.LogSection(new FakeBridge()))));
+        frame.Register("Insights", () => Stretched(Section(new Cadence.UI.Screens.Insights.InsightsSection(new FakeBridge()))));
+        frame.Register("Recap", () => Stretched(Section(new Cadence.UI.Screens.Recap.RecapSection(new FakeBridge()))));
+        frame.Register("Proof", () => Stretched(Section(new Cadence.UI.Screens.Proof.ProofSection(new FakeBridge()))));
+        frame.Register("Inbox", () => Stretched(Section(new Cadence.UI.Screens.Inbox.InboxSection(new FakeBridge(), () => false))));
+        if (pane is null)
+        {
+            frame.Register("Settings", () => Section(new SettingsSection(new FakeBridge())));
+        }
+        else
+        {
+            var rows = PanesForScreens().First(p => p.Pane == pane).Rows;
+            frame.Register("Settings", () => SettingsPane(pane, rows));
+        }
+        frame.SetInboxCount(0);
+        frame.Open(page);
+        // A sheet is drawn the way the app draws one: over the page, on the frame's own scrim.
+        if (overlay is not null) frame.ShowSheet(overlay());
+        return frame;
+    }
+
     private static FrameworkElement Frame(int? inbox = null)
     {
         var frame = new WindowFrame { Width = 960, Height = 600 };
@@ -3138,6 +4106,142 @@ internal static class Sheets
     /// <summary>Today with a day in it. The specimen is the Mac's own ACME example, not a production path.</summary>
     private static FrameworkElement Today() => TodayFor(Specimen(DayState.InRhythm, [], 0, withPlan: true));
 
+    /// <summary>
+    /// The capture bar with a line longer than its field can show, unfocused (UI-CAP-03): the bar's own field truncates at the
+    /// tail with an ellipsis, as the Mac's does, and this throws when it is letting the text box clip the line instead.
+    /// </summary>
+    private static FrameworkElement CaptureBarLongLine()
+    {
+        var bar = CaptureBar(text: LongLine);
+        if (bar is not Cadence.UI.Screens.Capture.CaptureBarView view)
+        {
+            throw new InvalidOperationException("the long-line sheet did not build a capture bar");
+        }
+
+        // The bar is drawn at rest, so it must not take the keyboard when it loads: a focused field shows its text box and
+        // scrolls, which is the state while editing, not the one this row is about. Run 51511231988 failed this sheet's words
+        // because Loaded focused the field and the trimmed block went away with it - the check below had passed, the picture
+        // was of the wrong state.
+        view.AutoFocus = false;
+        // The trimmed block is shown when the field's own layout finds the line wider than the field, and no layout has happened
+        // when the builder runs. Measuring and arranging first is what the renderer would do anyway.
+        view.Measure(new Windows.Foundation.Size(Cadence.DesignSystem.Capture.CaptureBar.BarWidth, double.PositiveInfinity));
+        view.Arrange(new Windows.Foundation.Rect(0, 0, Cadence.DesignSystem.Capture.CaptureBar.BarWidth, view.DesiredSize.Height));
+        if (!view.ShowsTrimmedLine)
+        {
+            throw new InvalidOperationException(
+                "the bar's field is not showing its line trimmed with an ellipsis, so the picture would be of a clipped line");
+        }
+
+        return view;
+    }
+
+    /// <summary>The line the long-line sheet types: more words than the field can show at its width.</summary>
+    private const string LongLine =
+        "Review the retry budget for the capture path and the two follow-ups that came out of it";
+
+    /// <summary>
+    /// The panel's log field with a line longer than it can show, unfocused (UI-PANEL-16). The field must be showing its trimmed
+    /// line rather than letting the text box clip it, so this throws when it is not - and the sheet requires the line's words,
+    /// which are on the trimmed block and nowhere else in the tree.
+    /// </summary>
+    private static FrameworkElement LogFieldLongLine()
+    {
+        var box = new Cadence.UI.Components.LogFieldBox(
+            Cadence.DesignSystem.Type.CadenceType.Body.Size, "L", "Log something")
+        {
+            Width = 420,
+        };
+        box.Parse = _ => Task.FromResult<Cadence.Contracts.CaptureParseDto?>(null);
+        box.Text = LongLine;
+        // Laid out before it is asked, for the same reason as the bar: the trimmed block appears when the field measures the
+        // line against its own width, and nothing has measured it yet when this builder runs.
+        box.Measure(new Windows.Foundation.Size(420, double.PositiveInfinity));
+        box.Arrange(new Windows.Foundation.Rect(0, 0, 420, box.DesiredSize.Height));
+        if (!box.ShowsTrimmedLine)
+        {
+            throw new InvalidOperationException(
+                "the field is not showing its line trimmed with an ellipsis, so the picture would be of a clipped line");
+        }
+
+        return new StackPanel { Width = 520, Children = { box } };
+    }
+
+    /// <summary>The two sentences the reserved box is compared with: one well short of a line, one past a line.</summary>
+    private const string SentenceShort = "Steady.";
+
+    private const string SentenceLong =
+        "Eight items logged, two moved to next week, and the plan held its shape through the afternoon.";
+
+    /// <summary>
+    /// The hero's sentence box at two lengths (UI-TODAY-05). Two heroes are drawn one above the other with the same day and
+    /// different sentences, and both sentence blocks are measured after layout: if the box fitted its words rather than
+    /// reserving two lines, the two heights would differ and this throws at capture time instead of publishing a picture
+    /// nobody compared.
+    /// </summary>
+    private static FrameworkElement TodaySentenceLengths()
+    {
+        var day = Specimen(DayState.InRhythm, [], 0, withPlan: true);
+        var stack = new StackPanel { Spacing = 0 };
+        var heights = new List<(string Sentence, double Height)>();
+
+        foreach (var sentence in new[] { SentenceShort, SentenceLong })
+        {
+            var view = (TodayView)TodayFor(day with { Story = day.Story with { Sentence = sentence } }, width: 900);
+            // Twice, and the reason is the first pass: an element laid out off-screen reports its own width as zero on the pass that
+            // measures it, and anything that reads that width - the reserved sentence slot does - is read one pass too early. Run
+            // 51553947358 measured the slot at 0 on the first view and 40 on the second, which is that pass and not a fault in the
+            // page.
+            for (var pass = 0; pass < 2; pass++)
+            {
+                view.Measure(new Windows.Foundation.Size(900, double.PositiveInfinity));
+                view.Arrange(new Windows.Foundation.Rect(0, 0, 900, view.DesiredSize.Height));
+                view.UpdateLayout();
+            }
+
+            var slot = SentenceSlot(view)
+                ?? throw new InvalidOperationException(
+                    $"the hero does not reserve a slot for the sentence \"{sentence}\", so nothing can measure it");
+            heights.Add((sentence, slot.ActualHeight));
+            stack.Children.Add(view);
+        }
+
+        if (heights[0].Height != heights[1].Height)
+        {
+            throw new InvalidOperationException(
+                $"the sentence box fitted its words rather than reserving two lines: \"{heights[0].Sentence}\" drew " +
+                $"{heights[0].Height:0.#} high and \"{heights[1].Sentence}\" drew {heights[1].Height:0.#}");
+        }
+
+        return stack;
+    }
+
+    /// <summary>
+    /// The slot the hero reserves for the sentence, found by the name the view announces it by. The slot is measured rather than
+    /// the text block inside it: the claim is that the hero keeps its height whatever the words are, and a text block's own
+    /// height is its words. The first version measured the block while the reservation was a MinHeight on it, which is not the
+    /// same thing, and a one-line sentence measured 20 on run 51541026948.
+    /// </summary>
+    private static FrameworkElement? SentenceSlot(DependencyObject root) => Named(root, TodayView.SentenceSlotName);
+
+    /// <summary>The first element under this root announcing this name, or null.</summary>
+    private static FrameworkElement? Named(DependencyObject root, string name)
+    {
+        if (root is FrameworkElement element &&
+            string.Equals(Microsoft.UI.Xaml.Automation.AutomationProperties.GetName(element), name, StringComparison.Ordinal))
+        {
+            return element;
+        }
+
+        var children = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(root);
+        for (var index = 0; index < children; index++)
+        {
+            if (Named(Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(root, index), name) is { } found) return found;
+        }
+
+        return null;
+    }
+
     private static FrameworkElement TodayFor(
         DayStateDto day, double width = 1200, StoreFailureKind failure = StoreFailureKind.Other, bool discreet = false,
         bool bandTable = false, bool earlier = false, DateTimeOffset? sealedAt = null, string? typed = null)
@@ -3147,6 +4251,10 @@ internal static class Sheets
         var view = new TodayView
         {
             Width = width,
+            // The page's own arrangement - the plan beside the metrics or under them - is decided when it is built, and a sheet is
+            // built before it is measured. Without this every width sheet drew the page a zero width produces, which is the compact
+            // arrangement, and the three width sheets were pictures of the same layout at three sizes.
+            WindowWidth = width,
             Scrolls = false,
             FailureKind = failure,
             // The day's own action, from the same table the panel uses, so the sheet shows the page a person sees rather than a
@@ -3254,7 +4362,12 @@ internal static class Sheets
             ? null
             : new WeekSealsDto(
                 Enumerable.Range(1, sealedThisWeek).Select(i => day.AddDays(-i)).ToArray(),
-                day.AddDays(-4));
+                day.AddDays(-4),
+                // The counts the Mac's week card draws: the workdays the week has had through this day, and how many were
+                // sealed. A day off is not one of them, so the day-off sheet reads "3 of 4 workdays" - which is the whole
+                // point of the card on a day that does not count against you.
+                Workdays: state == DayState.Weekend ? 4 : 5,
+                SealedCount: sealedThisWeek);
         return new DayStateDto(
             day,
             state == DayState.Weekend ? DayKind.Weekend : DayKind.Workday,
@@ -3586,7 +4699,10 @@ internal static class Sheets
         tiles.AddRow(tileRow);
 
         var toggleRow = new CadenceRow { Kind = RowKind.Settings, Label = "Show Tempo", Detail = "A figure that follows the day" };
-        toggleRow.Trailing = CadenceToggle.Create();
+        var switchControl = CadenceToggle.Create();
+        switchControl.Label = "Show Tempo";
+        switchControl.IsOn = true;
+        toggleRow.Trailing = switchControl;
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 12, 0, 0) };
         buttons.Children.Add(new CadenceButton { Kind = ButtonKind.Primary, Label = "Wrap up" });
@@ -3910,12 +5026,24 @@ internal static class Sheets
     }
 
     /// <summary>
+    /// The three ranges the story sheet draws: a month, a cycle and a since-1:1, each with the caption the frame shows and
+    /// the name the recap carries. The captions come from <see cref="RecapStoryRanges"/>, which the sheet's required words
+    /// also come from, so the check and the drawing share one source and cannot drift apart.
+    /// </summary>
+    private static readonly (RecapKind Kind, RangeKind Range, string Caption, string Label, DateOnly From)[] StoryRanges =
+    [
+        (RecapKind.Monthly, RangeKind.Month, RecapStoryRanges.Month, "OCTOBER", new DateOnly(2026, 10, 1)),
+        (RecapKind.Cycle, RangeKind.Cycle, RecapStoryRanges.Cycle, "THIS CYCLE", new DateOnly(2026, 9, 1)),
+        (RecapKind.OneOnOne, RangeKind.SinceDate, RecapStoryRanges.OneOnOne, "SINCE YOUR LAST 1:1", new DateOnly(2026, 10, 12)),
+    ];
+
+    /// <summary>
     /// The same five frames over the three other ranges (CORE-UI-115). The row claims the month, the cycle and the since-1:1
     /// recap are the same frames as the week's, with only the caption and the kind changing. A picture of one range cannot say
     /// that, so this draws the three and compares them against the week first: the frame count, each frame's pose, and each
     /// frame's tile labels. A range that lost or reordered a frame throws here rather than passing as a picture nobody compared.
     /// </summary>
-    private static FrameworkElement RecapStoryRanges()
+    private static FrameworkElement RecapStoryForRanges()
     {
         var baseline = RecapWireFrames();
         var weekShapes = baseline
@@ -3923,14 +5051,7 @@ internal static class Sheets
             .ToList();
 
         var stack = new StackPanel { Spacing = 0 };
-        var ranges = new (RecapKind Kind, RangeKind Range, string Caption, string Label, DateOnly From)[]
-        {
-            (RecapKind.Monthly, RangeKind.Month, "October, 1 to 30 Oct", "OCTOBER", new DateOnly(2026, 10, 1)),
-            (RecapKind.Cycle, RangeKind.Cycle, "This cycle, 1 Sep to 30 Oct", "THIS CYCLE", new DateOnly(2026, 9, 1)),
-            (RecapKind.OneOnOne, RangeKind.SinceDate, "Since your last 1:1, 12 Oct to 30 Oct", "SINCE YOUR LAST 1:1", new DateOnly(2026, 10, 12)),
-        };
-
-        foreach (var (kind, rangeKind, caption, label, from) in ranges)
+        foreach (var (kind, rangeKind, caption, label, from) in StoryRanges)
         {
             var frames = baseline.Select(frame => frame with { Caption = caption }).ToList();
             var shapes = frames

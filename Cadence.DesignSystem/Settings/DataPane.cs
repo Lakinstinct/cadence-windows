@@ -3,12 +3,18 @@ using Cadence.Contracts;
 
 namespace Cadence.DesignSystem.Settings;
 
-/// <summary>The three things the Data pane offers.</summary>
+/// <summary>
+/// The things the Data pane offers. The Mac offers three (<c>SettingsRows.data</c>); this build adds the two F-064 asks for,
+/// an export of everything the store holds and a deletion of all of it, because the row is a requirement and the Mac has no
+/// such action to copy. The Mac's own sentence about quitting and uninstalling is kept as it is, in its words.
+/// </summary>
 public enum DataAction
 {
     BackUpNow,
     ShowFolder,
     Restore,
+    ExportData,
+    DeleteAll,
 }
 
 /// <summary>
@@ -44,7 +50,8 @@ public static class DataPane
     }
 
     /// <summary>The buttons, in the order the pane offers them.</summary>
-    public static IReadOnlyList<DataAction> Actions { get; } = [DataAction.BackUpNow, DataAction.ShowFolder, DataAction.Restore];
+    public static IReadOnlyList<DataAction> Actions { get; } =
+        [DataAction.BackUpNow, DataAction.ShowFolder, DataAction.Restore, DataAction.ExportData, DataAction.DeleteAll];
 
     /// <summary>A button's words. "Show folder" is this side's Finder: the log's folder in Explorer.</summary>
     public static string Label(DataAction action) => action switch
@@ -52,6 +59,8 @@ public static class DataPane
         DataAction.BackUpNow => "Back up now",
         DataAction.ShowFolder => "Show folder",
         DataAction.Restore => "Restore",
+        DataAction.ExportData => "Export data",
+        DataAction.DeleteAll => "Delete all data",
         _ => throw new ArgumentOutOfRangeException(nameof(action)),
     };
 

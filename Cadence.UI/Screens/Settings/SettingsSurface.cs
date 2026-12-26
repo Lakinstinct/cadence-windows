@@ -29,4 +29,13 @@ public sealed class SettingsSurface
     /// that rather than implying notifications work.
     /// </summary>
     public Func<NotificationCapability?> NotificationDelivery { get; set; } = () => null;
+
+    /// <summary>Where the update check's own preference lives. Null means this host has no store, so the switch says so rather than pretending.</summary>
+    public Func<string?> UpdatePreferencesPath { get; set; } = () => null;
+
+    /// <summary>
+    /// Runs one update check, if the preference makes it due. Null means no check can be made here - the capture harness leaves it
+    /// null on purpose, so a sheet never reaches the network.
+    /// </summary>
+    public Func<UpdateFeed.UpdateResult?> CheckForUpdates { get; set; } = () => null;
 }

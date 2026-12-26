@@ -25,7 +25,11 @@ public sealed class DataPaneTests
         Assert.Equal(new SettingsValueRow("folder", "Your log", null, "/home/me/Cadence"), rows[0]);
         Assert.Equal(new SettingsValueRow("size", "Size", null, "1.5 MB"), rows[1]);
         Assert.Equal("Today. 14 daily and 8 weekly are kept.", Assert.IsType<SettingsValueRow>(rows[2]).Value);
-        Assert.Equal(["Back up now", "Show folder", "Restore"], Assert.IsType<SettingsButtonRow>(rows[3]).Buttons);
+        // Five, not the Mac's three: F-064 asks for an export and a deletion of all data, and the pane is where a person looks
+        // for both. The Mac's own three stay in their order and the two new ones follow them.
+        Assert.Equal(
+            ["Back up now", "Show folder", "Restore", "Export data", "Delete all data"],
+            Assert.IsType<SettingsButtonRow>(rows[3]).Buttons);
         Assert.Equal(new SettingsHintRow(DataPane.Hint), rows[4]);
     }
 
@@ -84,5 +88,18 @@ public sealed class DataPaneTests
         }
 
         Assert.Null(DataPane.Action("Delete everything"));
+    }
+
+    [Fact]
+    public void TheTwoActionsOfAllDataAreOfferedAfterTheMacsThree()
+    {
+        Assert.Equal(
+            [DataAction.BackUpNow, DataAction.ShowFolder, DataAction.Restore, DataAction.ExportData, DataAction.DeleteAll],
+            DataPane.Actions);
+        Assert.Equal("Export data", DataPane.Label(DataAction.ExportData));
+        Assert.Equal("Delete all data", DataPane.Label(DataAction.DeleteAll));
+        // The sheet's destructive button is not a pane action: a label that named one would let the sheet's own words press a
+        // button on the pane behind it.
+        Assert.NotEqual("Delete everything", DataPane.Label(DataAction.DeleteAll));
     }
 }

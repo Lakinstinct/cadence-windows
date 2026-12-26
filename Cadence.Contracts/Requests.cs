@@ -34,4 +34,6 @@ public static class CadenceCalls
     public const string ProofExport = "proof.export";
     public const string Rebuild = "store.rebuild";
     public const string BackupRestore = "backup.restore";
+    public const string DataExport = "data.export";
+    public const string DataDelete = "data.delete";
 }

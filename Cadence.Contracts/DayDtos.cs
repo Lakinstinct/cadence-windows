@@ -168,7 +168,16 @@ public sealed record RhythmDto(
 public sealed record GenAiDayDto(int Sessions, int? Prompts, string Source);
 
 /// <summary>This week's sealed workdays, Monday first, for the day-off card.</summary>
-public sealed record WeekSealsDto(IReadOnlyList<DateOnly> Sealed, DateOnly WeekStart);
+/// <summary>
+/// This week's seals as the core reports them: the sealed dates, the Monday they belong to, and the two counts the Mac's
+/// week card reads (TodayInput.swift:497-500) — how many workdays the week has had so far, and how many of them were sealed.
+/// <c>SealedCount</c> is -1 when the sender predates the counts, so a reader falls back to the dates it has.
+/// </summary>
+public sealed record WeekSealsDto(
+    IReadOnlyList<DateOnly> Sealed,
+    DateOnly WeekStart,
+    int Workdays = 0,
+    int SealedCount = -1);
 
 /// <summary>What the day holds besides its plan: entries, presence, the rhythm and the findings.</summary>
 public sealed record DayContextDto(

@@ -10,6 +10,8 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Automation;
+using Cadence.UI.Screens.Log;
+using Cadence.UI.Screens.Proof;
 
 namespace Cadence.UI.Screens;
 
@@ -242,7 +244,11 @@ public sealed class WindowFrame : UserControl
 
         // Remember what had the keyboard, so closing the sheet puts it back where the person left it rather than at the top of
         // the window. A sheet that loses the focus it borrowed is a sheet that moves the person's place on the page.
-        _sheetOpener = FocusManager.GetFocusedElement(XamlRoot) as Control;
+        //
+        // A frame that is not in a tree yet has no XamlRoot and no focused control to give the keyboard back to: the capture
+        // harness builds a window and shows a sheet on it before it is rendered, and asking for the focused element of no root
+        // throws. There is nothing to restore in that case, so the opener is simply null.
+        _sheetOpener = XamlRoot is null ? null : FocusManager.GetFocusedElement(XamlRoot) as Control;
 
         _sheet.Content = sheet;
         _sheet.Visibility = Visibility.Visible;
@@ -335,6 +341,59 @@ public sealed class WindowFrame : UserControl
         };
         button.KeyboardAccelerators.Add(accelerator);
         AutomationProperties.SetHelpText(button, $"Ctrl+{number}");
+
+        // Ctrl+F and Ctrl+E are the Mac's own pair (WindowRoot.swift:230-236): on any other page Ctrl+F goes to the Log and
+        // asks it for the search, and Ctrl+E goes to Proof; on the page itself the page's own shortcut takes over, so Ctrl+F
+        // is the search field's key (LogView.swift:188) and Ctrl+E is Export and check (section 4.8). Both are attached to the
+        // page's button for the same reason Ctrl+1 to Ctrl+5 are: the key works wherever the keyboard is in the window.
+        if (string.Equals(title, "Log", StringComparison.Ordinal))
+        {
+            var searchKey = new KeyboardAccelerator
+            {
+                Key = Windows.System.VirtualKey.F,
+                Modifiers = Windows.System.VirtualKeyModifiers.Control,
+            };
+            searchKey.Invoked += (_, args) =>
+            {
+                args.Handled = true;
+                // Opening the Log rebuilds it, so a section that is already open is asked directly rather than replaced under
+                // the person's hands: a rebuild would drop the filter they had set.
+                if (string.Equals(_open, "Log", StringComparison.Ordinal) && _host.Content is LogSection open)
+                {
+                    open.FocusSearch();
+                    return;
+                }
+
+                Open("Log");
+                if (_host.Content is LogSection built) built.FocusSearch();
+            };
+            button.KeyboardAccelerators.Add(searchKey);
+            AutomationProperties.SetHelpText(button, $"Ctrl+{number} or Ctrl+F");
+        }
+
+        if (string.Equals(title, "Proof", StringComparison.Ordinal))
+        {
+            var exportKey = new KeyboardAccelerator
+            {
+                Key = Windows.System.VirtualKey.E,
+                Modifiers = Windows.System.VirtualKeyModifiers.Control,
+            };
+            exportKey.Invoked += (_, args) =>
+            {
+                args.Handled = true;
+                // The Mac navigates from another page and exports from its own; doing both in one press would open a save
+                // dialog nobody asked for.
+                if (string.Equals(_open, "Proof", StringComparison.Ordinal) && _host.Content is ProofSection proof)
+                {
+                    proof.ExportAndCheck();
+                    return;
+                }
+
+                Open("Proof");
+            };
+            button.KeyboardAccelerators.Add(exportKey);
+            AutomationProperties.SetHelpText(button, $"Ctrl+{number} or Ctrl+E");
+        }
 
         _buttons[title] = button;
         _segments.Children.Add(button);

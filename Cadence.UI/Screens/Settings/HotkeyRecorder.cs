@@ -26,6 +26,7 @@ public sealed class HotkeyRecorder : UserControl
     private readonly Action<HotkeyBinding> _recorded;
     private bool _recording;
     private string _display;
+    private readonly string _title;
 
     public HotkeyRecorder(HotkeyAction action, string title, string display, Action<HotkeyBinding> recorded)
     {
@@ -33,6 +34,7 @@ public sealed class HotkeyRecorder : UserControl
         _action = action;
         _recorded = recorded ?? throw new ArgumentNullException(nameof(recorded));
         _display = display;
+        _title = title;
 
         _chip.Click += (_, _) =>
         {
@@ -45,7 +47,10 @@ public sealed class HotkeyRecorder : UserControl
         _chip.AddHandler(KeyDownEvent, new KeyEventHandler(OnKeyDown), handledEventsToo: true);
         _chip.LostFocus += (_, _) => Stop();
         _chip.HorizontalAlignment = HorizontalAlignment.Left;
-        AutomationProperties.SetName(_chip, $"{title} shortcut");
+        // Named in Paint as well as here, because the chip renames itself every time its label is set and the label is the chord:
+        // a screen reader heard "Ctrl+Alt+L" with no idea which shortcut it belonged to. The name is the title; what the chip
+        // shows, and whether it is listening, is the item status.
+        AutomationProperties.SetName(_chip, $"{_title} shortcut");
         AutomationProperties.SetHelpText(_chip, "Press to record a new shortcut");
 
         Content = _chip;
@@ -96,6 +101,9 @@ public sealed class HotkeyRecorder : UserControl
     {
         _chip.Label = _recording ? "Type a shortcut" : _display;
         _chip.IsOn = !_recording;
+        // After the label, never before: setting the label sets the chip's own name to the label, which would leave this control
+        // announcing a chord instead of the shortcut it belongs to.
+        AutomationProperties.SetName(_chip, $"{_title} shortcut");
         AutomationProperties.SetItemStatus(_chip, _recording ? "Recording" : _display);
     }
 

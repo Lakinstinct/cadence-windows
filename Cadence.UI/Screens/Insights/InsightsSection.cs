@@ -73,8 +73,10 @@ public sealed class InsightsSection : UserControl, ISection
     /// </summary>
     private async Task ShowSkeletonIfSlowAsync(int token)
     {
-        await Task.Delay(100);
-        if (token != _reads || _settled == token) return;
+        await Task.Delay(Cadence.DesignSystem.Insights.InsightsPlaceholder.ThresholdMilliseconds);
+        // The rule is the design system's, tested there: a placeholder stands only for the newest read and only while that
+        // read has not answered.
+        if (!Cadence.DesignSystem.Insights.InsightsPlaceholder.Stands(token, _reads, _settled)) return;
         _skeleton.Visibility = Visibility.Visible;
         _view.Visibility = Visibility.Collapsed;
     }

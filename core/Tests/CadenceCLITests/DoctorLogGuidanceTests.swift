@@ -18,6 +18,14 @@ import Testing
             let checks = json["checks"]?.arrayValue ?? []
             let entry = checks.first { $0["name"]?.stringValue == "app log" }
             #expect(entry?["status"]?.stringValue == "ok")
+        #elseif os(Windows)
+            // The app writes its log in its own folder on Windows, and the line names that file rather than a log command.
+            #expect(result.stdout.contains("ok    app log: timings and error codes only, never titles or notes."))
+            #expect(result.stdout.contains("cadence.log"))
+            let json = try cli.json(["doctor"])
+            let entry = (json["checks"]?.arrayValue ?? []).first { $0["name"]?.stringValue == "app log" }
+            #expect(entry?["status"]?.stringValue == "ok")
+            #expect(entry?["detail"]?.stringValue?.hasSuffix("cadence.log") == true)
         #else
             // No app, no app log.
             #expect(!result.stdout.contains("app log"))

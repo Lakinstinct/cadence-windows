@@ -687,6 +687,47 @@ public struct CoreMethods: BridgeMethods {
                         // The ledger is a SQLite file on this disk with owner-only access, and it is not encrypted.
                         encrypted: false))
 
+            // MARK: all of a person's data (F-064)
+
+            case "data.export":
+                // One file that says what the store holds. A proof is a range artifact and the Proof screen owns it, so this
+                // writes one only when a range is given, and names it beside the dump when it does.
+                let roots = try folder()
+                var proofPath: String?
+                if let from = try date(params, "from"), let to = try date(params, "to") {
+                    let journal = try open()
+                    guard from <= to else { throw CadenceError.validation("from: \(from) is after \(to)") }
+                    guard to <= journal.today() else { throw CadenceError.validation("to: \(to) is in the future") }
+                    let profile = journal.config.profile
+                    let request = ProofRequest(
+                        from: from, to: to, zone: profile.timezone, name: profile.name, role: profile.role,
+                        rules: DayRules(config: journal.config), generatedAt: clock.now())
+                    let proof = try ProofExporter.export(journal.store, request)
+                    let url = roots.exports.appendingPathComponent("\(from)_\(to).cadence-proof.json")
+                    try PrivateFile.save(proof.bytes, to: url)
+                    proofPath = url.path
+                }
+                let destination = params["destination_path"]?.stringValue.flatMap { $0.isEmpty ? nil : URL(fileURLWithPath: $0) }
+                let dump = try DataPortability.dump(
+                    home: roots.home, exports: roots.exports, destination: destination, now: clock.now())
+                return .result(
+                    Contract.dataExport(
+                        path: dump.path, bytes: dump.bytes, files: dump.files, proof: proofPath,
+                        summary: "\(dump.files) files, \(dump.bytes) bytes written to \(dump.path)"))
+
+            case "data.delete":
+                // Everything under the store folder and nothing else. The journal is opened per call, so nothing holds the
+                // database here; a file another process still has open makes this fail and say which, rather than half-empty
+                // the folder and report success.
+                let roots = try folder()
+                let removed = try DataPortability.deleteEverything(home: roots.home)
+                return .result(
+                    Contract.dataDelete(
+                        folder: roots.home.path, removed: removed,
+                        summary: removed.isEmpty
+                            ? "There was nothing to remove."
+                            : "\(removed.count) entries removed. The app is back at first run."))
+
             // MARK: proof
 
             case "proof.export":

@@ -6,6 +6,7 @@ using Cadence.DesignSystem.Type;
 using Cadence.UI.Components;
 using Cadence.UI.DesignSystem;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
@@ -102,10 +103,34 @@ public sealed class InsightsView : UserControl
     /// </summary>
     public bool ShowsStreak { get; set; } = true;
 
+    /// <summary>
+    /// The chapters the person is reading as a table rather than as a picture. The Mac keeps one of these per chapter and shows
+    /// one half at a time behind a quiet capsule that says what the other half is (InsightsView.swift:328: a chapter with no chart
+    /// gets no twin at all, and the label is Show table until it is pressed, then Show chart).
+    /// </summary>
+    private readonly HashSet<InsightsChapter> _asTable = [];
+
+    /// <summary>The page as last drawn, so a twin press can redraw it without reading the core again.</summary>
+    private InsightsDto? _drawn;
+
+    /// <summary>
+    /// Shows the other half of a chapter: the table if the picture is up, the picture if the table is. The page is redrawn from
+    /// the answer it already has, because a twin press is a change of view rather than a read.
+    /// </summary>
+    public void ToggleTwin(InsightsChapter chapter)
+    {
+        if (!_asTable.Remove(chapter)) _asTable.Add(chapter);
+        if (_drawn is { } drawn) Show(drawn);
+    }
+
+    /// <summary>Whether a chapter is being read as a table, which is what the twin's own label follows.</summary>
+    public bool ShowsTable(InsightsChapter chapter) => _asTable.Contains(chapter);
+
     /// <summary>Draws the page. A range with too few workdays says so in the core's own note instead of drawing chapters.</summary>
     public void Show(InsightsDto insights)
     {
         ArgumentNullException.ThrowIfNull(insights);
+        _drawn = insights;
         _column.Children.Clear();
         // The segment follows the range the core answered with, not the last one anybody clicked: the page opens on a cycle,
         // and a segment still reading "Month" over a label reading "1 AUG TO 30 OCT" is the page disagreeing with itself.
@@ -163,7 +188,7 @@ public sealed class InsightsView : UserControl
         };
     }
 
-    private static CadenceSurface Chapter(InsightsChapterDto chapter)
+    private CadenceSurface Chapter(InsightsChapterDto chapter)
     {
         var stack = new StackPanel { Spacing = CadenceSpace.S8 };
 
@@ -187,20 +212,42 @@ public sealed class InsightsView : UserControl
             stack.Children.Add(Text(CadenceType.Comparison, chapter.Comparison, CadenceColor.Ink3));
         }
 
-        // The picture, then the table twin behind it: the Mac's own order, and the table stays even when there is no
-        // picture, because it carries the same figures the picture would.
-        if (chapter.Chart is { } kind && chapter.Figures is { } figures && InsightCharts.Draw(kind, figures) is { } picture)
+        // The picture and the table are one thing seen two ways, and the Mac shows one at a time: a chapter with a picture carries
+        // a quiet capsule reading Show table, and pressing it puts the table up and the capsule reading Show chart. This build drew
+        // both, one under the other, so a chapter showed two answers to the same question at once - the fault UI-INSIGHT-13 names.
+        var picture = chapter.Chart is { } kind && chapter.Figures is { } figures ? InsightCharts.Draw(kind, figures) : null;
+        var table = chapter.TableRows.Count > 0 ? Table(chapter) : null;
+
+        // The chart reads to a screen reader as its one sentence, which is the Mac's own rule (ChartSupport.swift:262-274: the chart
+        // is one accessibility element, its children ignored, its label the summary the core sent with the figures). A picture with no
+        // name is a picture a screen reader announces as "image" and nothing else.
+        if (picture is not null && chapter.Figures is { } drawn)
+        {
+            AutomationProperties.SetName(picture, drawn.Summary);
+            AutomationProperties.SetAccessibilityView(picture, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Content);
+        }
+
+        if (picture is not null && table is not null)
+        {
+            var asTable = ShowsTable(chapter.Id);
+            picture.Visibility = asTable ? Visibility.Collapsed : Visibility.Visible;
+            table.Visibility = asTable ? Visibility.Visible : Visibility.Collapsed;
+            stack.Children.Add(picture);
+            stack.Children.Add(table);
+            stack.Children.Add(Twin(chapter.Id, asTable));
+        }
+        else if (picture is not null)
         {
             stack.Children.Add(picture);
+        }
+        else if (table is not null)
+        {
+            // No picture, so no twin: the table is the only answer the chapter has, which is the Mac's rule too.
+            stack.Children.Add(table);
         }
         else if (!string.IsNullOrEmpty(chapter.Note))
         {
             stack.Children.Add(Text(CadenceType.Comparison, chapter.Note, CadenceColor.Ink3));
-        }
-
-        if (chapter.TableRows.Count > 0)
-        {
-            stack.Children.Add(Table(chapter));
         }
 
         return new CadenceSurface
@@ -209,6 +256,29 @@ public sealed class InsightsView : UserControl
             InnerPadding = new Thickness(CadenceSpace.S16),
             Inner = stack,
         };
+    }
+
+    /// <summary>
+    /// The twin link: a quiet capsule that says which half you are not looking at. The Mac's is a capsule in the track colour with
+    /// its own type token and a focus ring in the design's focus colour (InsightsView.swift:215-235); this is the same shape drawn
+    /// with the platform's button, so keyboard, focus and the pressed state stay the platform's.
+    /// </summary>
+    private UIElement Twin(InsightsChapter chapter, bool asTable)
+    {
+        var button = new Button
+        {
+            Content = asTable ? "Show chart" : "Show table",
+            Height = 24,
+            Padding = new Thickness(CadenceSpace.S8, 0, CadenceSpace.S8, 0),
+            CornerRadius = new CornerRadius(12),
+            BorderThickness = new Thickness(0),
+            Background = CadenceTheme.Current.Brush(CadenceColor.Track),
+            Foreground = CadenceTheme.Current.Brush(CadenceColor.Ink2),
+            HorizontalAlignment = HorizontalAlignment.Left,
+        };
+        AutomationProperties.SetName(button, asTable ? "Show chart" : "Show table");
+        button.Click += (_, _) => ToggleTwin(chapter);
+        return button;
     }
 
     /// <summary>The chapter's own table: the header row the core named, then its rows.</summary>

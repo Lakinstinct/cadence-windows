@@ -225,6 +225,7 @@ public sealed class SettingsSection : UserControl, ISection
             else if (row.Key == "agentSound") SavePreferences(preferences => preferences with { AgentSound = isOn });
             else if (row.Key == "discreet") SavePreferences(preferences => preferences with { Discreet = isOn });
             else if (row.Key == "notificationTitles") _ = SetNotificationTitlesAsync(isOn);
+            else if (row.Key == "checkForUpdates") _ = SetUpdateCheckAsync(isOn);
         },
     };
 
@@ -389,7 +390,8 @@ public sealed class SettingsSection : UserControl, ISection
     {
         var preferences = _surface.Preferences();
         var snapshot = new GeneralSnapshot(
-            _surface.LoginItem(), preferences.ShowTempo, preferences.ShowStreak, preferences.AgentSound, preferences.Discreet, SoundLevel.Subtle);
+            _surface.LoginItem(), preferences.ShowTempo, preferences.ShowStreak, preferences.AgentSound, preferences.Discreet, SoundLevel.Subtle,
+            CheckForUpdates());
 
         List<SettingsRow> rows = [.. GeneralPane.Rows(snapshot)];
         if (_paneNotice is { } notice && notice.Pane == GeneralPaneName)
@@ -424,7 +426,54 @@ public sealed class SettingsSection : UserControl, ISection
     /// read that failed shows a dash on every row it would have answered rather than claiming the app talks to nothing.
     /// </summary>
     private IReadOnlyList<SettingsRow> AboutRows() =>
-        [.. AboutPane.Rows(_privacy, AboutPane.Version(typeof(SettingsSection).Assembly.GetName().Version))];
+    [
+        .. AboutPane.Rows(
+            _privacy, AboutPane.Version(typeof(SettingsSection).Assembly.GetName().Version), CheckForUpdates(),
+            _release?.Release?.Tag, _release?.Release?.PageUrl),
+    ];
+
+    /// <summary>The last update check's answer, kept so the About pane can show it without checking again.</summary>
+    private UpdateFeed.UpdateResult? _release;
+
+    /// <summary>Whether the update check is on. A host with no store answers no, which is also the default.</summary>
+    private bool CheckForUpdates()
+    {
+        var path = _surface.UpdatePreferencesPath();
+        return path is not null && UpdateCheck.Load(path).Enabled;
+    }
+
+    /// <summary>
+    /// Turns the check on or off and, when it goes on, checks once now rather than a day later. The preference is written first, so a check
+    /// that fails still leaves the switch where the person put it.
+    /// </summary>
+    private async Task SetUpdateCheckAsync(bool on)
+    {
+        var path = _surface.UpdatePreferencesPath();
+        if (path is null)
+        {
+            _paneNotice = (GeneralPaneName, "This build has nowhere to keep that setting, so it was not changed.", false);
+            await LoadAsync();
+            return;
+        }
+
+        var preferences = UpdateCheck.Load(path);
+        UpdateCheck.Save(path, on
+            ? new UpdatePreferences(true, 0)
+            : preferences with { Enabled = false });
+        _release = on ? _surface.CheckForUpdates() : null;
+
+        _paneNotice = _release switch
+        {
+            { Outcome: UpdateFeed.Outcome.Available, Release: { } release } =>
+                (GeneralPaneName, $"{release.Tag} is available. The About pane names its page.", true),
+            { Outcome: UpdateFeed.Outcome.UpToDate } =>
+                (GeneralPaneName, "Checked: this is the newest published version.", true),
+            { Outcome: UpdateFeed.Outcome.Failed, Problem: { } problem } =>
+                (GeneralPaneName, $"The check could not be made: {problem}", false),
+            _ => (GeneralPaneName, on ? "Check for updates is on." : "Check for updates is off. Nothing is requested.", true),
+        };
+        await LoadAsync();
+    }
 
     /// <summary>The Data pane: the folder, the size, the newest backup, the three buttons and the Mac's hint.</summary>
     private IReadOnlyList<SettingsRow> DataRows()
@@ -452,7 +501,66 @@ public sealed class SettingsSection : UserControl, ISection
             case DataAction.Restore:
                 OpenRestore();
                 break;
+            case DataAction.ExportData:
+                _ = ExportDataAsync();
+                break;
+            case DataAction.DeleteAll:
+                OpenDeleteAll();
+                break;
         }
+    }
+
+    /// <summary>
+    /// Raised when everything has been deleted, so the window can put the app back at first run: the file that records setup
+    /// went with the rest, and a section that went on drawing the old day would be showing a log that is no longer there.
+    /// </summary>
+    public event Action? DataDeleted;
+
+    /// <summary>
+    /// Writes the export and says where it went. The core picks the name inside the exports folder, so two exports never
+    /// overwrite each other and the pane reports the file the core actually wrote rather than one this side guessed.
+    /// </summary>
+    private async Task ExportDataAsync()
+    {
+        var result = await _bridge.ExportDataAsync(new ExportDataRequest(Guid.NewGuid().ToString("N")));
+
+        _paneNotice = result is { IsOk: false }
+            ? (DataPaneName, result.Error?.Message ?? "The export did not run.", false)
+            : (DataPaneName, $"Exported {result.Value!.Files} files to {result.Value.Path}", true);
+
+        await LoadAsync();
+    }
+
+    /// <summary>Opens the question before everything goes. It deletes nothing by itself.</summary>
+    private void OpenDeleteAll()
+    {
+        var sheet = new DeleteAllSheetView(_store?.FolderDisplay ?? string.Empty, _store);
+        sheet.Closed += CloseSheet;
+        sheet.Confirmed += () => _ = DeleteAllAsync();
+
+        _sheet = sheet;
+        _sheetPrimary = CloseSheet;
+        _overlay.Children.Clear();
+        _overlay.Children.Add(sheet);
+        _overlay.Visibility = Visibility.Visible;
+    }
+
+    /// <summary>
+    /// Empties the store and hands the window back to first run. A refusal - a folder that is not this app's, or a file
+    /// another process still holds open - stays on the pane in the core's words, because the log is still there.
+    /// </summary>
+    private async Task DeleteAllAsync()
+    {
+        CloseSheet();
+        var result = await _bridge.DeleteAllDataAsync(new DeleteAllDataRequest(Guid.NewGuid().ToString("N")));
+        if (result is { IsOk: false })
+        {
+            _paneNotice = (DataPaneName, result.Error?.Message ?? "Nothing was deleted.", false);
+            await LoadAsync();
+            return;
+        }
+
+        DataDeleted?.Invoke();
     }
 
     /// <summary>

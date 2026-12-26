@@ -12,7 +12,10 @@ public sealed record GeneralSnapshot(
     bool ShowStreak,
     bool AgentSound,
     bool Discreet,
-    SoundLevel Sounds);
+    SoundLevel Sounds,
+    // F-098: off unless somebody turns it on. It is here rather than in the About pane because it is a setting; the About pane says what
+    // the setting costs, and the two have to be drawn together or the network line becomes a lie.
+    bool CheckForUpdates = false);
 
 /// <summary>
 /// The General pane. It draws a switch only where this build has a surface the setting actually changes - open at login,
@@ -65,6 +68,14 @@ public static class GeneralPane
                 "Discreet mode",
                 "Hides titles and Tempo, for screen sharing. Press Ctrl+Alt+D to turn it on or off.",
                 snapshot.Discreet,
+                true),
+            // F-098's switch. Off is the default and the sentence says what on costs: one request a day, to this app's own release page,
+            // and that it installs nothing - because a person reading "check for updates" may reasonably expect an updater.
+            new SettingsToggleRow(
+                "checkForUpdates",
+                "Check for updates",
+                "One request a day to this app's own release page. Off unless you turn it on, and it only tells you - nothing is downloaded or installed.",
+                snapshot.CheckForUpdates,
                 true),
             new SettingsLevelRow(snapshot.Sounds),
             new SettingsHintRow(
